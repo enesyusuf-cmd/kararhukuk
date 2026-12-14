@@ -8,12 +8,13 @@ interface Props {
 	subtitle?: string;
 	crumbs?: Crumb[];
 	stats?: { deger: string; etiket: string }[];
+	genis?: boolean; // yazı sayfasının üç sütunlu düzeniyle aynı genişlik
 }
-const { title, subtitle, crumbs = [], stats = [] } = Astro.props;
+const { title, subtitle, crumbs = [], stats = [], genis = false } = Astro.props;
 ---
 
 <section class="hero">
-	<div class="inner">
+	<div class:list={["inner", { genis }]}>
 		<div class="text">
 			{crumbs.length > 0 && (
 				<nav class="crumbs" aria-label="Konum">
@@ -70,6 +71,9 @@ const { title, subtitle, crumbs = [], stats = [] } = Astro.props;
 		align-items: flex-end;
 		justify-content: space-between;
 		gap: 2rem;
+	}
+	.inner.genis {
+		max-width: var(--post-wide);
 	}
 	.text {
 		flex: 1 1 auto;

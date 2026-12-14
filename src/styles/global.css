@@ -6,6 +6,7 @@
 	--font-text: var(--font-ui);
 	--measure: 42rem;
 	--wide: 84rem;
+	--post-wide: 96rem;
 
 	--bg: #f7f7f5; /* kâğıt */
 	--bg-2: #ffffff; /* kart */
@@ -158,7 +159,10 @@ a {
 	margin: 2.5em 0;
 }
 .prose table {
-	width: 100%;
+	/* Dar ekranda tablo sayfayı taşırmaz, kendi içinde yana kayar */
+	display: block;
+	max-width: 100%;
+	overflow-x: auto;
 	border-collapse: collapse;
 	font-size: 0.95rem;
 }
