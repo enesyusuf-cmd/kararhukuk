@@ -9,10 +9,23 @@ const slugs = KATEGORILER.map((k) => k.slug) as [string, ...string[]];
 const bos = (v: unknown) => (v === '' || v === null ? undefined : v);
 const metin = z.preprocess(bos, z.string().optional());
 
+// Başlık panelde üç bölüm olarak girilir; sitede tek başlık olarak birleşir:
+// "Ana başlık: Alt başlık. Ek başlık". Boş bırakılan bölüm (ve ayırıcısı) görünmez.
+const tek = (s?: string) => s?.replace(/\s+/g, ' ').trim().replace(/[\s.:]+$/, '') || undefined;
+export const basligiBirlestir = (ana?: string, alt?: string, ek?: string) => {
+	const a = tek(ana);
+	const devam = [tek(alt), tek(ek)].filter(Boolean).join('. ');
+	return a && devam ? `${a}: ${devam}` : a || devam;
+};
+
 const blog = defineCollection({
 	loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
 	schema: z.object({
-		title: z.string(),
+		// Eski düz başlık; üç bölüm doldurulduysa kullanılmaz.
+		title: metin,
+		baslik: metin,
+		altBaslik: metin,
+		ekBaslik: metin,
 		description: z.string(),
 		pubDate: z.coerce.date(),
 		updatedDate: z.preprocess(bos, z.coerce.date().optional()),
@@ -31,7 +44,29 @@ const blog = defineCollection({
 				})
 				.optional(),
 		),
-	}),
+		// Sağ sütundaki "İncelenen kararlar" listesi (panelde "İncelenen kararlar" bölümü).
+		// Liste boşsa yazının gövdesindeki karar bağlantılarından kendiliğinden oluşturulur (src/lib/kararlar.ts).
+		kararlar: z.preprocess(
+			(v) => (Array.isArray(v) ? v.filter((k) => k && typeof k === 'object') : undefined),
+			z
+				.array(
+					z.object({
+						ad: metin,
+						url: metin,
+						tur: z.preprocess(bos, z.enum(['incelenen', 'atif']).default('incelenen')),
+					}),
+				)
+				.optional(),
+		),
+	})
+		.transform(({ baslik, altBaslik, ekBaslik, ...d }, ctx) => {
+			const title = baslik ? basligiBirlestir(baslik, altBaslik, ekBaslik) : d.title;
+			if (!title) {
+				ctx.addIssue({ code: 'custom', message: 'Başlık boş olamaz (panelde "Başlık" alanını doldur).' });
+				return z.NEVER;
+			}
+			return { ...d, title, baslik, altBaslik, ekBaslik };
+		}),
 });
 
 export const collections = { blog };
