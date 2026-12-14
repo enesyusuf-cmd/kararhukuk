@@ -1,8 +1,45 @@
 ---
-title: "Kişisel Verileri Hukuka Aykırı Olarak Verme, Yayma ve Ele Geçirme Suçu (TCK m. 136): Yargıtay Kararları Işığında Bir Değerlendirme"
+baslik: "Kişisel Verileri Hukuka Aykırı Olarak Verme, Yayma ve Ele Geçirme Suçu (TCK m. 136)"
+altBaslik: ""
+ekBaslik: "Yargıtay Kararları Işığında Bir Değerlendirme"
 description: "Yargıtay kararları ışığında kişisel verileri hukuka aykırı olarak verme, yayma ve ele geçirme suçunun (TCK m. 136) unsurları ve uygulama ölçütleri."
 pubDate: "2026-04-15"
 kategori: "ceza-hukuku"
+taslak: false
+kararlar:
+  - ad: "Yargıtay 15. CD, 18.04.2018, 2015/1659 E., 2018/2748 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/421300300"
+    tur: incelenen
+  - ad: "Yargıtay CGK, 09.05.2019, 2015/708 E., 2019/414 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/529891200"
+    tur: incelenen
+  - ad: "Yargıtay 12. CD, 11.09.2019, 2019/4369 E., 2019/8633 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/542767700"
+    tur: incelenen
+  - ad: "Yargıtay 16. CD, 16.07.2020, 2019/11497 E., 2020/3667 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/613631600"
+    tur: incelenen
+  - ad: "Yargıtay 4. CD, 02.06.2022, 2021/26919 E., 2022/13965 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/779606000"
+    tur: incelenen
+  - ad: "Yargıtay 12. CD, 30.11.2022, 2022/2527 E., 2022/9314 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/842157100"
+    tur: incelenen
+  - ad: "Yargıtay CGK, 08.12.2022, 2018/611 E., 2022/784 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/865474100"
+    tur: incelenen
+  - ad: "Yargıtay CGK, 20.06.2023, 2022/546 E., 2023/356 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/984646800"
+    tur: incelenen
+  - ad: "Yargıtay 4. CD, 14.11.2023, 2023/12054 E., 2023/24093 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/973691100"
+    tur: incelenen
+  - ad: "Yargıtay 12. CD, 04.02.2025, 2022/5866 E., 2025/1103 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1117065400"
+    tur: incelenen
+  - ad: "Yargıtay 12. CD, 03.03.2025, 2022/7273 E., 2025/2222 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1137187900"
+    tur: incelenen
 ---
 ## Giriş
 
