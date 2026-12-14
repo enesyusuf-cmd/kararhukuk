@@ -4,6 +4,8 @@ Astro ile yapılmış statik blog. Yazılar `src/content/blog/` içinde Markdown
 
 - Yeni yazı: `src/content/blog/ornek-karar-yazisi.md` dosyasını kopyala, dosya adını yazının adresine göre ver (ör. `kira-tespit-davasi.md` → `/blog/kira-tespit-davasi/`).
 - `taslak: true` olan yazı yayımlanmaz. Yayına almak için satırı sil ya da `false` yap.
+- Başlık üç alandır: `baslik`, `altBaslik`, `ekBaslik`; sitede "Başlık: Alt başlık. Ek başlık" olarak birleşir (src/content.config.ts → `basligiBirlestir`), boş bölüm görünmez. Eski tek `title` alanı yalnız bu üçü yoksa kullanılır.
+- `kararlar` listesi (ad, url, tur: incelenen|atif) yazı sayfasındaki "İncelenen kararlar" sütununu besler; boşsa gövdedeki karar bağlantılarından otomatik çıkarılır (src/lib/kararlar.ts).
 - `kunye` alanı isteğe bağlıdır; yazı bir karar hakkındaysa doldur. Künye bilgilerini asla uydurma, kullanıcıdan veya karar metninden al.
 - Önizleme: `npm run dev` → http://localhost:4321
 - Yayın: `main` dalına push edilince GitHub Actions siteyi GitHub Pages'e yükler.
