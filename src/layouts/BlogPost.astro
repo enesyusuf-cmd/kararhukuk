@@ -5,10 +5,11 @@ import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 import Kunye from '../components/Kunye.astro';
+import { kategoriAdi } from '../consts';
 
 type Props = Omit<CollectionEntry<'blog'>['data'], 'pubDate' | 'taslak'> & { pubDate?: Date };
 
-const { title, description, pubDate, updatedDate, kunye } = Astro.props;
+const { title, description, pubDate, updatedDate, kunye, kategori } = Astro.props;
 ---
 
 <html lang="tr">
@@ -24,6 +25,7 @@ const { title, description, pubDate, updatedDate, kunye } = Astro.props;
 						<p class="date">
 							<FormattedDate date={pubDate} />
 							{updatedDate && <> · Güncellendi: <FormattedDate date={updatedDate} /></>}
+							{kategori && <> · <a href={`/kategori/${kategori}/`}>{kategoriAdi(kategori)}</a></>}
 						</p>
 					)}
 					<h1>{title}</h1>

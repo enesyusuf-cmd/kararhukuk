@@ -1,17 +1,47 @@
 ---
-import { SITE_TITLE } from '../consts';
+import { KATEGORILER, SITE_TITLE } from '../consts';
 import HeaderLink from './HeaderLink.astro';
+
+const path = Astro.url.pathname;
+const yazilarAktif = path === '/' || path.startsWith('/blog') || path.startsWith('/kategori');
 ---
 
 <header>
 	<nav aria-label="Ana menü">
 		<a class="site-title" href="/">{SITE_TITLE}</a>
 		<div class="links">
-			<HeaderLink href="/">Yazılar</HeaderLink>
+			<details class="menu">
+				<summary aria-current={yazilarAktif ? 'page' : undefined}>Yazılar</summary>
+				<ul>
+					<li><a href="/">Tüm yazılar</a></li>
+					{KATEGORILER.map((k) => (
+						<li>
+							<a href={`/kategori/${k.slug}/`} aria-current={path.startsWith(`/kategori/${k.slug}`) ? 'page' : undefined}>
+								{k.ad}
+							</a>
+						</li>
+					))}
+				</ul>
+			</details>
 			<HeaderLink href="/hakkinda">Hakkında</HeaderLink>
 		</div>
 	</nav>
 </header>
+
+<script>
+	// Menü dışına tıklayınca veya Esc'ye basınca kapat.
+	const menu = document.querySelector<HTMLDetailsElement>('details.menu');
+	document.addEventListener('click', (e) => {
+		if (menu?.open && !menu.contains(e.target as Node)) menu.open = false;
+	});
+	document.addEventListener('keydown', (e) => {
+		if (e.key === 'Escape' && menu?.open) {
+			menu.open = false;
+			menu.querySelector('summary')?.focus();
+		}
+	});
+</script>
+
 <style>
 	header {
 		border-bottom: 1px solid var(--separator);
@@ -35,5 +65,75 @@ import HeaderLink from './HeaderLink.astro';
 	.links {
 		display: flex;
 		gap: 0.25rem;
+	}
+	.menu {
+		position: relative;
+	}
+	summary {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		min-height: 44px;
+		padding: 0 0.75rem;
+		color: var(--label-2);
+		cursor: pointer;
+		list-style: none;
+		border-radius: 8px;
+	}
+	summary::-webkit-details-marker {
+		display: none;
+	}
+	summary::after {
+		content: '';
+		width: 0.4em;
+		height: 0.4em;
+		border-right: 1.5px solid currentColor;
+		border-bottom: 1.5px solid currentColor;
+		transform: translateY(-0.15em) rotate(45deg);
+	}
+	.menu[open] summary::after {
+		transform: translateY(0.1em) rotate(-135deg);
+	}
+	summary:hover,
+	summary[aria-current='page'] {
+		color: var(--label);
+	}
+	summary[aria-current='page'] {
+		font-weight: 600;
+	}
+	ul {
+		position: absolute;
+		right: 0;
+		top: calc(100% + 4px);
+		z-index: 10;
+		min-width: 15rem;
+		margin: 0;
+		padding: 0.35rem;
+		list-style: none;
+		background: var(--bg);
+		border: 1px solid var(--separator);
+		border-radius: 10px;
+		box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+	}
+	ul a {
+		display: flex;
+		align-items: center;
+		min-height: 44px;
+		padding: 0 0.75rem;
+		color: var(--label);
+		text-decoration: none;
+		border-radius: 6px;
+		white-space: nowrap;
+	}
+	ul a:hover {
+		background: var(--bg-2);
+	}
+	ul a[aria-current='page'] {
+		font-weight: 600;
+	}
+	ul li:first-child {
+		border-bottom: 1px solid var(--separator);
+		margin-bottom: 0.25rem;
+		padding-bottom: 0.25rem;
 	}
 </style>

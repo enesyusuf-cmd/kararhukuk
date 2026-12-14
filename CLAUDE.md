@@ -9,3 +9,4 @@ Astro ile yapılmış statik blog. Yazılar `src/content/blog/` içinde Markdown
 - Yayın: `main` dalına push edilince GitHub Actions siteyi GitHub Pages'e yükler.
 - Arayüz metinleri Türkçe. Renkler `src/styles/global.css` içinde; yeni renk eklersen kontrastı 4.5:1 üstünde tut.
 - Avukatlık reklam yasağına (TBB Meslek Kuralları) aykırı ifade (övgü, iş çağrısı, başarı vaadi) yazma.
+- Her yazıya `kategori:` ver (src/consts.ts içindeki slug'lardan biri). Kategorisiz yazı sadece "Tüm yazılar"da görünür. Yeni kategori = consts.ts'ye bir satır; menü ve sayfa kendiliğinden oluşur.
