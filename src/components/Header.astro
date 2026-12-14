@@ -1,8 +1,8 @@
 ---
-import { KATEGORILER, SITE_TITLE } from '../consts';
+import { SITE_TITLE } from '../consts';
 
 const path = Astro.url.pathname;
-const yazilarAktif = path === '/' || path.startsWith('/blog') || path.startsWith('/kategori');
+const yazilarAktif = path.startsWith('/yazilar') || path.startsWith('/blog') || path.startsWith('/kategori');
 ---
 
 <header class="site-header">
@@ -12,19 +12,7 @@ const yazilarAktif = path === '/' || path.startsWith('/blog') || path.startsWith
 			<a class="yazar" href="/hakkimda/" aria-current={path.startsWith('/hakkimda') ? 'page' : undefined}>Av. Enes Yusuf Şahin</a>
 		</div>
 		<div class="links">
-			<details class="menu">
-				<summary class="item" aria-current={yazilarAktif ? 'page' : undefined}>Yazılar</summary>
-				<ul>
-					<li><a href="/yazilar/">Tüm yazılar</a></li>
-					{KATEGORILER.map((k) => (
-						<li>
-							<a href={`/kategori/${k.slug}/`} aria-current={path.startsWith(`/kategori/${k.slug}`) ? 'page' : undefined}>
-								{k.ad}
-							</a>
-						</li>
-					))}
-				</ul>
-			</details>
+			<a class="item" href="/yazilar/" aria-current={yazilarAktif ? 'page' : undefined}>Yazılar</a>
 			<a class="item" href="/hakkinda/" aria-current={path.startsWith('/hakkinda') ? 'page' : undefined}>Site Hakkında</a>
 			<button class="item tema" type="button" aria-label="Koyu mod" aria-pressed="false">
 				<svg class="ay" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></svg>
@@ -50,18 +38,6 @@ const yazilarAktif = path === '/' || path.startsWith('/blog') || path.startsWith
 		const yeni = root.dataset.tema === 'koyu' ? 'acik' : 'koyu';
 		root.dataset.tema = yeni;
 		localStorage.setItem('tema', yeni);
-	});
-
-	// Menü dışına tıklayınca veya Esc'ye basınca kapat.
-	const menu = document.querySelector<HTMLDetailsElement>('details.menu');
-	document.addEventListener('click', (e) => {
-		if (menu?.open && !menu.contains(e.target as Node)) menu.open = false;
-	});
-	document.addEventListener('keydown', (e) => {
-		if (e.key === 'Escape' && menu?.open) {
-			menu.open = false;
-			menu.querySelector('summary')?.focus();
-		}
 	});
 
 	// Kaydırınca beliren öğeler
@@ -138,9 +114,6 @@ const yazilarAktif = path === '/' || path.startsWith('/blog') || path.startsWith
 	.yazar[aria-current='page'] {
 		color: var(--nav-fg);
 	}
-	.menu {
-		position: relative;
-	}
 	/* Cam görünümlü menü düğmeleri; üzerine gelince parlama geçer */
 	.item {
 		position: relative;
@@ -199,44 +172,6 @@ const yazilarAktif = path === '/' || path.startsWith('/blog') || path.startsWith
 	}
 	:global(html[data-tema='koyu']) .tema .gunes {
 		display: block;
-	}
-	summary::-webkit-details-marker {
-		display: none;
-	}
-	ul {
-		position: absolute;
-		left: 0;
-		z-index: 2;
-		top: calc(100% + 6px);
-		min-width: 15rem;
-		margin: 0;
-		padding: 0.35rem;
-		list-style: none;
-		background: var(--bg-2);
-		border: 1px solid var(--separator);
-		border-radius: 12px;
-		box-shadow: var(--shadow);
-	}
-	ul a {
-		display: flex;
-		align-items: center;
-		min-height: 44px;
-		padding: 0 0.75rem;
-		color: var(--label);
-		text-decoration: none;
-		border-radius: 8px;
-		white-space: nowrap;
-	}
-	ul a:hover {
-		background: var(--bg);
-	}
-	ul a[aria-current='page'] {
-		font-weight: 600;
-	}
-	ul li:first-child {
-		border-bottom: 1px solid var(--separator);
-		margin-bottom: 0.25rem;
-		padding-bottom: 0.25rem;
 	}
 	/* Dar ekranda menü düğmeleri ikinci satıra iner */
 	@media (max-width: 640px) {

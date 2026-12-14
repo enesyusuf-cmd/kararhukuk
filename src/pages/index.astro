@@ -3,7 +3,6 @@ import { getCollection } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
-import AlanKutulari from '../components/AlanKutulari.astro';
 import Hero from '../components/Hero.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import { KATEGORILER, SITE_DESCRIPTION, SITE_TITLE, kategoriAdi } from '../consts';
@@ -11,6 +10,11 @@ import { KATEGORILER, SITE_DESCRIPTION, SITE_TITLE, kategoriAdi } from '../const
 const posts = (await getCollection('blog', ({ data }) => !data.taslak)).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
+const son = posts[0];
+const alanlar = KATEGORILER.map((k) => ({
+	...k,
+	sayi: posts.filter((p) => p.data.kategori === k.slug).length,
+}));
 ---
 
 <!doctype html>
@@ -29,77 +33,163 @@ const posts = (await getCollection('blog', ({ data }) => !data.taslak)).sort(
 			]}
 		/>
 		<main class="wide">
-			<section class="son" aria-labelledby="son-yazilar" data-reveal>
-				<h2 id="son-yazilar">Son eklenen yazılar</h2>
-				<ol>
-					{posts.slice(0, 5).map((post) => (
+			{son && (
+				<section class="blok" aria-labelledby="son-yazi" data-reveal>
+					<h2 id="son-yazi">Son yazı</h2>
+					<article class="one-cikan">
+						<p class="meta">
+							{son.data.kategori ? kategoriAdi(son.data.kategori) : 'Genel'} · <FormattedDate date={son.data.pubDate} />
+						</p>
+						<h3>{son.data.title}</h3>
+						<p class="ozet">{son.data.description}</p>
+						<a class="devam" href={`/blog/${son.id}/`}>Okumaya devam et<span aria-hidden="true">→</span></a>
+					</article>
+				</section>
+			)}
+			<section class="blok" aria-labelledby="alanlar" data-reveal>
+				<h2 id="alanlar">Hukuk alanları</h2>
+				<ul class="alanlar">
+					{alanlar.map((k) => (
 						<li>
-							<a href={`/blog/${post.id}/`}>
-								<span class="baslik">{post.data.title}</span>
-								<span class="meta">
-									{post.data.kategori ? kategoriAdi(post.data.kategori) : 'Genel'} · <FormattedDate date={post.data.pubDate} />
-								</span>
-							</a>
+							{k.sayi > 0 ? (
+								<a class="alan" href={`/kategori/${k.slug}/`}>
+									<span class="ad">{k.ad}</span>
+									<span class="sayi">{k.sayi} yazı</span>
+								</a>
+							) : (
+								<div class="alan bos">
+									<span class="ad">{k.ad}</span>
+									<span class="sayi">Henüz yazı yok</span>
+								</div>
+							)}
 						</li>
 					))}
-				</ol>
+				</ul>
 			</section>
-			<AlanKutulari />
+			<a class="tumu" href="/yazilar/">Tüm yazılar<span aria-hidden="true">→</span></a>
 		</main>
 		<Footer />
 	</body>
 </html>
 <style>
-	.son {
-		margin-bottom: 3rem;
+	.blok {
+		margin-bottom: 3.5rem;
 	}
-	.son h2 {
+	.blok h2 {
 		display: flex;
 		align-items: center;
 		gap: 0.9rem;
-		margin: 0 0 0.75rem;
+		margin: 0 0 1rem;
 		font-size: 0.95rem;
 		font-weight: 400;
 		letter-spacing: 0.18em;
 		text-transform: uppercase;
 		color: var(--label-2);
 	}
-	.son h2::after {
+	.blok h2::after {
 		content: '';
 		width: 3.5rem;
 		height: 1px;
 		background: currentColor;
 	}
-	ol {
+	.one-cikan {
+		padding: 2.25rem 2.5rem;
+		border: 1px solid var(--separator);
+		border-radius: 20px;
+		background: var(--bg-2);
+	}
+	.meta {
+		margin: 0 0 0.75rem;
+		font-size: 1.05rem;
+		color: var(--label-2);
+	}
+	.one-cikan h3 {
+		max-width: 60rem;
+		margin: 0 0 1rem;
+		font-size: clamp(1.6rem, 3vw, 2.25rem);
+		line-height: 1.2;
+	}
+	.ozet {
+		max-width: 46rem;
+		margin: 0 0 1.5rem;
+		font-size: 1.3rem;
+		color: var(--label-2);
+	}
+	.devam {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		min-height: 44px;
+		padding: 0 1.25rem;
+		border-radius: 10px;
+		background: var(--label);
+		color: var(--bg);
+		font-weight: 600;
+		text-decoration: none;
+	}
+	.alanlar {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+		gap: 0.75rem;
 		margin: 0;
 		padding: 0;
 		list-style: none;
-		border-top: 1px solid var(--separator);
 	}
-	li {
-		border-bottom: 1px solid var(--separator);
-	}
-	li a {
+	.alan {
 		display: flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		justify-content: space-between;
-		gap: 0.25rem 1.5rem;
-		min-height: 44px;
-		padding: 0.9rem 0.25rem;
+		flex-direction: column;
+		justify-content: center;
+		gap: 0.1rem;
+		box-sizing: border-box;
+		height: 100%;
+		min-height: 5.5rem;
+		padding: 0.75rem 1.25rem;
+		border: 1px solid var(--separator);
+		border-radius: 14px;
+		background: var(--bg-2);
 		color: var(--label);
 		text-decoration: none;
+		transition:
+			border-color 0.2s ease,
+			transform 0.2s ease;
 	}
-	li a:hover .baslik {
-		text-decoration: underline 1px;
-		text-underline-offset: 0.18em;
+	a.alan:hover {
+		border-color: var(--label-2);
+		transform: translateY(-2px);
 	}
-	.baslik {
-		font-size: 1.3rem;
+	.alan .ad {
+		font-size: 1.25rem;
 		font-weight: 600;
 	}
-	.meta {
+	.alan .sayi {
 		font-size: 1rem;
 		color: var(--label-2);
+	}
+	.alan.bos {
+		border-style: dashed;
+		background: transparent;
+		color: var(--label-2);
+	}
+	.alan.bos .ad {
+		font-weight: 400;
+	}
+	.tumu {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		min-height: 44px;
+		margin-bottom: 3rem;
+		font-size: 1.25rem;
+		font-weight: 600;
+		color: var(--label);
+		text-underline-offset: 0.2em;
+	}
+	@media (max-width: 640px) {
+		.one-cikan {
+			padding: 1.5rem 1.25rem;
+		}
+		.ozet {
+			font-size: 1.15rem;
+		}
 	}
 </style>
