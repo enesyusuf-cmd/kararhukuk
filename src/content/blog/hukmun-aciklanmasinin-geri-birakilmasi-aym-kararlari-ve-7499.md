@@ -1,8 +1,60 @@
 ---
-title: "Hükmün Açıklanmasının Geri Bırakılması Kararlarına Karşı Kanun Yolu: Anayasa Mahkemesi İptal Kararları, 7499 ve 7589 Sayılı Kanunlar ile Yargıtayın 2025-2026 Kararları Işığında Bir Değerlendirme"
+baslik: "Hükmün Açıklanmasının Geri Bırakılması Kararlarına Karşı Kanun Yolu"
+altBaslik: ""
+ekBaslik: "Anayasa Mahkemesi İptal Kararları, 7499 ve 7589 Sayılı Kanunlar ile Yargıtayın 2025-2026 Kararları Işığında Bir Değerlendirme"
 description: "HAGB kararlarına karşı kanun yolunun AYM iptal kararları, 7499 ve 7589 sayılı Kanunlar ile Yargıtayın 2025-2026 kararları ışığında incelenmesi."
 pubDate: "2026-08-15"
 kategori: "ceza-muhakemesi-hukuku"
+taslak: false
+kararlar:
+  - ad: "Yargıtay 11. CD, 09.07.2025, 2025/3005 E., 2025/10663 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1228398800"
+    tur: incelenen
+  - ad: "Yargıtay CGK, 07.01.2026, 2025/200 E., 2026/19 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1201340400"
+    tur: incelenen
+  - ad: "Yargıtay CGK, 07.01.2026, 2025/201 E., 2026/20 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1201345200"
+    tur: incelenen
+  - ad: "Yargıtay 8. CD, 17.03.2026, 2025/14173 E., 2026/3851 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1232472700"
+    tur: incelenen
+  - ad: "Yargıtay 11. CD, 16.04.2026, 2026/711 E., 2026/4115 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1227571700"
+    tur: incelenen
+  - ad: "Yargıtay 7. CD, 14.05.2026, 2025/6704 E., 2026/5915 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1225267200"
+    tur: incelenen
+  - ad: "Yargıtay 12. CD, 18.05.2026, 2026/3804 E., 2026/5198 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1231032000"
+    tur: incelenen
+  - ad: "Yargıtay 4. CD, 02.06.2026, 2024/11576 E., 2026/10321 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1225256400"
+    tur: incelenen
+  - ad: "Yargıtay 3. CD, 08.06.2026, 2026/3249 E., 2026/11900 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1239989800"
+    tur: incelenen
+  - ad: "Yargıtay 6. CD, 10.06.2026, 2025/5192 E., 2026/4983 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1238932900"
+    tur: incelenen
+  - ad: "Yargıtay 6. CD, 22.06.2026, 2026/3984 E., 2026/5296 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1224051500"
+    tur: incelenen
+  - ad: "Yargıtay CGK, 01.07.2026, 2026/151 E., 2026/433 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1233032600"
+    tur: incelenen
+  - ad: "AYM, 20.07.2022, E. 2021/121, K. 2022/88"
+    url: "https://normkararlarbilgibankasi.anayasa.gov.tr/ND/2022/88"
+    tur: atif
+  - ad: "AYM, 01.06.2023, E. 2022/120, K. 2023/107"
+    url: "https://normkararlarbilgibankasi.anayasa.gov.tr/ND/2023/107"
+    tur: atif
+  - ad: "AYM, 20.11.2024, B. No: 2023/45171"
+    url: "https://kararlarbilgibankasi.anayasa.gov.tr/BB/2023/45171"
+    tur: atif
+  - ad: "AYM, 10.07.2025, E. 2024/98, K. 2025/149"
+    url: "https://normkararlarbilgibankasi.anayasa.gov.tr/ND/2025/149"
+    tur: atif
 ---
 ## Giriş
 
