@@ -14,17 +14,28 @@ content:
       template: '{primary}.md'
       field: create
     view:
-      fields: [title, pubDate, taslak]
-      primary: title
-      sort: [pubDate, title]
+      fields: [baslik, pubDate, taslak]
+      primary: baslik
+      sort: [pubDate, baslik]
       default:
         sort: pubDate
         order: desc
     fields:
-      - name: title
+      # Sitede tek başlık olarak birleşir: "Başlık: Alt başlık. Ek başlık". Ayırıcıları site koyar;
+      # boş bırakılan bölüm ve ayırıcısı görünmez. Birleştirme: src/content.config.ts (basligiBirlestir).
+      - name: baslik
         label: Başlık
-        type: string
+        type: text
         required: true
+        description: Ana başlık, ör. *Ceza Muhakemesinde Dijital Delil*. Bölümler sitede tek başlık olarak görünür; sonuna iki nokta veya nokta koyma, site kendisi ekler.
+      - name: altBaslik
+        label: Alt başlık
+        type: text
+        description: İsteğe bağlı, ör. *WhatsApp Yazışmaları, Ekran Görüntüleri, İmaj ve Hash Değeri*. Sitede ana başlıktan sonra iki noktayla gelir. Boşsa görünmez.
+      - name: ekBaslik
+        label: Ek başlık
+        type: text
+        description: İsteğe bağlı, ör. *Yargıtay Kararları Işığında Bir Değerlendirme*. Sitede en sonda gelir. Boşsa görünmez.
       - name: description
         label: Kısa özet
         type: text
@@ -83,6 +94,34 @@ content:
             label: Karar tarihi
             type: string
             description: gg.aa.yyyy biçiminde, ör. 14.12.2026
+      - name: kararlar
+        label: İncelenen kararlar
+        type: object
+        description: Yazı sayfasının sağ sütunundaki karar listesi. Sürükleyerek sıralayabilir, ekleyip silebilirsin. Liste tamamen boşsa yazıdaki karar bağlantılarından kendiliğinden oluşturulur.
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {fields.ad}'
+        fields:
+          - name: ad
+            label: Karar künyesi
+            type: string
+            required: true
+            description: Sitede göründüğü gibi yaz, ör. *Yargıtay CGK, 25.02.2020, 2016/544 E., 2020/127 K.*
+          - name: url
+            label: Bağlantı
+            type: string
+            required: true
+            description: Kararın açık erişim adresi (mevzuat.adalet.gov.tr, anayasa.gov.tr, hudoc.echr.coe.int).
+          - name: tur
+            label: Tür
+            type: select
+            default: incelenen
+            options:
+              values:
+                - { value: incelenen, label: İncelenen karar }
+                - { value: atif, label: Atıf yapılan diğer karar }
       - name: body
         label: Yazı
         type: rich-text
+        description: Word gibi düzenlenir; araç çubuğundan başlık, kalın, italik, liste, tablo ve bağlantı ekleyebilirsin. "##" başlıklar sol sütundaki İçindekiler'i oluşturur.
