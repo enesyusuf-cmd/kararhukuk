@@ -92,6 +92,13 @@ const yazilarAktif = path.startsWith('/yazilar') || path.startsWith('/blog') || 
 	.links {
 		display: flex;
 		gap: 0.5rem;
+		box-sizing: border-box;
+		width: var(--serh-genislik);
+	}
+	.links a.item {
+		flex: 1;
+		justify-content: center;
+		white-space: nowrap;
 	}
 	.brand {
 		display: flex;
@@ -161,6 +168,7 @@ const yazilarAktif = path.startsWith('/yazilar') || path.startsWith('/blog') || 
 		font-weight: 600;
 	}
 	.tema {
+		flex: none;
 		justify-content: center;
 		width: 44px;
 		padding: 0;
@@ -178,6 +186,9 @@ const yazilarAktif = path.startsWith('/yazilar') || path.startsWith('/blog') || 
 		nav {
 			flex-wrap: wrap;
 			row-gap: 0.25rem;
+		}
+		.links {
+			width: 100%;
 		}
 	}
 	@media (max-width: 480px) {

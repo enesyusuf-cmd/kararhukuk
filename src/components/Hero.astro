@@ -31,6 +31,11 @@ const { title, subtitle, crumbs = [], stats = [], genis = false } = Astro.props;
 			{subtitle && <p class="sub">{subtitle}</p>}
 			<slot />
 		</div>
+		{Astro.slots.has('sag') && (
+			<div class="sag">
+				<slot name="sag" />
+			</div>
+		)}
 		{stats.length > 0 && (
 			<div class="stats">
 				{stats.map((s) => (
@@ -109,6 +114,9 @@ const { title, subtitle, crumbs = [], stats = [], genis = false } = Astro.props;
 		font-size: 1.25rem;
 		color: var(--band-label-2);
 	}
+	.sag {
+		flex: none;
+	}
 	.stats {
 		display: flex;
 		gap: 1rem;
@@ -155,6 +163,9 @@ const { title, subtitle, crumbs = [], stats = [], genis = false } = Astro.props;
 		.inner {
 			flex-direction: column;
 			align-items: flex-start;
+		}
+		.sag {
+			align-self: stretch;
 		}
 		.stat {
 			min-width: 0;

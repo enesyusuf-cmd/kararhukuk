@@ -6,6 +6,7 @@
 	--font-text: var(--font-ui);
 	--measure: 42rem;
 	--wide: 84rem;
+	--serh-genislik: 22rem; /* ana sayfadaki şerh düğmeleri ile üst menü aynı genişlikte */
 	--post-wide: 96rem;
 
 	--bg: #f7f7f5; /* kâğıt */
