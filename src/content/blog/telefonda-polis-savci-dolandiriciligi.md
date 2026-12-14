@@ -1,8 +1,42 @@
 ---
-title: "Telefonda Kendini Polis veya Savcı Olarak Tanıtarak Dolandırıcılık: Yargıtay 15. Ceza Dairesinin Görev Kararları ve 7571 Sayılı Kanun Sonrası Durum"
+baslik: "Telefonda Kendini Polis veya Savcı Olarak Tanıtarak Dolandırıcılık"
+altBaslik: "Yargıtay 15. Ceza Dairesinin Görev Kararları ve 7571 Sayılı Kanun Sonrası Durum"
+ekBaslik: ""
 description: "Telefonda kendini polis veya savcı olarak tanıtarak işlenen dolandırıcılıkta Yargıtay 15. Ceza Dairesinin görev kararları ve 7571 sayılı Kanunla değişen durum."
 pubDate: "2026-10-01"
 kategori: "ceza-hukuku"
+taslak: false
+kararlar:
+  - ad: "Yargıtay 15. CD, 08.05.2019, 2019/1905 E., 2019/4995 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/522333000"
+    tur: incelenen
+  - ad: "Yargıtay 15. CD, 08.05.2019, 2019/1936 E., 2019/4993 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/522332800"
+    tur: incelenen
+  - ad: "Yargıtay 15. CD, 08.05.2019, 2019/1951 E., 2019/4994 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/522396800"
+    tur: incelenen
+  - ad: "Yargıtay 15. CD, 08.05.2019, 2019/1921 E., 2019/4987 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/522331200"
+    tur: incelenen
+  - ad: "Yargıtay 15. CD, 08.05.2019, 2019/1931 E., 2019/4986 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/522394100"
+    tur: incelenen
+  - ad: "Yargıtay 15. CD, 08.05.2019, 2019/1915 E., 2019/4990 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/522396000"
+    tur: incelenen
+  - ad: "Yargıtay 15. CD, 15.05.2019, 2019/1884 E., 2019/5627 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/524009000"
+    tur: incelenen
+  - ad: "Yargıtay 15. CD, 15.05.2019, 2019/1926 E., 2019/5626 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/524068600"
+    tur: incelenen
+  - ad: "Yargıtay 15. CD, 07.11.2019, 2019/8591 E., 2019/11317 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/566565600"
+    tur: incelenen
+  - ad: "Yargıtay 15. CD, 21.05.2021, 2021/3612 E., 2021/5778 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/705064400"
+    tur: incelenen
 ---
 ## Giriş
 
