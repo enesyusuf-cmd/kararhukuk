@@ -4,7 +4,7 @@ title: 'Örnek karar yazısı başlığı'
 description: 'Ana sayfada başlığın altında görünecek tek cümlelik özet.'
 pubDate: '2026-12-14'
 taslak: true
-kategori: 'ceza-hukuku' # ceza-hukuku, ceza-muhakemesi-hukuku, idare-hukuku, aile-hukuku
+kategori: 'ceza-hukuku' # seçenekler: src/consts.ts içindeki KATEGORILER
 kunye:
   mahkeme: 'Yargıtay ... Hukuk Dairesi'
   esas: '20../...'
