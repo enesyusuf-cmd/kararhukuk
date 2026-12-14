@@ -1,8 +1,48 @@
 ---
-title: "Tutuklama ve Adli Kontrolde Somut Gerekçe ve Ölçülülük: Yargıtay Kararları Işığında Bir Değerlendirme"
+baslik: "Tutuklama ve Adli Kontrolde Somut Gerekçe ve Ölçülülük"
+altBaslik: ""
+ekBaslik: "Yargıtay Kararları Işığında Bir Değerlendirme"
 description: "Yargıtay kararları ışığında tutuklama ve adli kontrolde somut gerekçe zorunluluğu, ölçülülük ilkesi ve ölçüsüz adli kontrol nedeniyle tazminat."
 pubDate: "2026-10-20"
 kategori: "ceza-muhakemesi-hukuku"
+taslak: false
+kararlar:
+  - ad: "Yargıtay CGK, 01.03.2022, 2019/517 E., 2022/129 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/818815500"
+    tur: incelenen
+  - ad: "Yargıtay CGK, 07.06.2022, 2021/232 E., 2022/415 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/806275900"
+    tur: incelenen
+  - ad: "Yargıtay CGK, 08.12.2022, 2021/298 E., 2022/791 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/865552200"
+    tur: incelenen
+  - ad: "Yargıtay 10. CD, 11.12.2023, 2023/15061 E., 2023/10878 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/975548700"
+    tur: incelenen
+  - ad: "Yargıtay 12. CD, 20.05.2026, 2022/9325 E., 2026/5279 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1230433000"
+    tur: incelenen
+  - ad: "Yargıtay 12. CD, 15.06.2026, 2022/8391 E., 2026/6128 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1236204200"
+    tur: incelenen
+  - ad: "Yargıtay 12. CD, 24.06.2026, 2023/2187 E., 2026/6576 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1237936400"
+    tur: incelenen
+  - ad: "Yargıtay 12. CD, 30.09.2026, 2023/4243 E., 2026/7839 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1239588900"
+    tur: incelenen
+  - ad: "Yargıtay 12. CD, 07.10.2026, 2023/6177 E., 2026/8086 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1238339100"
+    tur: incelenen
+  - ad: "Yargıtay 12. CD, 14.10.2026, 2023/4145 E., 2026/8355 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1239465900"
+    tur: incelenen
+  - ad: "AİHM, Alparslan Altan/Türkiye, B. No: 12778/17, 16.04.2019, Türkçe çeviri"
+    url: "https://hudoc.echr.coe.int/eng?i=001-195054"
+    tur: atif
+  - ad: "AİHM, Turan ve Diğerleri/Türkiye, B. No: 75805/16 ve diğerleri, 23.11.2021, Türkçe çeviri"
+    url: "https://hudoc.echr.coe.int/eng?i=001-215088"
+    tur: atif
 ---
 ## Giriş
 
