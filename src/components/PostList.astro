@@ -9,7 +9,14 @@ interface Props {
 const { posts } = Astro.props;
 ---
 
-{posts.length === 0 && <p class="bos" data-reveal>Bu bölümde henüz yazı yok.</p>}
+{posts.length === 0 && (
+	<div class="bos" data-reveal>
+		<svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M6 2.5h8l4 4v15H6zM14 2.5v4h4M9 12h6M9 15.5h6" /></svg>
+		<p class="bos-baslik">Burada henüz yazı yok.</p>
+		<p>Bu alandaki yazılar yayımlandıkça burada listelenecek.</p>
+		<a href="/">Tüm yazılara dön</a>
+	</div>
+)}
 <ul class="grid">
 	{posts.map((post, i) => (
 		<li data-reveal style={`transition-delay:${(i % 3) * 80}ms`}>
@@ -33,13 +40,42 @@ const { posts } = Astro.props;
 
 <style>
 	.bos {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.75rem;
+		padding: 4.5rem 1.5rem;
+		border: 1px dashed var(--separator);
+		border-radius: 16px;
 		text-align: center;
 		color: var(--label-2);
 	}
+	.bos p {
+		margin: 0;
+		max-width: 26rem;
+	}
+	.bos .bos-baslik {
+		font-size: 1.5rem;
+		font-weight: 600;
+		color: var(--label);
+	}
+	.bos a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		margin-top: 0.5rem;
+		padding: 0 1.25rem;
+		border: 1px solid var(--label);
+		border-radius: 10px;
+		color: var(--label);
+		font-weight: 600;
+		text-decoration: none;
+	}
+	/* Yazılar alt alta, tek sütun */
 	.grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
-		gap: 1.5rem;
+		display: flex;
+		flex-direction: column;
+		gap: 1.25rem;
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -115,6 +151,7 @@ const { posts } = Astro.props;
 		text-decoration-color: currentColor;
 	}
 	.desc {
+		max-width: 48rem;
 		margin: 0 0 1rem;
 		color: var(--label-2);
 		flex: 1;

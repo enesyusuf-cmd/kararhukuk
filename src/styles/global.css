@@ -5,7 +5,7 @@
 	--font-ui: 'EB Garamond Variable', Garamond, 'Times New Roman', serif;
 	--font-text: var(--font-ui);
 	--measure: 42rem;
-	--wide: 72rem;
+	--wide: 84rem;
 
 	--bg: #f7f7f5; /* kâğıt */
 	--bg-2: #ffffff; /* kart */
@@ -63,8 +63,14 @@ body {
 	font-size: 1.1875rem; /* 19px: Garamond küçük görünür */
 	line-height: 1.6;
 	overflow-wrap: break-word;
+	/* Alt bilgi kısa sayfalarda da en altta kalsın */
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
 }
 main {
+	flex: 1 0 auto;
+	width: 100%;
 	max-width: var(--measure);
 	margin: 0 auto;
 	padding: 3rem 1.25rem 0;

@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseHead from '../../components/BaseHead.astro';
 import Footer from '../../components/Footer.astro';
 import Header from '../../components/Header.astro';
+import AlanKutulari from '../../components/AlanKutulari.astro';
 import Hero from '../../components/Hero.astro';
 import PostList from '../../components/PostList.astro';
 import { KATEGORILER } from '../../consts';
@@ -27,6 +28,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.taslak && data.ka
 		<Header />
 		<Hero title={ad} subtitle={`${ad} alanındaki karar ve değerlendirme yazıları.`} crumbs={[{ href: '/', ad: 'Yazılar' }, { ad }]} />
 		<main class="wide">
+			<AlanKutulari secili={kategori} />
 			<PostList posts={posts} />
 		</main>
 		<Footer />

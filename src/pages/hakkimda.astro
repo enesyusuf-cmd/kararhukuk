@@ -1,0 +1,112 @@
+---
+import Layout from '../layouts/BlogPost.astro';
+---
+
+<Layout title="Hakkımda" description="Av. Enes Yusuf Şahin hakkında">
+	<p>
+		İstanbul Barosuna kayıtlı avukatım. Doktora çalışmalarımda ve meslek hayatımda gördüğüm, ayrıca
+		ilgilendiğim alanlarda yazılar ve değerlendirmeler paylaşıyorum. Herhangi bir konuda eleştiri ve
+		tavsiyeleriniz için aşağıdaki iletişim bölümünden bana ulaşabilirsiniz.
+	</p>
+
+	<dl class="bilgi">
+		<dt>Baro</dt><dd>İstanbul Barosu</dd>
+		<dt>Eğitim</dt><dd>İstanbul Üniversitesi, Kamu Hukuku, Doktora</dd>
+		<dt>Yazdığı alanlar</dt><dd>Ceza Hukuku, İş Hukuku, Tazminat Hukuku, Gümrük ve Vergi Hukuku</dd>
+	</dl>
+
+	<h2>Yayınlar ve çalışmalar</h2>
+	<ul class="yayinlar">
+		<li>
+			<a href="https://www.seckin.com.tr/kitap/uluslararasi-siginma-hukukunda-geri-itme-enes-yusuf-sahin-s-p-613954095" target="_blank" rel="noopener">Uluslararası Sığınma Hukukunda Geri İtme</a>
+			<span>Kitap · Seçkin Yayıncılık</span>
+		</li>
+	</ul>
+
+	<div class="dugmeler">
+		<!-- Adres sayfa kaynağında düz yazılmaz; tıklanınca birleştirilir (spam botlarına karşı). -->
+		<a href="#" id="iletisim" data-k="av.enesyusufsahin" data-a="outlook.com">İletişim</a>
+		<a href="https://www.linkedin.com/in/enesyusufsahin/" target="_blank" rel="noopener">LinkedIn<span class="gizli"> (yeni sekmede açılır)</span></a>
+	</div>
+</Layout>
+
+<script>
+	const a = document.getElementById('iletisim');
+	a?.addEventListener('click', (e) => {
+		e.preventDefault();
+		location.href = 'mailto:' + a.dataset.k + '@' + a.dataset.a;
+	});
+</script>
+
+<style>
+	.bilgi {
+		display: grid;
+		grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
+		gap: 0.9rem 1.5rem;
+		margin: 2rem 0;
+		padding: 1.5rem;
+		border: 1px solid var(--separator);
+		border-radius: 16px;
+		background: var(--bg-2);
+		font-size: 1.1rem;
+		line-height: 1.5;
+	}
+	.bilgi dt {
+		color: var(--label-2);
+	}
+	.bilgi dd {
+		margin: 0;
+	}
+	.yayinlar {
+		margin: 0 0 2rem;
+		padding: 0;
+		list-style: none;
+	}
+	.yayinlar li {
+		padding: 1rem 1.25rem;
+		border: 1px solid var(--separator);
+		border-radius: 14px;
+		background: var(--bg-2);
+	}
+	.yayinlar a {
+		font-weight: 600;
+	}
+	.yayinlar span {
+		display: block;
+		font-size: 1rem;
+		color: var(--label-2);
+	}
+	.dugmeler {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+	}
+	.dugmeler a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		padding: 0 1.25rem;
+		border: 1px solid var(--label);
+		border-radius: 10px;
+		color: var(--label);
+		font-weight: 600;
+		text-decoration: none;
+	}
+	.gizli {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+	}
+	@media (max-width: 480px) {
+		.bilgi {
+			grid-template-columns: 1fr;
+			gap: 0.15rem;
+		}
+		.bilgi dd {
+			margin-bottom: 0.75rem;
+		}
+	}
+</style>

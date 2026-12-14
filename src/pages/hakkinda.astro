@@ -2,19 +2,33 @@
 import Layout from '../layouts/BlogPost.astro';
 ---
 
-<Layout title="Hakkında" description="Karar Hukuk hakkında">
+<Layout title="Site Hakkında" description="Karar Hukuk sitesi hakkında">
 	<p>
 		Bu site, Av. Enes Yusuf Şahin tarafından ceza hukuku başta olmak üzere muhtelif alanlarda
 		güncel kararların ve değerlendirme yazılarının paylaşılması için kurulmuştur.
 	</p>
-	<!-- Adres sayfa kaynağında düz yazılmaz; tıklanınca birleştirilir (spam botlarına karşı). -->
-	<p><a href="#" id="iletisim" data-k="av.enesyusufsahin" data-a="outlook.com">İletişim</a></p>
+	<h2>Yazılar nasıl düzenlenir</h2>
+	<p>
+		Bu sitedeki yazıların kaynakları doğrulanmakta olup, bir kısmı yapay zekadan faydalanılarak
+		yazılmaktadır.
+	</p>
+	<aside class="uyari" aria-label="Uyarı">
+		<strong>Uyarı</strong>
+		<p>Bu sitedeki yazılar genel bilgilendirme amaçlıdır, hukuki danışmanlık yerine geçmez.</p>
+	</aside>
 </Layout>
 
-<script>
-	const a = document.getElementById('iletisim');
-	a?.addEventListener('click', (e) => {
-		e.preventDefault();
-		location.href = 'mailto:' + a.dataset.k + '@' + a.dataset.a;
-	});
-</script>
+<style>
+	.uyari {
+		margin-top: 2rem;
+		padding: 1.25rem 1.5rem;
+		border: 1px solid var(--separator);
+		border-radius: 14px;
+		background: var(--bg-2);
+		font-size: 1.1rem;
+	}
+	.uyari p {
+		margin: 0.25rem 0 0;
+		color: var(--label-2);
+	}
+</style>

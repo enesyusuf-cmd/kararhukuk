@@ -1,0 +1,81 @@
+---
+import { getCollection } from 'astro:content';
+import { KATEGORILER } from '../consts';
+
+interface Props {
+	secili?: string; // kategori slug'ı; yoksa "Tüm yazılar" seçili
+}
+const { secili } = Astro.props;
+const posts = await getCollection('blog', ({ data }) => !data.taslak);
+const kutular = [
+	{ href: '/', ad: 'Tüm yazılar', sayi: posts.length, aktif: !secili },
+	...KATEGORILER.map((k) => ({
+		href: `/kategori/${k.slug}/`,
+		ad: k.ad,
+		sayi: posts.filter((p) => p.data.kategori === k.slug).length,
+		aktif: secili === k.slug,
+	})),
+];
+---
+
+<nav class="alanlar" aria-label="Hukuk alanları" data-reveal>
+	<p class="baslik">Hukuk alanları</p>
+	{kutular.map((k) => (
+		<a href={k.href} aria-current={k.aktif ? 'page' : undefined}>
+			{k.ad}
+			{k.sayi > 0 && <span class="sayi">{k.sayi}</span>}
+		</a>
+	))}
+</nav>
+
+<style>
+	.alanlar {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+		gap: 0.75rem;
+		margin-bottom: 3rem;
+	}
+	.baslik {
+		grid-column: 1 / -1;
+		margin: 0;
+		font-size: 0.85rem;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+		color: var(--label-2);
+	}
+	a {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem;
+		min-height: 4rem;
+		padding: 0 1.1rem;
+		border: 1px solid var(--separator);
+		border-radius: 14px;
+		background: var(--bg-2);
+		color: var(--label);
+		font-size: 1.1rem;
+		text-decoration: none;
+		transition:
+			border-color 0.2s ease,
+			transform 0.2s ease;
+	}
+	a:hover {
+		border-color: var(--label-2);
+		transform: translateY(-2px);
+	}
+	a[aria-current='page'] {
+		background: var(--label);
+		border-color: var(--label);
+		color: var(--bg);
+		font-weight: 600;
+	}
+	.sayi {
+		opacity: 0.7;
+	}
+	@media (max-width: 640px) {
+		a {
+			min-height: 3rem;
+		}
+	}
+</style>
