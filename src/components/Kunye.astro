@@ -1,0 +1,52 @@
+---
+interface Props {
+	mahkeme: string;
+	esas?: string;
+	karar?: string;
+	tarih?: string;
+}
+const { mahkeme, esas, karar, tarih } = Astro.props;
+---
+
+<aside class="kunye" aria-label="Karar künyesi">
+	<p class="mahkeme">{mahkeme}</p>
+	<dl>
+		{esas && (<div><dt>Esas</dt><dd>{esas}</dd></div>)}
+		{karar && (<div><dt>Karar</dt><dd>{karar}</dd></div>)}
+		{tarih && (<div><dt>Tarih</dt><dd>{tarih}</dd></div>)}
+	</dl>
+</aside>
+<style>
+	.kunye {
+		margin: 0 0 2rem;
+		padding: 1rem 1.25rem;
+		background: var(--bg-2);
+		border-left: 3px solid var(--accent);
+		border-radius: 0 10px 10px 0;
+		font-family: var(--font-ui);
+		font-size: 0.95rem;
+	}
+	.mahkeme {
+		margin: 0 0 0.5rem;
+		font-weight: 600;
+		color: var(--label);
+	}
+	dl {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 1.5rem;
+		margin: 0;
+	}
+	dt {
+		display: inline;
+		color: var(--label-2);
+	}
+	dt::after {
+		content: ': ';
+	}
+	dd {
+		display: inline;
+		margin: 0;
+		font-variant-numeric: tabular-nums;
+	}
+</style>

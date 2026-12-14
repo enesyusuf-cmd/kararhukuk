@@ -1,0 +1,39 @@
+---
+import { SITE_TITLE } from '../consts';
+import HeaderLink from './HeaderLink.astro';
+---
+
+<header>
+	<nav aria-label="Ana menü">
+		<a class="site-title" href="/">{SITE_TITLE}</a>
+		<div class="links">
+			<HeaderLink href="/">Yazılar</HeaderLink>
+			<HeaderLink href="/hakkinda">Hakkında</HeaderLink>
+		</div>
+	</nav>
+</header>
+<style>
+	header {
+		border-bottom: 1px solid var(--separator);
+	}
+	nav {
+		max-width: var(--measure);
+		margin: 0 auto;
+		padding: 0 1.25rem;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+	.site-title {
+		font-weight: 700;
+		font-size: 1.1rem;
+		color: var(--label);
+		text-decoration: none;
+		padding: 0.9rem 0;
+	}
+	.links {
+		display: flex;
+		gap: 0.25rem;
+	}
+</style>

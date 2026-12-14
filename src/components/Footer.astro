@@ -1,0 +1,24 @@
+---
+import { SITE_TITLE } from '../consts';
+---
+
+<footer>
+	<p>© {new Date().getFullYear()} {SITE_TITLE} · <a href="/rss.xml">RSS</a></p>
+	<p class="note">Bu sitedeki yazılar genel bilgilendirme amaçlıdır, hukuki danışmanlık yerine geçmez.</p>
+</footer>
+<style>
+	footer {
+		max-width: var(--measure);
+		margin: 4rem auto 0;
+		padding: 1.5rem 1.25rem 3rem;
+		border-top: 1px solid var(--separator);
+		color: var(--label-2);
+		font-size: 0.875rem;
+	}
+	p {
+		margin: 0 0 0.5rem;
+	}
+	a {
+		color: inherit;
+	}
+</style>
