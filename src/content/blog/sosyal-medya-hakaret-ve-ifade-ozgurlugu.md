@@ -1,8 +1,48 @@
 ---
-title: 'Sosyal Medya Paylaşımlarında Hakaret ile İfade Özgürlüğünün Sınırı: Yargıtay 4. Ceza Dairesinin 2025-2026 Kararları Işığında Bir Değerlendirme'
+baslik: "Sosyal Medya Paylaşımlarında Hakaret ile İfade Özgürlüğünün Sınırı"
+altBaslik: ""
+ekBaslik: "Yargıtay 4. Ceza Dairesinin 2025-2026 Kararları Işığında Bir Değerlendirme"
 description: 'Yargıtay 4. Ceza Dairesinin on kararı üzerinden, sosyal medya paylaşımlarında ağır eleştiri ile hakaret arasındaki sınırın nasıl çizildiği.'
 pubDate: '2026-07-02'
 kategori: 'ceza-hukuku'
+taslak: false
+kararlar:
+  - ad: "Yargıtay 4. CD, 21.04.2025, 2023/13254 E., 2025/7261 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1154124300"
+    tur: incelenen
+  - ad: "Yargıtay 4. CD, 27.05.2025, 2022/14549 E., 2025/10012 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1169016700"
+    tur: incelenen
+  - ad: "Yargıtay 4. CD, 22.09.2025, 2025/6431 E., 2025/13939 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1182392900"
+    tur: incelenen
+  - ad: "Yargıtay 4. CD, 27.10.2025, 2022/12643 E., 2025/17035 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1192347100"
+    tur: incelenen
+  - ad: "Yargıtay 4. CD, 04.12.2025, 2023/6502 E., 2025/20139 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1192676200"
+    tur: incelenen
+  - ad: "Yargıtay 4. CD, 16.12.2025, 2023/10661 E., 2025/20866 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1191391400"
+    tur: incelenen
+  - ad: "Yargıtay 4. CD, 12.01.2026, 2023/14392 E., 2026/1056 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1206261700"
+    tur: incelenen
+  - ad: "Yargıtay 4. CD, 05.03.2026, 2024/4994 E., 2026/4774 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1212860100"
+    tur: incelenen
+  - ad: "Yargıtay 4. CD, 10.03.2026, 2024/3178 E., 2026/4940 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1214348100"
+    tur: incelenen
+  - ad: "Yargıtay 4. CD, 02.06.2026, 2024/9946 E., 2026/10367 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1225593900"
+    tur: incelenen
+  - ad: "AYM, 14.12.2016, E. 2016/25, K. 2016/186"
+    url: "https://normkararlarbilgibankasi.anayasa.gov.tr/ND/2016/186"
+    tur: atif
+  - ad: "AİHM, Vedat Şorli/Türkiye, B. No: 42048/19, 19.10.2021"
+    url: "https://hudoc.echr.coe.int/eng?i=001-216529"
+    tur: atif
 ---
 ## Giriş
 
