@@ -5,25 +5,32 @@ import { KATEGORILER } from './consts';
 
 const slugs = KATEGORILER.map((k) => k.slug) as [string, ...string[]];
 
+// Yönetim panelinden (Pages CMS) boş bırakılan alanlar "" veya null olarak kaydedilebilir; bunları "yok" say.
+const bos = (v: unknown) => (v === '' || v === null ? undefined : v);
+const metin = z.preprocess(bos, z.string().optional());
+
 const blog = defineCollection({
 	loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
 	schema: z.object({
 		title: z.string(),
 		description: z.string(),
 		pubDate: z.coerce.date(),
-		updatedDate: z.coerce.date().optional(),
-		taslak: z.boolean().default(false),
+		updatedDate: z.preprocess(bos, z.coerce.date().optional()),
+		taslak: z.preprocess(bos, z.boolean().default(false)),
 		// src/consts.ts içindeki kategorilerden biri; yanlış yazılırsa site derlenmez.
-		kategori: z.enum(slugs).optional(),
-		// Yazı bir karar hakkındaysa künyesi başlığın altında kutu olarak görünür.
-		kunye: z
-			.object({
-				mahkeme: z.string(),
-				esas: z.string().optional(),
-				karar: z.string().optional(),
-				tarih: z.string().optional(),
-			})
-			.optional(),
+		kategori: z.preprocess(bos, z.enum(slugs).optional()),
+		// Yazı bir karar hakkındaysa künyesi başlığın altında kutu olarak görünür. Mahkeme boşsa kutu çıkmaz.
+		kunye: z.preprocess(
+			(v) => (v && typeof v === 'object' && (v as { mahkeme?: unknown }).mahkeme ? v : undefined),
+			z
+				.object({
+					mahkeme: z.string(),
+					esas: metin,
+					karar: metin,
+					tarih: metin,
+				})
+				.optional(),
+		),
 	}),
 });
 

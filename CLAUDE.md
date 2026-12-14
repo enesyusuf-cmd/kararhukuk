@@ -10,3 +10,4 @@ Astro ile yapılmış statik blog. Yazılar `src/content/blog/` içinde Markdown
 - Arayüz metinleri Türkçe. Renkler `src/styles/global.css` içinde; yeni renk eklersen kontrastı 4.5:1 üstünde tut.
 - Avukatlık reklam yasağına (TBB Meslek Kuralları) aykırı ifade (övgü, iş çağrısı, başarı vaadi) yazma.
 - Her yazıya `kategori:` ver (src/consts.ts içindeki slug'lardan biri). Kategorisiz yazı sadece "Tüm yazılar"da görünür. Yeni kategori = consts.ts'ye bir satır; menü ve sayfa kendiliğinden oluşur.
+- Yönetim paneli: Pages CMS (app.pagescms.org), ayarı kökteki `.pages.yml`. Kullanıcı yazıları oradan da düzenler; değişiklikleri çekmeden (git pull) işe başlama. consts.ts'ye kategori eklenirse `.pages.yml` içindeki listeye de ekle. Panelden yüklenen görseller `public/uploads/` içine gider.

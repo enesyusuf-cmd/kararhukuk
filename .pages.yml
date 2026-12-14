@@ -1,0 +1,88 @@
+# Pages CMS yönetim paneli ayarı (https://app.pagescms.org).
+# Kategori listesi src/consts.ts ile aynı olmalı; orada kategori eklenirse buraya da ekle.
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: yazilar
+    label: Yazılar
+    type: collection
+    path: src/content/blog
+    exclude: [ornek-karar-yazisi.md]
+    filename:
+      template: '{primary}.md'
+      field: create
+    view:
+      fields: [title, pubDate, taslak]
+      primary: title
+      sort: [pubDate, title]
+      default:
+        sort: pubDate
+        order: desc
+    fields:
+      - name: title
+        label: Başlık
+        type: string
+        required: true
+      - name: description
+        label: Kısa özet
+        type: text
+        required: true
+        description: Ana sayfada başlığın altında görünen tek cümle.
+      - name: pubDate
+        label: Yayın tarihi
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: updatedDate
+        label: Güncelleme tarihi
+        type: date
+        default: ""
+        description: Yazıyı sonradan önemli ölçüde değiştirdiysen doldur; yoksa boş bırak.
+        options:
+          format: yyyy-MM-dd
+      - name: taslak
+        label: Taslak
+        type: boolean
+        default: true
+        description: İşaretliyken yazı sitede görünmez. Yayına almak için işareti kaldır.
+      - name: kategori
+        label: Hukuk alanı
+        type: select
+        options:
+          placeholder: Alan seç
+          values:
+            - { value: ceza-hukuku, label: Ceza Hukuku }
+            - { value: ceza-muhakemesi-hukuku, label: Ceza Muhakemesi Hukuku }
+            - { value: idare-hukuku, label: İdare Hukuku }
+            - { value: aile-hukuku, label: Aile Hukuku }
+            - { value: anayasa-hukuku, label: Anayasa Hukuku }
+            - { value: borclar-hukuku, label: Borçlar Hukuku }
+            - { value: esya-hukuku, label: Eşya Hukuku }
+            - { value: ticaret-hukuku, label: Ticaret Hukuku }
+            - { value: is-hukuku, label: İş Hukuku }
+            - { value: medeni-usul-hukuku, label: Medeni Usul Hukuku }
+            - { value: icra-ve-iflas-hukuku, label: İcra ve İflas Hukuku }
+      - name: kunye
+        label: Karar künyesi
+        type: object
+        description: Yazı bir karar hakkındaysa doldur. Bilgileri karar metninden aynen al. Mahkeme boşsa künye kutusu görünmez.
+        fields:
+          - name: mahkeme
+            label: Mahkeme / Daire
+            type: string
+          - name: esas
+            label: Esas No
+            type: string
+          - name: karar
+            label: Karar No
+            type: string
+          - name: tarih
+            label: Karar tarihi
+            type: string
+            description: gg.aa.yyyy biçiminde, ör. 14.12.2026
+      - name: body
+        label: Yazı
+        type: rich-text
