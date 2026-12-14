@@ -1,6 +1,7 @@
 /* Kâğıt ve Mürekkep (Hukuk Masası paleti): gri kâğıt zemin, siyah mürekkep, renk yok.
    Kontrastlar: #1A1A1A/#F7F7F5 16.2:1, #5F5F5C/#F7F7F5 6.0:1, koyu modda en düşük 6.7:1. */
 :root {
+	color-scheme: light;
 	--font-ui: 'EB Garamond Variable', Garamond, 'Times New Roman', serif;
 	--font-text: var(--font-ui);
 	--measure: 42rem;
@@ -20,8 +21,22 @@
 	--band-label: #f7f7f5;
 	--band-label-2: #b8b8b3;
 }
+/* Koyu mod: düğmeyle seçilir; seçilmemişse cihaz ayarına uyar. */
+html[data-tema='koyu'] {
+	color-scheme: dark;
+	--bg: #1a1a1a;
+	--bg-2: #232322;
+	--label: #f7f7f5;
+	--label-2: #a9a9a4;
+	--accent: #f7f7f5;
+	--separator: #33332f;
+	--shadow: 0 12px 40px rgb(0 0 0 / 0.45);
+	--band: #111110;
+	--band-2: #262624;
+}
+/* JS kapalıysa cihaz ayarı */
 @media (prefers-color-scheme: dark) {
-	:root {
+	html:not([data-tema]) {
 		--bg: #1a1a1a;
 		--bg-2: #232322;
 		--label: #f7f7f5;

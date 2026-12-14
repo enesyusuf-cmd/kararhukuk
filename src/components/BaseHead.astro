@@ -27,4 +27,16 @@ const fullTitle = title === SITE_TITLE ? title : `${title} · ${SITE_TITLE}`;
 <meta property="og:url" content={Astro.url} />
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
-<script is:inline>document.documentElement.classList.add('js');</script>
+<script is:inline>
+	(() => {
+		const d = document.documentElement;
+		d.classList.add('js');
+		// Önce kayıtlı seçim, yoksa cihaz ayarı. Boyamadan önce çalışır, beyaz parlama olmaz.
+		const mq = matchMedia('(prefers-color-scheme: dark)');
+		const kayitli = localStorage.getItem('tema');
+		d.dataset.tema = kayitli || (mq.matches ? 'koyu' : 'acik');
+		mq.addEventListener('change', (e) => {
+			if (!localStorage.getItem('tema')) d.dataset.tema = e.matches ? 'koyu' : 'acik';
+		});
+	})();
+</script>

@@ -23,6 +23,10 @@ const yazilarAktif = path === '/' || path.startsWith('/blog') || path.startsWith
 				</ul>
 			</details>
 			<a class="item" href="/hakkinda/" aria-current={path.startsWith('/hakkinda') ? 'page' : undefined}>Hakkında</a>
+			<button class="item tema" type="button" aria-label="Koyu mod" aria-pressed="false">
+				<svg class="ay" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></svg>
+				<svg class="gunes" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" /></g></svg>
+			</button>
 		</div>
 	</nav>
 </header>
@@ -32,6 +36,18 @@ const yazilarAktif = path === '/' || path.startsWith('/blog') || path.startsWith
 	const onScroll = () => header.classList.toggle('scrolled', scrollY > 24);
 	onScroll();
 	addEventListener('scroll', onScroll, { passive: true });
+
+	// Koyu mod düğmesi
+	const temaBtn = document.querySelector<HTMLButtonElement>('.tema')!;
+	const root = document.documentElement;
+	const guncelle = () => temaBtn.setAttribute('aria-pressed', String(root.dataset.tema === 'koyu'));
+	guncelle();
+	new MutationObserver(guncelle).observe(root, { attributes: true, attributeFilter: ['data-tema'] });
+	temaBtn.addEventListener('click', () => {
+		const yeni = root.dataset.tema === 'koyu' ? 'acik' : 'koyu';
+		root.dataset.tema = yeni;
+		localStorage.setItem('tema', yeni);
+	});
 
 	// Menü dışına tıklayınca veya Esc'ye basınca kapat.
 	const menu = document.querySelector<HTMLDetailsElement>('details.menu');
@@ -146,6 +162,19 @@ const yazilarAktif = path === '/' || path.startsWith('/blog') || path.startsWith
 	}
 	.item[aria-current='page'] {
 		font-weight: 600;
+	}
+	.tema {
+		justify-content: center;
+		width: 44px;
+		padding: 0;
+		font: inherit;
+	}
+	.tema .gunes,
+	:global(html[data-tema='koyu']) .tema .ay {
+		display: none;
+	}
+	:global(html[data-tema='koyu']) .tema .gunes {
+		display: block;
 	}
 	summary::-webkit-details-marker {
 		display: none;
