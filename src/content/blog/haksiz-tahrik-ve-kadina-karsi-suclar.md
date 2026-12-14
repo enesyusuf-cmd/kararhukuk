@@ -1,8 +1,42 @@
 ---
-title: "Kadına Karşı Kasten Öldürme Suçlarında Haksız Tahrik: Yargıtay 1. ve 3. Ceza Dairelerinin Kararları Işığında Bir Değerlendirme"
+baslik: "Kadına Karşı Kasten Öldürme Suçlarında Haksız Tahrik"
+altBaslik: ""
+ekBaslik: "Yargıtay 1. ve 3. Ceza Dairelerinin Kararları Işığında Bir Değerlendirme"
 description: "Yargıtay kararları ışığında kadına karşı kasten öldürme suçlarında haksız tahrikin kabulü, indirim oranı ve TCK m. 82/1-f ile birlikte uygulanması."
 pubDate: "2026-07-15"
 kategori: "ceza-hukuku"
+taslak: false
+kararlar:
+  - ad: "Yargıtay 3. CD, 10.04.2018, 2017/11578 E., 2018/6429 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/414644900"
+    tur: incelenen
+  - ad: "Yargıtay 1. CD, 05.06.2018, 2018/1926 E., 2018/2757 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/428958500"
+    tur: incelenen
+  - ad: "Yargıtay 1. CD, 21.01.2019, 2018/4196 E., 2019/32 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/481697400"
+    tur: incelenen
+  - ad: "Yargıtay 1. CD, 29.03.2021, 2019/893 E., 2021/5401 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/649389700"
+    tur: incelenen
+  - ad: "Yargıtay 1. CD, 05.03.2025, 2023/9602 E., 2025/1699 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1129869600"
+    tur: incelenen
+  - ad: "Yargıtay 1. CD, 11.06.2025, 2024/110 E., 2025/4603 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1159768600"
+    tur: incelenen
+  - ad: "Yargıtay 1. CD, 29.09.2025, 2024/4469 E., 2025/6535 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1187903400"
+    tur: incelenen
+  - ad: "Yargıtay 1. CD, 24.11.2025, 2024/5097 E., 2025/8191 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1185141900"
+    tur: incelenen
+  - ad: "Yargıtay 1. CD, 14.04.2026, 2025/819 E., 2026/2891 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1213343100"
+    tur: incelenen
+  - ad: "Yargıtay 1. CD, 29.06.2026, 2025/83 E., 2026/4995 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1237476900"
+    tur: incelenen
 ---
 ## Giriş
 
