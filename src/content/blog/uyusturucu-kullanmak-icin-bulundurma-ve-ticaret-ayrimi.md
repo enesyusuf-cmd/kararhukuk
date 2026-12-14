@@ -1,8 +1,42 @@
 ---
-title: "Uyuşturucu Madde Suçlarında Kullanmak İçin Bulundurma ile Ticaret Ayrımı: Yargıtay 8. ve 10. Ceza Dairelerinin 2024-2026 Kararları Işığında Bir Değerlendirme"
+baslik: "Uyuşturucu Madde Suçlarında Kullanmak İçin Bulundurma ile Ticaret Ayrımı"
+altBaslik: ""
+ekBaslik: "Yargıtay 8. ve 10. Ceza Dairelerinin 2024-2026 Kararları Işığında Bir Değerlendirme"
 description: "Yargıtay 8. ve 10. Ceza Dairelerinin on kararı üzerinden, hassas terazi, miktar ve ihbar gibi olguların kullanmak için bulundurma ile ticaret ayrımında nasıl değerlendirildiği."
 pubDate: "2026-11-01"
 kategori: "ceza-hukuku"
+taslak: false
+kararlar:
+  - ad: "Yargıtay 8. CD, 08.07.2024, 2024/12872 E., 2024/5983 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1094659400"
+    tur: incelenen
+  - ad: "Yargıtay 8. CD, 26.09.2024, 2024/12779 E., 2024/7122 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1106057700"
+    tur: incelenen
+  - ad: "Yargıtay 8. CD, 10.12.2024, 2024/13743 E., 2024/9466 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1117066200"
+    tur: incelenen
+  - ad: "Yargıtay 8. CD, 18.11.2025, 2024/21840 E., 2025/8978 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1191312100"
+    tur: incelenen
+  - ad: "Yargıtay 8. CD, 11.02.2026, 2025/3743 E., 2026/1912 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1216621200"
+    tur: incelenen
+  - ad: "Yargıtay 8. CD, 24.03.2026, 2025/11345 E., 2026/4141 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1233709300"
+    tur: incelenen
+  - ad: "Yargıtay 8. CD, 20.04.2026, 2025/11207 E., 2026/5193 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1236179600"
+    tur: incelenen
+  - ad: "Yargıtay 10. CD, 20.05.2026, 2021/12432 E., 2026/7274 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1231403400"
+    tur: incelenen
+  - ad: "Yargıtay 8. CD, 24.06.2026, 2026/5389 E., 2026/9111 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1229527800"
+    tur: incelenen
+  - ad: "Yargıtay 8. CD, 30.06.2026, 2025/4648 E., 2026/9493 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1228057000"
+    tur: incelenen
 ---
 ## Giriş
 
