@@ -11,7 +11,11 @@ type Props = CollectionEntry<'blog'>;
 
 const post = Astro.props;
 const { Content, headings } = await render(post);
-const kararlar = kararlariBul(post.body);
+// Panelde "İncelenen kararlar" doldurulmuşsa o liste, yoksa gövdedeki karar bağlantıları kullanılır.
+const elle = (post.data.kararlar ?? [])
+	.filter((k) => k.ad && k.url)
+	.map((k) => ({ ad: k.ad!, url: k.url!, incelenen: k.tur !== 'atif' }));
+const kararlar = elle.length ? elle : kararlariBul(post.body);
 ---
 
 <BlogPost {...post.data} basliklar={headings.filter((h) => h.depth <= 3)} kararlar={kararlar}>
