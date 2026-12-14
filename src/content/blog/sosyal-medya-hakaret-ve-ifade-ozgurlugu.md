@@ -1,7 +1,7 @@
 ---
 title: 'Sosyal Medya Paylaşımlarında Hakaret ile İfade Özgürlüğünün Sınırı: Yargıtay 4. Ceza Dairesinin 2025-2026 Kararları Işığında Bir Değerlendirme'
 description: 'Yargıtay 4. Ceza Dairesinin on kararı üzerinden, sosyal medya paylaşımlarında ağır eleştiri ile hakaret arasındaki sınırın nasıl çizildiği.'
-pubDate: '2026-12-14'
+pubDate: '2026-07-02'
 kategori: 'ceza-hukuku'
 ---
 ## Giriş
