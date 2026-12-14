@@ -9,11 +9,12 @@ interface Props {
 	crumbs?: Crumb[];
 	stats?: { deger: string; etiket: string }[];
 	genis?: boolean; // yazı sayfasının üç sütunlu düzeniyle aynı genişlik
+	yazi?: boolean; // yazı sayfası: telefonda başlık, ana metnin (21px) iki katı
 }
-const { title, subtitle, crumbs = [], stats = [], genis = false } = Astro.props;
+const { title, subtitle, crumbs = [], stats = [], genis = false, yazi = false } = Astro.props;
 ---
 
-<section class="hero">
+<section class:list={["hero", { yazi }]}>
 	<div class:list={["inner", { genis }]}>
 		<div class="text">
 			{crumbs.length > 0 && (
@@ -170,6 +171,12 @@ const { title, subtitle, crumbs = [], stats = [], genis = false } = Astro.props;
 		.stat {
 			min-width: 0;
 			padding: 0.75rem 1.1rem;
+		}
+	}
+	@media (max-width: 640px) {
+		.yazi h1 {
+			font-size: 2.625rem;
+			line-height: 1.15;
 		}
 	}
 </style>

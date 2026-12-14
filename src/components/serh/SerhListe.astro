@@ -9,8 +9,6 @@ interface Props {
 	kod: 'tck' | 'cmk';
 }
 const k = KANUNLAR[Astro.props.kod];
-const maddeSayisi = k.a.filter((x) => x.n !== 'Ek bilgi').length;
-const baslikSayisi = k.g.filter((g) => g.m.length > 0).length;
 const ilkAcik = k.g.findIndex((g) => g.m.length > 0);
 const baslik = `${k.kisa} Şerhi`;
 ---
@@ -25,7 +23,7 @@ const baslik = `${k.kisa} Şerhi`;
 		<Hero title={baslik} subtitle={`${k.ad} — madde metinleri, gerekçe, şerh ve ilgili kararlar`} crumbs={[{ ad: baslik }]} />
 		<main class="wide serh">
 			<div class="ozet">
-				<p>{maddeSayisi} madde, {baslikSayisi} başlık altında.</p>
+				<p class="not">{k.kisa} şerhi devam eden bir projenin ürünüdür.</p>
 				<button type="button" class="hepsi" data-acik="0">Tümünü aç</button>
 			</div>
 			{k.g.map((g, gi) =>
@@ -84,6 +82,9 @@ const baslik = `${k.kisa} Şerhi`;
 	}
 	.ozet p {
 		margin: 0;
+	}
+	.ozet .not {
+		font-style: italic;
 	}
 	.hepsi {
 		min-height: 44px;

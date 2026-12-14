@@ -30,7 +30,7 @@ const crumbs = kategori
 	</head>
 	<body>
 		<Header />
-		<Hero title={title} crumbs={crumbs} genis>
+		<Hero title={title} crumbs={crumbs} genis yazi={!!pubDate}>
 			{pubDate && (
 				<p class="date">
 					<FormattedDate date={pubDate} />
