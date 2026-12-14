@@ -1,50 +1,54 @@
 ---
-baslik: "Uyuşturucu Madde Suçlarında Kullanmak İçin Bulundurma ile Ticaret Ayrımı"
-altBaslik: ""
-ekBaslik: "Yargıtay 8. ve 10. Ceza Dairelerinin 2024-2026 Kararları Işığında Bir Değerlendirme"
-description: "Yargıtay 8. ve 10. Ceza Dairelerinin on kararı üzerinden, hassas terazi, miktar ve ihbar gibi olguların kullanmak için bulundurma ile ticaret ayrımında nasıl değerlendirildiği."
-pubDate: "2026-11-01"
-kategori: "ceza-hukuku"
+baslik: Uyuşturucu Madde Suçlarında Kullanmak İçin Bulundurma ile Ticaret Ayrımı
+ekBaslik: >-
+  Yargıtay 8. ve 10. Ceza Dairelerinin 2024-2026 Kararları Işığında Bir
+  Değerlendirme
+description: >-
+  Yargıtay 8. ve 10. Ceza Dairelerinin on kararı üzerinden, hassas terazi,
+  miktar ve ihbar gibi olguların kullanmak için bulundurma ile ticaret ayrımında
+  nasıl değerlendirildiği.
+pubDate: 2026-11-01
 taslak: false
+kategori: ceza-hukuku
 kararlar:
-  - ad: "Yargıtay 8. CD, 08.07.2024, 2024/12872 E., 2024/5983 K."
-    url: "https://mevzuat.adalet.gov.tr/ictihat/1094659400"
+  - ad: Yargıtay 8. CD, 08.07.2024, 2024/12872 E., 2024/5983 K.
+    url: https://mevzuat.adalet.gov.tr/ictihat/1094659400
     tur: incelenen
-  - ad: "Yargıtay 8. CD, 26.09.2024, 2024/12779 E., 2024/7122 K."
-    url: "https://mevzuat.adalet.gov.tr/ictihat/1106057700"
+  - ad: Yargıtay 8. CD, 26.09.2024, 2024/12779 E., 2024/7122 K.
+    url: https://mevzuat.adalet.gov.tr/ictihat/1106057700
     tur: incelenen
-  - ad: "Yargıtay 8. CD, 10.12.2024, 2024/13743 E., 2024/9466 K."
-    url: "https://mevzuat.adalet.gov.tr/ictihat/1117066200"
+  - ad: Yargıtay 8. CD, 10.12.2024, 2024/13743 E., 2024/9466 K.
+    url: https://mevzuat.adalet.gov.tr/ictihat/1117066200
     tur: incelenen
-  - ad: "Yargıtay 8. CD, 18.11.2025, 2024/21840 E., 2025/8978 K."
-    url: "https://mevzuat.adalet.gov.tr/ictihat/1191312100"
+  - ad: Yargıtay 8. CD, 18.11.2025, 2024/21840 E., 2025/8978 K.
+    url: https://mevzuat.adalet.gov.tr/ictihat/1191312100
     tur: incelenen
-  - ad: "Yargıtay 8. CD, 11.02.2026, 2025/3743 E., 2026/1912 K."
-    url: "https://mevzuat.adalet.gov.tr/ictihat/1216621200"
+  - ad: Yargıtay 8. CD, 11.02.2026, 2025/3743 E., 2026/1912 K.
+    url: https://mevzuat.adalet.gov.tr/ictihat/1216621200
     tur: incelenen
-  - ad: "Yargıtay 8. CD, 24.03.2026, 2025/11345 E., 2026/4141 K."
-    url: "https://mevzuat.adalet.gov.tr/ictihat/1233709300"
+  - ad: Yargıtay 8. CD, 24.03.2026, 2025/11345 E., 2026/4141 K.
+    url: https://mevzuat.adalet.gov.tr/ictihat/1233709300
     tur: incelenen
-  - ad: "Yargıtay 8. CD, 20.04.2026, 2025/11207 E., 2026/5193 K."
-    url: "https://mevzuat.adalet.gov.tr/ictihat/1236179600"
+  - ad: Yargıtay 8. CD, 20.04.2026, 2025/11207 E., 2026/5193 K.
+    url: https://mevzuat.adalet.gov.tr/ictihat/1236179600
     tur: incelenen
-  - ad: "Yargıtay 10. CD, 20.05.2026, 2021/12432 E., 2026/7274 K."
-    url: "https://mevzuat.adalet.gov.tr/ictihat/1231403400"
+  - ad: Yargıtay 10. CD, 20.05.2026, 2021/12432 E., 2026/7274 K.
+    url: https://mevzuat.adalet.gov.tr/ictihat/1231403400
     tur: incelenen
-  - ad: "Yargıtay 8. CD, 24.06.2026, 2026/5389 E., 2026/9111 K."
-    url: "https://mevzuat.adalet.gov.tr/ictihat/1229527800"
+  - ad: Yargıtay 8. CD, 24.06.2026, 2026/5389 E., 2026/9111 K.
+    url: https://mevzuat.adalet.gov.tr/ictihat/1229527800
     tur: incelenen
-  - ad: "Yargıtay 8. CD, 30.06.2026, 2025/4648 E., 2026/9493 K."
-    url: "https://mevzuat.adalet.gov.tr/ictihat/1228057000"
+  - ad: Yargıtay 8. CD, 30.06.2026, 2025/4648 E., 2026/9493 K.
+    url: https://mevzuat.adalet.gov.tr/ictihat/1228057000
     tur: incelenen
 ---
 ## Giriş
 
-Uyuşturucu veya uyarıcı madde ele geçirilen dosyalarda yargılamanın sonucunu çoğu kez belirleyen soru, sanığın maddeyi kendisi kullanmak için mi, yoksa başkalarına vermek veya satmak için mi bulundurduğudur. İki ihtimal arasındaki fark, ceza miktarı bakımından son derece büyüktür. Kullanmak için bulundurma suçu iki yıldan beş yıla kadar hapis cezası gerektirirken ve kural olarak kamu davasının açılmasının ertelenmesi ile hükmün açıklanmasının geri bırakılması kurumlarına bağlanmışken, ticaret suçunun cezası on yıldan az olmamak üzere hapis ve adli para cezasıdır; maddenin türüne göre bu ceza yarı oranında artırılır.
+Uyuşturucu veya uyarıcı madde ele geçirilen ceza dosyalarında yargılamanın sonucunu çoğu zaman  sanığın maddeyi kendisinin kullanmak için mi, yoksa başkalarına vermek veya satmak için mi bulundurduğunun tespitine bağlıdır. Buna göre ceza miktarı önemli ölçüde artabilmektedir. Kullanmak için bulundurma suçu iki yıldan beş yıla kadar hapis cezası gerektirir ve kural olarak kamu davasının açılmasının ertelenmesi (KDAE) ile hükmün açıklanmasının geri bırakılması kurumlarına (HAGB) kararı verilebilir. Buna karşın, uyuşturucu veya uyarıcı madde ticareti suçunun cezası on yıldan az olmamak üzere hapis ve adli para cezasıdır; uygulanacak madde hükmüne göre  bu ceza yarı oranında artırılır.
 
-Uygulamada sanıkların büyük bölümü, ele geçen maddeyi kullanmak amacıyla bulundurduğunu savunmakta; iddia makamı ise hassas terazi, maddenin miktarı ve çeşitliliği, ihbar ve tanık beyanları gibi olgulara dayanarak ticaret suçundan cezalandırma talep etmektedir. Kanunda kişisel kullanım sınırına ilişkin sayısal bir ölçüt bulunmadığından, ayrım tamamen delillerin değerlendirilmesine ve "şüpheden sanık yararlanır" ilkesinin uygulanış biçimine bağlıdır.
+Uygulamada sanıkların büyük bölümü, ele geçen maddeyi kullanmak amacıyla bulundurduğunu savunmakta; iddia makamı ise **hassas terazi, maddenin miktarı ve çeşitliliği, ihbar ve tanık beyanları** gibi olgulara dayanarak ticaret suçundan cezalandırma talep etmektedir. Kanunda kişisel kullanım sınırına ilişkin sayısal bir ölçüt bulunmadığından, ayrım tamamen delillerin değerlendirilmesine ve "şüpheden sanık yararlanır" ilkesinin uygulanış biçimine bağlıdır.
 
-Bu yazıda, söz konusu alanda temyiz incelemesi yapan Yargıtay 8. Ceza Dairesinin 2024, 2025 ve 2026 yıllarında verdiği dokuz karar ile Yargıtay 10. Ceza Dairesinin 2026 tarihli bir kararı incelenmektedir. Kararların tamamı açık erişimli UYAP içtihat veri tabanında yayımlanmış olup her birine bağlantı verilmiştir. İncelemenin amacı, Dairenin hangi olguları ticaretin "emaresi" olarak kabul ettiğini, hangi durumda şüphenin sanık lehine değerlendirildiğini ve kararlar arasında bir tutarlılık bulunup bulunmadığını ortaya koymaktır.
+Bu yazıda, bu suç tiplerine ilişkin temyiz incelemesi yapan Yargıtay 8. Ceza Dairesinin 2024, 2025 ve 2026 yıllarında verdiği dokuz karar ile Yargıtay 10. Ceza Dairesinin 2026 tarihli bir kararı incelenmektedir. İncelemenin amacı, Dairenin hangi olguları ticaretin "emaresi" olarak kabul ettiğini, hangi durumda şüphenin sanık lehine değerlendirildiğini ve kararlar arasında bir tutarlılık bulunup bulunmadığını ortaya koymaktır.
 
 ## I. Normatif Çerçeve
 
@@ -52,13 +56,13 @@ Bu yazıda, söz konusu alanda temyiz incelemesi yapan Yargıtay 8. Ceza Dairesi
 
 **2. Kullanmak için bulundurma (TCK m. 191/1).** Kullanmak için uyuşturucu veya uyarıcı madde satın alan, kabul eden veya bulunduran ya da kullanan kişi, iki yıldan beş yıla kadar hapis cezası ile cezalandırılır. Soruşturma evresinde CMK m. 171'deki şartlar aranmaksızın beş yıl süreyle kamu davasının açılmasının ertelenmesine karar verilir (m. 191/2).
 
-**3. İki suç arasındaki ilişki.** 188. maddenin üçüncü fıkrasında sayılan "satın almak, kabul etmek, bulundurmak" hareketleri ile 191. maddenin birinci fıkrasındaki hareketler aynıdır. İki suçu birbirinden ayıran unsur, failin **amacıdır**: Madde kişisel kullanım dışında bir amaçla bulunduruluyorsa 188, kullanmak için bulunduruluyorsa 191. madde uygulanır. Amaç bir iç olgu olduğundan, ancak dış dünyadaki olgulardan çıkarılabilir; incelenen kararların tamamı da bu dış olguların nasıl değerlendirileceği üzerinde yoğunlaşmaktadır.
+**3. İki suç arasındaki ilişki.** 188. maddenin üçüncü fıkrasında sayılan "satın almak, kabul etmek, bulundurmak" hareketleri ile 191. maddenin birinci fıkrasındaki hareketler aynıdır. İki suçu birbirinden ayıran unsur, failin **amacıdır**: Madde kişisel kullanım dışında bir amaçla bulunduruluyorsa 188, kullanmak için bulunduruluyorsa 191. madde uygulanır. Uyuşturucu maddenin bulunmasının amacının tespitinde ise, somut bilgi ve delillere dayanılmaktadır. 
 
 **4. Suç vasfının değişmesi hâlinde hükmün açıklanmasının geri bırakılması (TCK m. 191/8).** 188. veya 190. madde kapsamında yürütülen kovuşturmada suçun münhasıran 191. madde kapsamına girdiğinin anlaşılması hâlinde, sanık hakkında bu madde hükümleri çerçevesinde hükmün açıklanmasının geri bırakılması kararı verilir. Ticaret iddiasıyla açılan davada eylemin kullanmak için bulundurma olarak nitelendirilmesi, bu nedenle yalnız ceza miktarını değil, hükmün kendisinin açıklanıp açıklanmayacağını da etkilemektedir.
 
-## II. Dairenin Yaklaşımı: Bütüncül Değerlendirme ve Kuşku Sınırı
+## II. Dairenin Yaklaşımı: Bütüncül Değerlendirme ve Şüphe Sınırı
 
-İncelenen kararlarda Daire, suç vasfını tek bir olguya dayandırmamakta, olguları "birlikte değerlendirme" formülünü kullanmaktadır. Ticaret suçundan mahkûmiyetin onandığı veya beraat ya da kullanmak için bulundurma hükmünün bozulduğu kararlarda, gerekçede birden fazla olgunun bir araya geldiği görülmektedir. Buna karşılık sanık lehine sonuca ulaşılan kararlarda Daire, sanığın savunmasının aksine "kuşku sınırlarını aşan, kesin ve yeterli delil" bulunmadığı ölçütünü uygulamaktadır ([Yargıtay 8. CD, 18.11.2025, 2024/21840 E., 2025/8978 K.](https://mevzuat.adalet.gov.tr/ictihat/1191312100); [Yargıtay 10. CD, 20.05.2026, 2021/12432 E., 2026/7274 K.](https://mevzuat.adalet.gov.tr/ictihat/1231403400)).
+İncelenen kararlarda Daire, suç vasfını tek bir olguya dayandırmamakta, dosya kapsamındaki tüm olguları birlikte değerlendirmektedir. Ticaret suçundan mahkûmiyetin onandığı veya beraat ya da kullanmak için bulundurma hükmünün bozulduğu kararlarda, gerekçede birden fazla olgunun bir araya geldiği görülmektedir. Buna karşılık sanık lehine sonuca ulaşılan kararlarda Daire, sanığın savunmasının aksine "kuşku sınırlarını aşan, kesin ve yeterli delil" bulunmadığı ölçütünü uygulamaktadır ([Yargıtay 8. CD, 18.11.2025, 2024/21840 E., 2025/8978 K.](https://mevzuat.adalet.gov.tr/ictihat/1191312100); [Yargıtay 10. CD, 20.05.2026, 2021/12432 E., 2026/7274 K.](https://mevzuat.adalet.gov.tr/ictihat/1231403400)).
 
 Kararlarda ticarete işaret ettiği kabul edilen başlıca olgular şunlardır:
 
@@ -72,17 +76,29 @@ Kararlarda ticarete işaret ettiği kabul edilen başlıca olgular şunlardır:
 - Sanıktan alındığı ileri sürülen madde ile sanıkta ele geçen maddenin aynı nevi olması,
 - Sanığın "suçtan kurtulmaya yönelik" olduğu değerlendirilen savunması.
 
-Sanık lehine değerlendirilen olgular ise şunlardır: Maddenin kişisel kullanım sınırında kalması, terazide bulaşık bulunmaması, idrar tahlilinin sanığın kullanıcı olduğu savunmasını doğrulaması, satış yapıldığına dair somut tespitin bulunmaması ve ihbarın soyut kalması.
+Sanık lehine değerlendirilen olgular ise şunlardır: 
+
+- Maddenin kişisel kullanım sınırında kalması, 
+- Terazide bulaşık bulunmaması, 
+- İdrar tahlilinin sanığın kullanıcı olduğu savunmasını doğrulaması, 
+- Satış yapıldığına dair somut tespitin bulunmaması ve
+- İhbarın soyut kalması.
 
 ## III. Kararların Değerlendirilmesi
 
 ### A. Ticaret Suçunun Kabul Edildiği Kararlar
 
-**1. Kişisel kullanım sınırını aşan miktar ve hassas terazi.** İstihbari bilgi üzerine yapılan aramada sanığın üzerinde sentetik uyuşturucu madde, ikametinin bahçesinde ise hassas terazi ele geçirilmiştir. Sanık müdafii, eylemin kullanmak için bulundurma olduğunu ve terazinin husumetli kişilerce bahçeye konulduğunu savunmuştur. Daire, ele geçen maddenin kişisel kullanım miktarından fazla olmasını ve hassas terazinin bulunmasını yeterli görerek ticaret suçundan verilen mahkûmiyeti oy birliğiyle onamıştır. Terazinin aidiyetine ilişkin itiraz ise sanığın sulh ceza hâkimliğindeki sorgusunda ve kolluktaki müdafili ifadesinde terazinin kendisine ait olduğunu kabul etmesi karşısında reddedilmiştir ([Yargıtay 8. CD, 20.04.2026, 2025/11207 E., 2026/5193 K.](https://mevzuat.adalet.gov.tr/ictihat/1236179600)). Kararda maddenin net miktarına yer verilmemiştir.
+**1. Kişisel kullanım sınırını aşan miktar ve hassas terazi.** 
 
-**2. Miktar, çeşitlilik, hassas terazi ve öğütücü.** Uyuşturucu madde ticareti yapan kişilerin tespitine yönelik çalışmalar sırasında sanığın ikametinde uyuşturucu maddeler, hassas terazi ve öğütücü ele geçirilmiştir. Sanık müdafii, maddelerin evde kolayca erişilebilecek yerlerde bulunduğunu ve kullanmak amacıyla bulundurulduğunu ileri sürmüştür. Daire, maddenin "miktarı ve çeşitliliği", hassas terazi ve öğütücü ile tanık beyanlarını birlikte değerlendirerek ticaret suçundan verilen mahkûmiyeti oy birliğiyle onamıştır ([Yargıtay 8. CD, 11.02.2026, 2025/3743 E., 2026/1912 K.](https://mevzuat.adalet.gov.tr/ictihat/1216621200)).
+İstihbari bilgi üzerine yapılan aramada sanığın üzerinde sentetik uyuşturucu madde, ikametinin bahçesinde ise hassas terazi ele geçirilmiştir. Sanık müdafii, eylemin kullanmak için bulundurma olduğunu ve terazinin husumetli kişilerce bahçeye konulduğunu savunmuştur. Daire, ele geçen maddenin kişisel kullanım miktarından fazla olmasını ve hassas terazinin bulunmasını yeterli görerek ticaret suçundan verilen mahkûmiyeti oy birliğiyle onamıştır. Terazinin aidiyetine ilişkin itiraz ise sanığın sulh ceza hâkimliğindeki sorgusunda ve kolluktaki müdafili ifadesinde terazinin kendisine ait olduğunu kabul etmesi karşısında reddedilmiştir ([Yargıtay 8. CD, 20.04.2026, 2025/11207 E., 2026/5193 K.](https://mevzuat.adalet.gov.tr/ictihat/1236179600)). Kararda maddenin net miktarına yer verilmemiştir.
 
-**3. Farklı türde bulaşık taşıyan hassas terazi.** Sanığın ikametinde yapılan aramada ganyan kuponuna sarılı eroin, esrar tohumu ve üzerinde eroin, kokain ve THC bulaşığı bulunan hassas terazi ele geçirilmiştir. Sanık, terazinin babasının börekçilik yaptığı dönemden kaldığını, kullanıcı olduğunu ve ele geçen maddenin son aldığı maddeden arta kaldığını savunmuştur. İlk derece mahkemesi ticaret suçundan mahkûmiyet hükmü kurmuş; bölge adliye mahkemesi ise evde ele geçen maddenin tek içimlik sayılabilecek 0,04 gramdan ibaret olduğunu, ihbarın da satışa değil kullanmaya yönelik olduğunu ve kullanıcıların özellikle eroin ve kokaini doz aşımı yaşamamak için tartarak kullandıklarının bilindiğini belirterek eylemi kullanmak için bulundurma olarak nitelendirmiştir. Daire, hassas teraziyi "uyuşturucu madde ticaretinin kuvvetli delili" olarak nitelendirmiş ve terazide birbirinden farklı eroin, kokain ve THC bulaşığı bulunmasını belirleyici sayarak bölge adliye mahkemesi kararını oy birliğiyle bozmuştur ([Yargıtay 8. CD, 26.09.2024, 2024/12779 E., 2024/7122 K.](https://mevzuat.adalet.gov.tr/ictihat/1106057700)).
+**2. Miktar, çeşitlilik, hassas terazi ve öğütücü.** 
+
+Uyuşturucu madde ticareti yapan kişilerin tespitine yönelik çalışmalar sırasında sanığın ikametinde uyuşturucu maddeler, hassas terazi ve öğütücü ele geçirilmiştir. Sanık müdafii, maddelerin evde kolayca erişilebilecek yerlerde bulunduğunu ve kullanmak amacıyla bulundurulduğunu ileri sürmüştür. Daire, maddenin "miktarı ve çeşitliliği", hassas terazi ve öğütücü ile tanık beyanlarını birlikte değerlendirerek ticaret suçundan verilen mahkûmiyeti oy birliğiyle onamıştır ([Yargıtay 8. CD, 11.02.2026, 2025/3743 E., 2026/1912 K.](https://mevzuat.adalet.gov.tr/ictihat/1216621200)).
+
+**3. Farklı türde bulaşık taşıyan hassas terazi.** 
+
+Sanığın ikametinde yapılan aramada ganyan kuponuna sarılı eroin, esrar tohumu ve üzerinde eroin, kokain ve THC bulaşığı bulunan hassas terazi ele geçirilmiştir. Sanık, terazinin babasının börekçilik yaptığı dönemden kaldığını, kullanıcı olduğunu ve ele geçen maddenin son aldığı maddeden arta kaldığını savunmuştur. İlk derece mahkemesi ticaret suçundan mahkûmiyet hükmü kurmuş; bölge adliye mahkemesi ise evde ele geçen maddenin tek içimlik sayılabilecek 0,04 gramdan ibaret olduğunu, ihbarın da satışa değil kullanmaya yönelik olduğunu ve kullanıcıların özellikle eroin ve kokaini doz aşımı yaşamamak için tartarak kullandıklarının bilindiğini belirterek eylemi kullanmak için bulundurma olarak nitelendirmiştir. Daire, hassas teraziyi "uyuşturucu madde ticaretinin kuvvetli delili" olarak nitelendirmiş ve terazide birbirinden farklı eroin, kokain ve THC bulaşığı bulunmasını belirleyici sayarak bölge adliye mahkemesi kararını oy birliğiyle bozmuştur ([Yargıtay 8. CD, 26.09.2024, 2024/12779 E., 2024/7122 K.](https://mevzuat.adalet.gov.tr/ictihat/1106057700)).
 
 Bu karar, ele geçen maddenin miktarı çok düşük olsa bile terazideki farklı türden bulaşıkların ticaret kabulüne yetebileceğini göstermesi bakımından önemlidir. Terazi üzerindeki farklı türden kalıntılar, terazinin tek bir kullanıcının kendi tüketimi için değil, farklı maddelerin tartımı için kullanıldığına işaret eden bir olgu olarak değerlendirilmiş görünmektedir (çıkarım). Kararın usul bakımından dikkat çeken yönü, temyiz başvurusunun yalnız sanık müdafii tarafından yapılmış olmasına karşın hükmün sanık aleyhine suç vasfı yönünden bozulmasıdır; Daire, sonuç ceza bakımından sanığın kazanılmış hakkını saklı tutmuştur.
 
@@ -127,11 +143,8 @@ Bu karar ile yukarıda (III/A-3) incelenen 2024/12779 E. sayılı karar birlikte
 İncelenen on kararın tamamında hassas terazi ele geçirilmiştir. Bu durum, hassas terazinin bu alandaki en tipik ve en tartışmalı delil olduğunu göstermektedir. Kararlardan çıkan sonuçlar şöyle özetlenebilir:
 
 1. **Terazi tek başına yeterli değildir; ancak güçlü bir emaredir.** Daire, bir kararında hassas teraziyi "uyuşturucu madde ticaretinin kuvvetli delili" olarak nitelendirmiştir ([Yargıtay 8. CD, 26.09.2024, 2024/12779 E., 2024/7122 K.](https://mevzuat.adalet.gov.tr/ictihat/1106057700)). Buna karşılık kalıntılı teraziye rağmen sanık lehine sonuca ulaşılan kararlar da bulunmaktadır ([Yargıtay 8. CD, 18.11.2025, 2024/21840 E., 2025/8978 K.](https://mevzuat.adalet.gov.tr/ictihat/1191312100); [Yargıtay 10. CD, 20.05.2026, 2021/12432 E., 2026/7274 K.](https://mevzuat.adalet.gov.tr/ictihat/1231403400)).
-
 2. **Kalıntının varlığı ve türü önemlidir.** Terazide farklı türde madde kalıntısının bulunması, ticaret kabulünde belirleyici bir olgu olarak değerlendirilmiştir ([Yargıtay 8. CD, 26.09.2024, 2024/12779 E., 2024/7122 K.](https://mevzuat.adalet.gov.tr/ictihat/1106057700)). Kalıntı bulunmayan terazi ise ancak başka delillerle birlikte ve oy çokluğuyla ticaret kabulüne dayanak yapılmıştır ([Yargıtay 8. CD, 24.03.2026, 2025/11345 E., 2026/4141 K.](https://mevzuat.adalet.gov.tr/ictihat/1233709300)).
-
 3. **Aidiyet ayrıca kanıtlanmalıdır.** Terazinin sanığa ait olup olmadığı tartışmalı ise bu husus araştırılmalıdır. Sanığın terazinin kendisine ait olduğunu kabul etmesi bu tartışmayı sona erdirmektedir ([Yargıtay 8. CD, 20.04.2026, 2025/11207 E., 2026/5193 K.](https://mevzuat.adalet.gov.tr/ictihat/1236179600)). Ortak yaşanan evde terazinin başka bir kişiye ait olduğu savunması, bu kişinin ayrıca satıcı olarak mahkûm edilmesiyle desteklenmişse sanık lehine sonuç doğurmuştur ([Yargıtay 10. CD, 20.05.2026, 2021/12432 E., 2026/7274 K.](https://mevzuat.adalet.gov.tr/ictihat/1231403400)).
-
 4. **Müsadere.** Ticaret suçunda kullanılan terazi TCK m. 54/1 uyarınca müsadere edilmelidir ([Yargıtay 8. CD, 24.03.2026, 2025/11345 E., 2026/4141 K.](https://mevzuat.adalet.gov.tr/ictihat/1233709300)). Ancak ilk derece mahkemesi terazinin iadesine karar vermiş ve aleyhe istinaf başvurusu bulunmuyorsa, bölge adliye mahkemesi kazanılmış hak nedeniyle müsadereye hükmedemez; Daire bu durumda iade kararını düzelterek yeniden kurmuştur ([Yargıtay 8. CD, 11.02.2026, 2025/3743 E., 2026/1912 K.](https://mevzuat.adalet.gov.tr/ictihat/1216621200)).
 
 ## V. Usule İlişkin Tespitler
@@ -176,17 +189,17 @@ Yargıtay 8. ve 10. Ceza Dairelerinin 2024-2026 yıllarında verdiği kararlar, 
 **Yargıtay Kararları (UYAP İçtihat, açık erişim)**
 
 | Daire | Tarih | Esas / Karar | Sonuç | Bağlantı |
-|---|---|---|---|---|
-| 8. CD | 08.07.2024 | 2024/12872 E., 2024/5983 K. | Kullanma kabulünün suç vasfı yönünden bozulması (oy birliği) | [Karar metni](https://mevzuat.adalet.gov.tr/ictihat/1094659400) |
-| 8. CD | 26.09.2024 | 2024/12779 E., 2024/7122 K. | Kullanmak için bulundurma kabulünün bozulması (oy birliği) | [Karar metni](https://mevzuat.adalet.gov.tr/ictihat/1106057700) |
-| 8. CD | 10.12.2024 | 2024/13743 E., 2024/9466 K. | Bozma (TCK m. 191/8, zincirleme suç araştırması) | [Karar metni](https://mevzuat.adalet.gov.tr/ictihat/1117066200) |
-| 8. CD | 18.11.2025 | 2024/21840 E., 2025/8978 K. | Ticaret mahkûmiyetinin beraat yönünden bozulması (oy çokluğu) | [Karar metni](https://mevzuat.adalet.gov.tr/ictihat/1191312100) |
-| 8. CD | 11.02.2026 | 2025/3743 E., 2026/1912 K. | Ticaret mahkûmiyetinin düzeltilerek onanması | [Karar metni](https://mevzuat.adalet.gov.tr/ictihat/1216621200) |
-| 8. CD | 24.03.2026 | 2025/11345 E., 2026/4141 K. | Kullanmak için bulundurma kabulünün bozulması (oy çokluğu) | [Karar metni](https://mevzuat.adalet.gov.tr/ictihat/1233709300) |
-| 8. CD | 20.04.2026 | 2025/11207 E., 2026/5193 K. | Ticaret mahkûmiyetinin onanması | [Karar metni](https://mevzuat.adalet.gov.tr/ictihat/1236179600) |
-| 8. CD | 24.06.2026 | 2026/5389 E., 2026/9111 K. | Direnme üzerine dosyanın Ceza Genel Kuruluna gönderilmesi | [Karar metni](https://mevzuat.adalet.gov.tr/ictihat/1229527800) |
-| 8. CD | 30.06.2026 | 2025/4648 E., 2026/9493 K. | Beraatin bozulması; alıcı yönünden etkin pişmanlık | [Karar metni](https://mevzuat.adalet.gov.tr/ictihat/1228057000) |
-| 10. CD | 20.05.2026 | 2021/12432 E., 2026/7274 K. | Ticaret mahkûmiyetinin beraat yönünden bozulması (oy birliği) | [Karar metni](https://mevzuat.adalet.gov.tr/ictihat/1231403400) |
+| ------- | ---------- | --------------------------- | ------------------------------------------------------------- | --------------------------------------------------------------- |
+| 8\. CD | 08.07.2024 | 2024/12872 E., 2024/5983 K. | Kullanma kabulünün suç vasfı yönünden bozulması (oy birliği) | [Karar metni](https://mevzuat.adalet.gov.tr/ictihat/1094659400) |
+| 8\. CD | 26.09.2024 | 2024/12779 E., 2024/7122 K. | Kullanmak için bulundurma kabulünün bozulması (oy birliği) | [Karar metni](https://mevzuat.adalet.gov.tr/ictihat/1106057700) |
+| 8\. CD | 10.12.2024 | 2024/13743 E., 2024/9466 K. | Bozma (TCK m. 191/8, zincirleme suç araştırması) | [Karar metni](https://mevzuat.adalet.gov.tr/ictihat/1117066200) |
+| 8\. CD | 18.11.2025 | 2024/21840 E., 2025/8978 K. | Ticaret mahkûmiyetinin beraat yönünden bozulması (oy çokluğu) | [Karar metni](https://mevzuat.adalet.gov.tr/ictihat/1191312100) |
+| 8\. CD | 11.02.2026 | 2025/3743 E., 2026/1912 K. | Ticaret mahkûmiyetinin düzeltilerek onanması | [Karar metni](https://mevzuat.adalet.gov.tr/ictihat/1216621200) |
+| 8\. CD | 24.03.2026 | 2025/11345 E., 2026/4141 K. | Kullanmak için bulundurma kabulünün bozulması (oy çokluğu) | [Karar metni](https://mevzuat.adalet.gov.tr/ictihat/1233709300) |
+| 8\. CD | 20.04.2026 | 2025/11207 E., 2026/5193 K. | Ticaret mahkûmiyetinin onanması | [Karar metni](https://mevzuat.adalet.gov.tr/ictihat/1236179600) |
+| 8\. CD | 24.06.2026 | 2026/5389 E., 2026/9111 K. | Direnme üzerine dosyanın Ceza Genel Kuruluna gönderilmesi | [Karar metni](https://mevzuat.adalet.gov.tr/ictihat/1229527800) |
+| 8\. CD | 30.06.2026 | 2025/4648 E., 2026/9493 K. | Beraatin bozulması; alıcı yönünden etkin pişmanlık | [Karar metni](https://mevzuat.adalet.gov.tr/ictihat/1228057000) |
+| 10\. CD | 20.05.2026 | 2021/12432 E., 2026/7274 K. | Ticaret mahkûmiyetinin beraat yönünden bozulması (oy birliği) | [Karar metni](https://mevzuat.adalet.gov.tr/ictihat/1231403400) |
 
 **Mevzuat**
 
