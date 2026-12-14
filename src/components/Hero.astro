@@ -1,0 +1,197 @@
+---
+interface Crumb {
+	href?: string;
+	ad: string;
+}
+interface Props {
+	title: string;
+	subtitle?: string;
+	crumbs?: Crumb[];
+	stats?: { deger: string; etiket: string }[];
+}
+const { title, subtitle, crumbs = [], stats = [] } = Astro.props;
+---
+
+<section class="hero">
+	<div class="shapes" aria-hidden="true">
+		<span class="s1"></span><span class="s2"></span><span class="s3"></span>
+	</div>
+	<div class="inner">
+		<div class="text">
+			{crumbs.length > 0 && (
+				<nav class="crumbs" aria-label="Konum">
+					<a href="/">Ana Sayfa</a>
+					{crumbs.map((c) => (
+						<>
+							<span aria-hidden="true">›</span>
+							{c.href ? <a href={c.href}>{c.ad}</a> : <span aria-current="page">{c.ad}</span>}
+						</>
+					))}
+				</nav>
+			)}
+			<h1>{title}</h1>
+			{subtitle && <p class="sub">{subtitle}</p>}
+			<slot />
+		</div>
+		{stats.length > 0 && (
+			<div class="stats">
+				{stats.map((s) => (
+					<div class="stat">
+						<strong>{s.deger}</strong>
+						<span>{s.etiket}</span>
+					</div>
+				))}
+			</div>
+		)}
+	</div>
+</section>
+
+<style>
+	.hero {
+		position: relative;
+		overflow: hidden;
+		color: var(--band-label);
+		background: linear-gradient(120deg, var(--band), var(--band-2), var(--band));
+		background-size: 220% 220%;
+		animation: band 18s ease-in-out infinite;
+		padding: 8.5rem 1.25rem 3.5rem;
+	}
+	@keyframes band {
+		0%,
+		100% {
+			background-position: 0% 50%;
+		}
+		50% {
+			background-position: 100% 50%;
+		}
+	}
+	.inner {
+		position: relative;
+		max-width: var(--wide);
+		margin: 0 auto;
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 2rem;
+	}
+	.text {
+		max-width: 40rem;
+	}
+	.crumbs {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin-bottom: 1.25rem;
+		font-size: 1rem;
+		color: var(--band-label-2);
+	}
+	.crumbs a {
+		color: var(--band-label-2);
+		text-decoration: none;
+	}
+	.crumbs a:hover {
+		color: var(--band-label);
+	}
+	.crumbs [aria-current] {
+		color: var(--band-label);
+	}
+	h1 {
+		margin: 0 0 0.75rem;
+		font-size: clamp(2.5rem, 6vw, 4rem);
+		line-height: 1.05;
+		font-weight: 700;
+		letter-spacing: -0.01em;
+	}
+	.sub {
+		margin: 0;
+		font-size: 1.25rem;
+		color: var(--band-label-2);
+	}
+	.stats {
+		display: flex;
+		gap: 1rem;
+	}
+	.stat {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		min-width: 9.5rem;
+		padding: 1rem 1.5rem;
+		border: 1px solid rgb(247 247 245 / 0.18);
+		border-radius: 16px;
+		background: rgb(247 247 245 / 0.06);
+		backdrop-filter: blur(8px);
+		transition:
+			transform 0.25s ease,
+			box-shadow 0.25s ease;
+	}
+	.stat:hover {
+		transform: translateY(-2px);
+		box-shadow: 0 10px 30px rgb(0 0 0 / 0.3);
+	}
+	.stat strong {
+		font-size: 2rem;
+		line-height: 1.1;
+	}
+	.stat span {
+		font-size: 0.85rem;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--band-label-2);
+	}
+	/* Süzülen ince çerçeveli şekiller (yalnız süs) */
+	.shapes span {
+		position: absolute;
+		border: 1px solid rgb(247 247 245 / 0.12);
+		border-radius: 28px;
+	}
+	.s1 {
+		width: 220px;
+		height: 220px;
+		top: -60px;
+		right: 8%;
+		animation: float 14s ease-in-out infinite;
+	}
+	.s2 {
+		width: 120px;
+		height: 120px;
+		bottom: -30px;
+		left: 6%;
+		border-radius: 50% !important;
+		animation: float 11s ease-in-out infinite reverse;
+	}
+	.s3 {
+		width: 70px;
+		height: 70px;
+		top: 30%;
+		right: 38%;
+		animation: spin 30s linear infinite;
+	}
+	@keyframes float {
+		0%,
+		100% {
+			transform: translateY(0) rotate(0deg);
+		}
+		50% {
+			transform: translateY(18px) rotate(6deg);
+		}
+	}
+	@keyframes spin {
+		to {
+			transform: rotate(360deg);
+		}
+	}
+	@media (max-width: 720px) {
+		.hero {
+			padding-top: 7rem;
+		}
+		.inner {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+		.stat {
+			min-width: 0;
+			padding: 0.75rem 1.1rem;
+		}
+	}
+</style>

@@ -4,12 +4,16 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
 import Kunye from '../components/Kunye.astro';
 import { kategoriAdi } from '../consts';
 
 type Props = Omit<CollectionEntry<'blog'>['data'], 'pubDate' | 'taslak'> & { pubDate?: Date };
 
 const { title, description, pubDate, updatedDate, kunye, kategori } = Astro.props;
+const crumbs = kategori
+	? [{ href: `/kategori/${kategori}/`, ad: kategoriAdi(kategori) }, { ad: title }]
+	: [{ ad: title }];
 ---
 
 <html lang="tr">
@@ -18,18 +22,16 @@ const { title, description, pubDate, updatedDate, kunye, kategori } = Astro.prop
 	</head>
 	<body>
 		<Header />
+		<Hero title={title} crumbs={crumbs}>
+			{pubDate && (
+				<p class="date">
+					<FormattedDate date={pubDate} />
+					{updatedDate && <> · Güncellendi: <FormattedDate date={updatedDate} /></>}
+				</p>
+			)}
+		</Hero>
 		<main>
-			<article>
-				<header class="post-head">
-					{pubDate && (
-						<p class="date">
-							<FormattedDate date={pubDate} />
-							{updatedDate && <> · Güncellendi: <FormattedDate date={updatedDate} /></>}
-							{kategori && <> · <a href={`/kategori/${kategori}/`}>{kategoriAdi(kategori)}</a></>}
-						</p>
-					)}
-					<h1>{title}</h1>
-				</header>
+			<article data-reveal>
 				{kunye && <Kunye {...kunye} />}
 				<div class="prose"><slot /></div>
 			</article>
@@ -38,13 +40,9 @@ const { title, description, pubDate, updatedDate, kunye, kategori } = Astro.prop
 	</body>
 </html>
 <style>
-	.post-head {
-		margin-bottom: 2rem;
-	}
 	.date {
-		margin: 0 0 0.5rem;
-		color: var(--label-2);
-		font-family: var(--font-ui);
-		font-size: 1rem;
+		margin: 0;
+		font-size: 1.05rem;
+		color: var(--band-label-2);
 	}
 </style>

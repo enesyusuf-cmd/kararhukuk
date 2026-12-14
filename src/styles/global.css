@@ -1,24 +1,36 @@
-/* Okuma odaklı, sade. Renk kontrastları (metin/zemin) hepsi ≥ 5.7:1. */
+/* Kâğıt ve Mürekkep (Hukuk Masası paleti): gri kâğıt zemin, siyah mürekkep, renk yok.
+   Kontrastlar: #1A1A1A/#F7F7F5 16.2:1, #5F5F5C/#F7F7F5 6.0:1, koyu modda en düşük 6.7:1. */
 :root {
 	--font-ui: 'EB Garamond Variable', Garamond, 'Times New Roman', serif;
 	--font-text: var(--font-ui);
 	--measure: 42rem;
+	--wide: 72rem;
 
-	--bg: #ffffff;
-	--bg-2: #f4f4f6;
-	--label: #1d1d1f;
-	--label-2: #5f5f66;
-	--accent: #1f4e8c;
-	--separator: #e3e3e8;
+	--bg: #f7f7f5; /* kâğıt */
+	--bg-2: #ffffff; /* kart */
+	--label: #1a1a1a; /* mürekkep */
+	--label-2: #5f5f5c;
+	--accent: #1a1a1a;
+	--separator: #e3e3df;
+	--shadow: 0 12px 40px rgb(26 26 26 / 0.1);
+
+	/* Üst bant her iki modda da mürekkep rengindedir. */
+	--band: #1a1a1a;
+	--band-2: #2e2e2b;
+	--band-label: #f7f7f5;
+	--band-label-2: #b8b8b3;
 }
 @media (prefers-color-scheme: dark) {
 	:root {
-		--bg: #161618;
-		--bg-2: #222226;
-		--label: #f2f2f4;
-		--label-2: #a6a6ad;
-		--accent: #8fb4ec;
-		--separator: #2e2e33;
+		--bg: #1a1a1a;
+		--bg-2: #232322;
+		--label: #f7f7f5;
+		--label-2: #a9a9a4;
+		--accent: #f7f7f5;
+		--separator: #33332f;
+		--shadow: 0 12px 40px rgb(0 0 0 / 0.45);
+		--band: #111110;
+		--band-2: #262624;
 	}
 }
 
@@ -40,26 +52,25 @@ body {
 main {
 	max-width: var(--measure);
 	margin: 0 auto;
-	padding: 2.5rem 1.25rem 0;
+	padding: 3rem 1.25rem 0;
+}
+main.wide {
+	max-width: var(--wide);
 }
 h1,
 h2,
 h3,
 h4 {
 	font-family: var(--font-ui);
-	line-height: 1.25;
+	line-height: 1.2;
 	font-weight: 600;
 	margin: 2rem 0 0.75rem;
 }
-h1 {
-	font-size: clamp(1.75rem, 4vw, 2.25rem);
-	margin-top: 0;
-}
 h2 {
-	font-size: 1.5rem;
+	font-size: 1.6rem;
 }
 h3 {
-	font-size: 1.2rem;
+	font-size: 1.3rem;
 }
 a {
 	color: var(--accent);
@@ -68,6 +79,40 @@ a {
 :focus-visible {
 	outline: 2px solid var(--accent);
 	outline-offset: 2px;
+}
+
+/* Bölüm başlığı: çizgili üst etiket + ortalanmış başlık */
+.eyebrow {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.9rem;
+	margin: 0 0 0.5rem;
+	font-size: 0.95rem;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	color: var(--label-2);
+}
+.eyebrow::before,
+.eyebrow::after {
+	content: '';
+	width: 3.5rem;
+	height: 1px;
+	background: currentColor;
+	opacity: 0.6;
+}
+.section-head {
+	text-align: center;
+	margin-bottom: 3rem;
+}
+.section-head h2 {
+	margin: 0 0 0.6rem;
+	font-size: clamp(2rem, 4.5vw, 2.75rem);
+}
+.section-head p {
+	margin: 0 auto;
+	max-width: 32rem;
+	color: var(--label-2);
 }
 
 .prose {
@@ -83,7 +128,7 @@ a {
 .prose blockquote {
 	margin: 1.5em 0;
 	padding: 0.25em 0 0.25em 1.25em;
-	border-left: 3px solid var(--separator);
+	border-left: 3px solid var(--label);
 	color: var(--label-2);
 }
 .prose hr {
@@ -94,7 +139,6 @@ a {
 .prose table {
 	width: 100%;
 	border-collapse: collapse;
-	font-family: var(--font-ui);
 	font-size: 0.95rem;
 }
 .prose th,
@@ -115,8 +159,28 @@ img {
 	height: auto;
 	border-radius: 8px;
 }
-@media (prefers-reduced-motion: no-preference) {
-	a {
-		transition: color 0.15s;
+
+/* Kaydırınca beliren öğeler. JS yoksa veya hareket azaltılmışsa hep görünür. */
+.js [data-reveal] {
+	opacity: 0;
+	transform: translateY(24px);
+}
+.js [data-reveal].is-visible {
+	opacity: 1;
+	transform: none;
+	transition:
+		opacity 0.6s ease,
+		transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation: none !important;
+		transition: none !important;
+	}
+	.js [data-reveal] {
+		opacity: 1;
+		transform: none;
 	}
 }
