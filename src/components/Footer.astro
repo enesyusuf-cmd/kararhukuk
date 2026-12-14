@@ -2,15 +2,27 @@
 import { SITE_TITLE } from '../consts';
 ---
 
-<footer>
+<footer class="site-footer">
 	<div class="inner">
 		<p>© {new Date().getFullYear()} {SITE_TITLE}</p>
-		<p>Bu sitedeki yazılar genel bilgilendirme amaçlıdır, hukuki danışmanlık yerine geçmez.</p>
+		<p>Bu sitedeki içerikler hukuki danışmanlık yerine geçmez, akademik saiklerle üretilmiştir.</p>
 	</div>
+	<button class="kapat" type="button" aria-label="Alt bilgiyi kapat">
+		<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M6 6l12 12M18 6L6 18" /></svg>
+	</button>
 </footer>
+
+<script>
+	const footer = document.querySelector<HTMLElement>('.site-footer');
+	footer?.querySelector('.kapat')?.addEventListener('click', () => {
+		footer.hidden = true;
+	});
+</script>
 <style>
 	/* Sayfa kaydırılırken pencerenin altında sabit durur */
 	footer {
+		display: flex;
+		align-items: center;
 		position: sticky;
 		bottom: 0;
 		z-index: 40;
@@ -21,7 +33,11 @@ import { SITE_TITLE } from '../consts';
 		color: var(--label-2);
 		font-size: 1rem;
 	}
+	footer[hidden] {
+		display: none;
+	}
 	.inner {
+		flex: 1 1 auto;
 		max-width: var(--wide);
 		margin: 0 auto;
 		padding: 0.85rem 1.25rem;
@@ -32,6 +48,25 @@ import { SITE_TITLE } from '../consts';
 	}
 	p {
 		margin: 0;
+	}
+	.kapat {
+		flex: none;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 44px;
+		height: 44px;
+		margin-right: 0.5rem;
+		padding: 0;
+		border: 0;
+		border-radius: 10px;
+		background: transparent;
+		color: var(--label-2);
+		cursor: pointer;
+	}
+	.kapat:hover {
+		background: var(--bg-2);
+		color: var(--label);
 	}
 	a {
 		color: inherit;

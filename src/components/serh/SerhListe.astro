@@ -1,0 +1,183 @@
+---
+import BaseHead from '../BaseHead.astro';
+import Footer from '../Footer.astro';
+import Header from '../Header.astro';
+import Hero from '../Hero.astro';
+import { KANUNLAR, maddeSlug } from '../../lib/serh';
+
+interface Props {
+	kod: 'tck' | 'cmk';
+}
+const k = KANUNLAR[Astro.props.kod];
+const maddeSayisi = k.a.filter((x) => x.n !== 'Ek bilgi').length;
+const baslikSayisi = k.g.filter((g) => g.m.length > 0).length;
+const ilkAcik = k.g.findIndex((g) => g.m.length > 0);
+const baslik = `${k.kisa} Şerhi`;
+---
+
+<!doctype html>
+<html lang="tr">
+	<head>
+		<BaseHead title={baslik} description={`${k.ad} maddeleri, gerekçe, şerh ve ilgili kararlar`} />
+	</head>
+	<body>
+		<Header />
+		<Hero title={baslik} subtitle={`${k.ad} — madde metinleri, gerekçe, şerh ve ilgili kararlar`} crumbs={[{ ad: baslik }]} />
+		<main class="wide serh">
+			<div class="ozet">
+				<p>{maddeSayisi} madde, {baslikSayisi} başlık altında.</p>
+				<button type="button" class="hepsi" data-acik="0">Tümünü aç</button>
+			</div>
+			{k.g.map((g, gi) =>
+				g.m.length === 0 ? (
+					g.l === 1 ? <h2 class="kitap">{g.t}</h2> : <h3 class="kisim">{g.t}</h3>
+				) : (
+					<details class="bolum" open={gi === ilkAcik}>
+						<summary>
+							<span class="ad">{g.t}</span>
+							<span class="sayi">{g.m.length} madde</span>
+						</summary>
+						<ul class="maddeler">
+							{g.m.map((i) => {
+								const m = k.a[i];
+								return (
+									<li>
+										<a href={`${k.yol}/${maddeSlug(m.n)}/`}>
+											<span class="no">{m.n}</span>
+											<span class="bas">{m.t}</span>
+										</a>
+									</li>
+								);
+							})}
+						</ul>
+					</details>
+				),
+			)}
+		</main>
+		<Footer />
+		<script>
+			const btn = document.querySelector<HTMLButtonElement>('.hepsi')!;
+			btn.addEventListener('click', () => {
+				const ac = btn.dataset.acik !== '1';
+				document.querySelectorAll<HTMLDetailsElement>('details.bolum').forEach((d) => (d.open = ac));
+				btn.dataset.acik = ac ? '1' : '0';
+				btn.textContent = ac ? 'Tümünü kapat' : 'Tümünü aç';
+			});
+		</script>
+	</body>
+</html>
+
+<style>
+	.serh {
+		padding-top: 2.5rem;
+		padding-bottom: 3rem;
+	}
+	.ozet {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem;
+		margin-bottom: 2rem;
+		font-size: 1.15rem;
+		color: var(--label-2);
+	}
+	.ozet p {
+		margin: 0;
+	}
+	.hepsi {
+		min-height: 44px;
+		padding: 0 1.1rem;
+		border: 1px solid var(--separator);
+		border-radius: 10px;
+		background: var(--bg-2);
+		color: var(--label);
+		font: inherit;
+		font-weight: 600;
+		cursor: pointer;
+	}
+	.kitap {
+		margin: 2.75rem 0 0.75rem;
+		font-size: clamp(1.5rem, 3vw, 2rem);
+		line-height: 1.2;
+	}
+	.kisim {
+		margin: 1.75rem 0 0.75rem;
+		font-size: 1.05rem;
+		font-weight: 400;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--label-2);
+	}
+	.bolum {
+		margin-bottom: 0.75rem;
+		border: 1px solid var(--separator);
+		border-radius: 14px;
+		background: var(--bg-2);
+	}
+	.bolum summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		min-height: 44px;
+		padding: 0.9rem 1.25rem;
+		cursor: pointer;
+		font-size: 1.2rem;
+		font-weight: 600;
+		list-style: none;
+	}
+	.bolum summary::-webkit-details-marker {
+		display: none;
+	}
+	.bolum summary::after {
+		content: '+';
+		font-size: 1.4rem;
+		font-weight: 400;
+		color: var(--label-2);
+	}
+	.bolum[open] summary::after {
+		content: '−';
+	}
+	.bolum .sayi {
+		margin-left: auto;
+		font-size: 0.95rem;
+		font-weight: 400;
+		color: var(--label-2);
+		white-space: nowrap;
+	}
+	.maddeler {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+		gap: 0.5rem;
+		margin: 0;
+		padding: 0 1.25rem 1.25rem;
+		list-style: none;
+	}
+	.maddeler a {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		height: 100%;
+		min-height: 44px;
+		padding: 0.65rem 0.9rem;
+		border: 1px solid var(--separator);
+		border-radius: 10px;
+		background: var(--bg);
+		color: var(--label);
+		text-decoration: none;
+		transition: border-color 0.2s ease;
+	}
+	.maddeler a:hover {
+		border-color: var(--label-2);
+	}
+	.no {
+		font-size: 0.95rem;
+		color: var(--label-2);
+	}
+	.bas {
+		font-size: 1.1rem;
+		font-weight: 600;
+		line-height: 1.25;
+	}
+</style>

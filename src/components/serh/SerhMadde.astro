@@ -1,0 +1,161 @@
+---
+import BaseHead from '../BaseHead.astro';
+import Footer from '../Footer.astro';
+import Header from '../Header.astro';
+import Hero from '../Hero.astro';
+import { KANUNLAR, maddeSlug } from '../../lib/serh';
+
+interface Props {
+	kod: 'tck' | 'cmk';
+	i: number;
+}
+const k = KANUNLAR[Astro.props.kod];
+const i = Astro.props.i;
+const m = k.a[i];
+const onceki = i > 0 ? k.a[i - 1] : undefined;
+const sonraki = i < k.a.length - 1 ? k.a[i + 1] : undefined;
+const serhAdi = `${k.kisa} Şerhi`;
+const yol = m.y ? m.y.split(' › ') : [];
+const paragraflar = m.p.map((p) =>
+	p.startsWith('¶')
+		? { tur: 'dipnot', metin: p.slice(1).trim() }
+		: { tur: /^\s*[a-zçğıöşü]{1,2}\)\s/.test(p) ? 'bent' : 'p', metin: p },
+);
+const href = (x: { n: string }) => `${k.yol}/${maddeSlug(x.n)}/`;
+---
+
+<!doctype html>
+<html lang="tr">
+	<head>
+		<BaseHead title={`${k.kisa} ${m.n} – ${m.t}`} description={`${k.ad} ${m.n}: ${m.t}`} />
+	</head>
+	<body>
+		<Header />
+		<Hero title={m.t} crumbs={[{ href: `${k.yol}/`, ad: serhAdi }, { ad: m.n }]}>
+			<p class="ust">{k.kisa} · {m.n}</p>
+			{yol.length > 0 && (
+				<ol class="yol">
+					{yol.map((y) => <li>{y}</li>)}
+				</ol>
+			)}
+		</Hero>
+		<main class="madde">
+			<section class="kart metin" aria-labelledby="madde-metni">
+				<h2 id="madde-metni">Madde metni</h2>
+				<div class="paragraflar">
+					{paragraflar.map((p) => <p class={p.tur}>{p.metin}</p>)}
+				</div>
+				<p class="kaynak">Kaynak: Mevzuat Bilgi Sistemi, güncel metin (14.12.2026 itibarıyla).</p>
+			</section>
+			<section class="kart" aria-labelledby="gerekce">
+				<h2 id="gerekce">Gerekçesi</h2>
+				<p class="bos">Bu maddenin gerekçesi henüz eklenmedi.</p>
+			</section>
+			<section class="kart" aria-labelledby="serh">
+				<h2 id="serh">Şerh</h2>
+				<p class="bos">Bu madde için henüz şerh eklenmedi.</p>
+			</section>
+			<section class="kart" aria-labelledby="ilgili-kararlar">
+				<h2 id="ilgili-kararlar">İlgili Kararlar</h2>
+				<p class="bos">Bu madde ile ilgili karar henüz eklenmedi.</p>
+			</section>
+			<nav class="gezinti" aria-label="Maddeler arasında gezinti">
+				{onceki ? <a href={href(onceki)}><span aria-hidden="true">←</span>&nbsp;{onceki.n}</a> : <span />}
+				<a class="tum" href={`${k.yol}/`}>Tüm maddeler</a>
+				{sonraki ? <a href={href(sonraki)}>{sonraki.n}&nbsp;<span aria-hidden="true">→</span></a> : <span />}
+			</nav>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.ust {
+		margin: 0 0 0.5rem;
+		font-size: 1rem;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--band-label-2);
+	}
+	.yol {
+		margin: 1rem 0 0;
+		padding: 0;
+		list-style: none;
+		font-size: 1.05rem;
+		line-height: 1.45;
+		color: var(--band-label-2);
+	}
+	.madde {
+		max-width: 52rem;
+		margin: 0 auto;
+		padding: 2.5rem 1.25rem 3rem;
+	}
+	.kart {
+		margin-bottom: 1.25rem;
+		padding: 1.75rem 2rem;
+		border: 1px solid var(--separator);
+		border-radius: 16px;
+		background: var(--bg-2);
+	}
+	.kart h2 {
+		margin: 0 0 1rem;
+		font-size: 0.95rem;
+		font-weight: 400;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+		color: var(--label-2);
+	}
+	.paragraflar p {
+		margin: 0;
+		font-size: 1.2rem;
+		line-height: 1.35;
+	}
+	.paragraflar p.bent {
+		padding-left: 28px;
+	}
+	.paragraflar p.dipnot {
+		margin-top: 0.4rem;
+		font-size: 0.95rem;
+		color: var(--label-2);
+	}
+	.kaynak {
+		margin: 1.25rem 0 0;
+		font-size: 0.95rem;
+		color: var(--label-2);
+	}
+	.bos {
+		margin: 0;
+		font-size: 1.1rem;
+		color: var(--label-2);
+	}
+	.gezinti {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: center;
+		gap: 0.75rem;
+		margin-top: 2rem;
+	}
+	.gezinti a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		padding: 0 1.1rem;
+		border: 1px solid var(--separator);
+		border-radius: 10px;
+		color: var(--label);
+		font-weight: 600;
+		text-decoration: none;
+	}
+	.gezinti a:hover {
+		border-color: var(--label-2);
+	}
+	@media (max-width: 640px) {
+		.kart {
+			padding: 1.25rem 1.1rem;
+		}
+		.paragraflar p {
+			font-size: 1.1rem;
+		}
+	}
+</style>

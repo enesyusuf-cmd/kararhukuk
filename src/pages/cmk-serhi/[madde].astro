@@ -1,0 +1,11 @@
+---
+import SerhMadde from '../../components/serh/SerhMadde.astro';
+import { KANUNLAR, maddeYollari } from '../../lib/serh';
+
+export function getStaticPaths() {
+	return maddeYollari(KANUNLAR.cmk);
+}
+const { i } = Astro.props;
+---
+
+<SerhMadde kod="cmk" i={i} />
