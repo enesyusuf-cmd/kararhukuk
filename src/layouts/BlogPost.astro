@@ -30,7 +30,7 @@ const crumbs = kategori
 				</p>
 			)}
 		</Hero>
-		<main>
+		<main class="wide">
 			<article data-reveal>
 				{kunye && <Kunye {...kunye} />}
 				<div class="prose"><slot /></div>
@@ -40,6 +40,26 @@ const crumbs = kategori
 	</body>
 </html>
 <style>
+	/* Metin okunur ölçüde kalır; künye geniş ekranda sağ sütuna geçer */
+	article {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		gap: 2rem 4rem;
+	}
+	.prose {
+		order: 1;
+		flex: 999 1 32rem;
+		min-width: 0;
+		max-width: 46rem;
+	}
+	article > :global(.kunye) {
+		order: 2;
+		flex: 1 1 16rem;
+		position: sticky;
+		top: 6rem;
+		margin: 0;
+	}
 	.date {
 		margin: 0;
 		font-size: 1.05rem;

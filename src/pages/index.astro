@@ -5,8 +5,8 @@ import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import AlanKutulari from '../components/AlanKutulari.astro';
 import Hero from '../components/Hero.astro';
-import PostList from '../components/PostList.astro';
-import { KATEGORILER, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import FormattedDate from '../components/FormattedDate.astro';
+import { KATEGORILER, SITE_DESCRIPTION, SITE_TITLE, kategoriAdi } from '../consts';
 
 const posts = (await getCollection('blog', ({ data }) => !data.taslak)).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
@@ -29,42 +29,77 @@ const posts = (await getCollection('blog', ({ data }) => !data.taslak)).sort(
 			]}
 		/>
 		<main class="wide">
+			<section class="son" aria-labelledby="son-yazilar" data-reveal>
+				<h2 id="son-yazilar">Son eklenen yazılar</h2>
+				<ol>
+					{posts.slice(0, 5).map((post) => (
+						<li>
+							<a href={`/blog/${post.id}/`}>
+								<span class="baslik">{post.data.title}</span>
+								<span class="meta">
+									{post.data.kategori ? kategoriAdi(post.data.kategori) : 'Genel'} · <FormattedDate date={post.data.pubDate} />
+								</span>
+							</a>
+						</li>
+					))}
+				</ol>
+			</section>
 			<AlanKutulari />
-			<div class="bolum-basi" data-reveal>
-				<p class="ust">Yazılar</p>
-				<h2>Tüm Yazılar</h2>
-				<p>Güncel yargı kararları ve bunlara ilişkin değerlendirmeler.</p>
-			</div>
-			<PostList posts={posts} />
 		</main>
 		<Footer />
 	</body>
 </html>
 <style>
-	.bolum-basi {
-		margin-bottom: 2rem;
+	.son {
+		margin-bottom: 3rem;
 	}
-	.bolum-basi h2 {
-		margin: 0 0 0.6rem;
-		font-size: 2.75rem;
-	}
-	.bolum-basi p {
-		margin: 0;
-		color: var(--label-2);
-	}
-	.bolum-basi .ust {
+	.son h2 {
 		display: flex;
 		align-items: center;
 		gap: 0.9rem;
-		margin-bottom: 0.5rem;
+		margin: 0 0 0.75rem;
 		font-size: 0.95rem;
+		font-weight: 400;
 		letter-spacing: 0.18em;
 		text-transform: uppercase;
+		color: var(--label-2);
 	}
-	.bolum-basi .ust::after {
+	.son h2::after {
 		content: '';
 		width: 3.5rem;
 		height: 1px;
 		background: currentColor;
+	}
+	ol {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		border-top: 1px solid var(--separator);
+	}
+	li {
+		border-bottom: 1px solid var(--separator);
+	}
+	li a {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.25rem 1.5rem;
+		min-height: 44px;
+		padding: 0.9rem 0.25rem;
+		color: var(--label);
+		text-decoration: none;
+	}
+	li a:hover .baslik {
+		text-decoration: underline 1px;
+		text-underline-offset: 0.18em;
+	}
+	.baslik {
+		font-size: 1.3rem;
+		font-weight: 600;
+	}
+	.meta {
+		font-size: 1rem;
+		color: var(--label-2);
 	}
 </style>

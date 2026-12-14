@@ -15,7 +15,7 @@ const yazilarAktif = path === '/' || path.startsWith('/blog') || path.startsWith
 			<details class="menu">
 				<summary class="item" aria-current={yazilarAktif ? 'page' : undefined}>Yazılar</summary>
 				<ul>
-					<li><a href="/">Tüm yazılar</a></li>
+					<li><a href="/yazilar/">Tüm yazılar</a></li>
 					{KATEGORILER.map((k) => (
 						<li>
 							<a href={`/kategori/${k.slug}/`} aria-current={path.startsWith(`/kategori/${k.slug}`) ? 'page' : undefined}>

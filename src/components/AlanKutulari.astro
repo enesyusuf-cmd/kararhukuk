@@ -3,12 +3,12 @@ import { getCollection } from 'astro:content';
 import { KATEGORILER } from '../consts';
 
 interface Props {
-	secili?: string; // kategori slug'ı; yoksa "Tüm yazılar" seçili
+	secili?: string; // kategori slug'ı ya da 'tum'; yoksa hiçbiri seçili değil
 }
 const { secili } = Astro.props;
 const posts = await getCollection('blog', ({ data }) => !data.taslak);
 const kutular = [
-	{ href: '/', ad: 'Tüm yazılar', sayi: posts.length, aktif: !secili },
+	{ href: '/yazilar/', ad: 'Tüm yazılar', sayi: posts.length, aktif: secili === 'tum' },
 	...KATEGORILER.map((k) => ({
 		href: `/kategori/${k.slug}/`,
 		ad: k.ad,
@@ -19,7 +19,6 @@ const kutular = [
 ---
 
 <nav class="alanlar" aria-label="Hukuk alanları" data-reveal>
-	<p class="baslik">Hukuk alanları</p>
 	{kutular.map((k) => (
 		<a href={k.href} aria-current={k.aktif ? 'page' : undefined}>
 			{k.ad}
@@ -34,14 +33,6 @@ const kutular = [
 		grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
 		gap: 0.75rem;
 		margin-bottom: 3rem;
-	}
-	.baslik {
-		grid-column: 1 / -1;
-		margin: 0;
-		font-size: 0.85rem;
-		letter-spacing: 0.16em;
-		text-transform: uppercase;
-		color: var(--label-2);
 	}
 	a {
 		display: flex;
