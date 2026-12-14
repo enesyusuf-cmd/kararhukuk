@@ -7,8 +7,14 @@ import Layout from '../layouts/BlogPost.astro';
 		Bu site, Av. Enes Yusuf Şahin tarafından ceza hukuku başta olmak üzere muhtelif alanlarda
 		güncel kararların ve değerlendirme yazılarının paylaşılması için kurulmuştur.
 	</p>
-	<p>
-		İletişim:
-		<a href="mailto:av.enesyusufsahin@outlook.com">av.enesyusufsahin@outlook.com</a>
-	</p>
+	<!-- Adres sayfa kaynağında düz yazılmaz; tıklanınca birleştirilir (spam botlarına karşı). -->
+	<p><a href="#" id="iletisim" data-k="av.enesyusufsahin" data-a="outlook.com">İletişim</a></p>
 </Layout>
+
+<script>
+	const a = document.getElementById('iletisim');
+	a?.addEventListener('click', (e) => {
+		e.preventDefault();
+		location.href = 'mailto:' + a.dataset.k + '@' + a.dataset.a;
+	});
+</script>
