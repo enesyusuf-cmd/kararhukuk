@@ -103,6 +103,12 @@ const crumbs = kategori
 				addEventListener('scroll', () => { if (!kare) kare = requestAnimationFrame(guncelle); }, { passive: true });
 				guncelle();
 			}
+			// Metindeki dış bağlantılar (kararlar, mevzuat) yeni sekmede açılır
+			document.querySelectorAll<HTMLAnchorElement>('.prose a[href^="http"]').forEach((a) => {
+				if (a.origin === location.origin) return;
+				a.target = '_blank';
+				a.rel = 'noopener';
+			});
 			// Dar ekranda içindekiler kapalı başlar
 			if (matchMedia('(max-width: 1199px)').matches) {
 				document.querySelector('.icindekiler details')?.removeAttribute('open');
