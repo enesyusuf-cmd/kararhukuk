@@ -1,8 +1,45 @@
 ---
-title: "Ceza Muhakemesinde Dijital Delil: WhatsApp Yazışmaları, Ekran Görüntüleri, İmaj ve Hash Değeri. Yargıtay Kararları Işığında Bir Değerlendirme"
+baslik: "Ceza Muhakemesinde Dijital Delil"
+altBaslik: "WhatsApp Yazışmaları, Ekran Görüntüleri, İmaj ve Hash Değeri"
+ekBaslik: "Yargıtay Kararları Işığında Bir Değerlendirme"
 description: "Yargıtay kararları ışığında CMK m. 134'teki imaj ve hash şartı ile WhatsApp yazışmalarının ve ekran görüntülerinin ispat değeri."
 pubDate: "2026-08-01"
 kategori: "ceza-muhakemesi-hukuku"
+taslak: false
+kararlar:
+  - ad: "Yargıtay 16. CD, 10.10.2019, 2019/2637 E., 2019/5904 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/556023600"
+    tur: incelenen
+  - ad: "Yargıtay CGK, 25.02.2020, 2016/544 E., 2020/127 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/579397100"
+    tur: incelenen
+  - ad: "Yargıtay CGK, 23.02.2021, 2019/337 E., 2021/55 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/684291100"
+    tur: incelenen
+  - ad: "Yargıtay CGK, 15.06.2021, 2020/420 E., 2021/277 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/736583600"
+    tur: incelenen
+  - ad: "Yargıtay CGK, 15.11.2022, 2021/99 E., 2022/713 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/852989100"
+    tur: incelenen
+  - ad: "Yargıtay CGK, 22.11.2023, 2023/334 E., 2023/622 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1012300300"
+    tur: incelenen
+  - ad: "Yargıtay CGK, 22.01.2025, 2023/43 E., 2025/39 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1146150900"
+    tur: incelenen
+  - ad: "Yargıtay CGK, 30.04.2025, 2022/61 E., 2025/187 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1166583300"
+    tur: incelenen
+  - ad: "Yargıtay CGK, 21.05.2025, 2025/94 E., 2025/227 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1174568500"
+    tur: incelenen
+  - ad: "Yargıtay 4. CD, 27.10.2025, 2022/12643 E., 2025/17035 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1192347100"
+    tur: incelenen
+  - ad: "Yargıtay 4. CD, 15.06.2026, 2024/6993 E., 2026/11206 K."
+    url: "https://mevzuat.adalet.gov.tr/ictihat/1231062400"
+    tur: incelenen
 ---
 ## Giriş
 
