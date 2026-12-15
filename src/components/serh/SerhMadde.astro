@@ -3,7 +3,8 @@ import BaseHead from '../BaseHead.astro';
 import Footer from '../Footer.astro';
 import Header from '../Header.astro';
 import Hero from '../Hero.astro';
-import { KANUNLAR, maddeSlug } from '../../lib/serh';
+import { render } from 'astro:content';
+import { KANUNLAR, maddeAnahtar, maddeSlug, serhKayitlari } from '../../lib/serh';
 
 interface Props {
 	kod: 'tck' | 'cmk';
@@ -22,6 +23,11 @@ const paragraflar = m.p.map((p) =>
 		: { tur: /^\s*[a-zçğıöşü]{1,2}\)\s/.test(p) ? 'bent' : 'p', metin: p },
 );
 const href = (x: { n: string }) => `${k.yol}/${maddeSlug(x.n)}/`;
+// Panelden (Pages CMS) girilen gerekçe, şerh ve kararlar; yoksa kutularda "henüz eklenmedi" yazar.
+const kayit = (await serhKayitlari(Astro.props.kod)).get(maddeAnahtar(m.n));
+const gerekce = (kayit?.data.gerekce ?? '').split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean);
+const Serh = kayit?.body?.trim() ? (await render(kayit)).Content : undefined;
+const kararlar = kayit?.data.kararlar ?? [];
 ---
 
 <!doctype html>
@@ -49,15 +55,41 @@ const href = (x: { n: string }) => `${k.yol}/${maddeSlug(x.n)}/`;
 			</section>
 			<section class="kart" aria-labelledby="gerekce">
 				<h2 id="gerekce">Gerekçesi</h2>
-				<p class="bos">Bu maddenin gerekçesi henüz eklenmedi.</p>
+				{gerekce.length ? (
+					<div class="gerekce">{gerekce.map((p) => <p>{p}</p>)}</div>
+				) : (
+					<p class="bos">Bu maddenin gerekçesi henüz eklenmedi.</p>
+				)}
 			</section>
 			<section class="kart" aria-labelledby="serh">
 				<h2 id="serh">Şerh</h2>
-				<p class="bos">Bu madde için henüz şerh eklenmedi.</p>
+				{Serh ? (
+					<div class="prose"><Serh /></div>
+				) : (
+					<p class="bos">Bu madde için henüz şerh eklenmedi.</p>
+				)}
 			</section>
 			<section class="kart" aria-labelledby="ilgili-kararlar">
 				<h2 id="ilgili-kararlar">İlgili Kararlar</h2>
-				<p class="bos">Bu madde ile ilgili karar henüz eklenmedi.</p>
+				{kararlar.length ? (
+					<ul class="kararlar">
+						{kararlar.map((x) => (
+							<li>
+								{x.url ? (
+									<a href={x.url} target="_blank" rel="noopener">
+										{x.ad}
+										<span class="gizli"> (yeni sekmede açılır)</span>
+									</a>
+								) : (
+									<span>{x.ad}</span>
+								)}
+								{x.not && <p>{x.not}</p>}
+							</li>
+						))}
+					</ul>
+				) : (
+					<p class="bos">Bu madde ile ilgili karar henüz eklenmedi.</p>
+				)}
 			</section>
 			<nav class="gezinti" aria-label="Maddeler arasında gezinti">
 				{onceki ? <a href={href(onceki)}><span aria-hidden="true">←</span>&nbsp;{onceki.n}</a> : <span />}
@@ -122,6 +154,43 @@ const href = (x: { n: string }) => `${k.yol}/${maddeSlug(x.n)}/`;
 		margin: 1.25rem 0 0;
 		font-size: 0.95rem;
 		color: var(--label-2);
+	}
+	.gerekce p {
+		margin: 0 0 0.9rem;
+		font-size: 1.15rem;
+		line-height: 1.55;
+		white-space: pre-line;
+	}
+	.gerekce p:last-child {
+		margin-bottom: 0;
+	}
+	.kararlar {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.kararlar li {
+		padding: 0.6rem 0;
+		border-top: 1px solid var(--separator);
+		font-size: 1.1rem;
+		line-height: 1.45;
+	}
+	.kararlar li:first-child {
+		border-top: 0;
+		padding-top: 0;
+	}
+	.kararlar p {
+		margin: 0.25rem 0 0;
+		font-size: 1rem;
+		color: var(--label-2);
+	}
+	.gizli {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
 	}
 	.bos {
 		margin: 0;

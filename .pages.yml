@@ -125,3 +125,63 @@ content:
         label: Yazı
         type: rich-text
         description: Word gibi düzenlenir; araç çubuğundan başlık, kalın, italik, liste, tablo ve bağlantı ekleyebilirsin. "##" başlıklar sol sütundaki İçindekiler'i oluşturur.
+
+  # TCK ve CMK şerhi: her kayıt bir madde içindir. Madde metni sitede hazır gelir (src/data/*.json);
+  # burada gerekçe, şerh ve ilgili kararlar girilir. Eşleştirme "madde" alanıyla yapılır (src/lib/serh.ts).
+  - name: tck-serhi
+    label: TCK Şerhi
+    type: collection
+    path: src/content/serh/tck
+    filename:
+      template: 'madde-{primary}.md'
+      field: create
+    view:
+      fields: [madde]
+      primary: madde
+    fields: &serh-alanlari
+      - name: madde
+        label: Madde
+        type: string
+        required: true
+        description: Madde numarası, ör. *27*, *217/A* veya *Geçici 1*. Sitedeki madde sayfasıyla bu numaradan eşleşir; olmayan bir numara yazılırsa site yayına çıkmaz.
+      - name: gerekce
+        label: Gerekçe
+        type: text
+        description: Maddenin gerekçesi. Paragrafları boş bir satırla ayır.
+      - name: kararlar
+        label: İlgili kararlar
+        type: object
+        description: Sürükleyerek sıralayabilir, ekleyip silebilirsin.
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {fields.ad}'
+        fields:
+          - name: ad
+            label: Karar künyesi
+            type: string
+            required: true
+            description: Ör. *Yargıtay CGK, 25.02.2020, 2016/544 E., 2020/127 K.* Karar metninden aynen al.
+          - name: url
+            label: Bağlantı
+            type: string
+            description: İsteğe bağlı; kararın açık erişim adresi.
+          - name: not
+            label: Kısa not
+            type: text
+            description: İsteğe bağlı; kararın bu madde bakımından önemi, bir iki cümle.
+      - name: body
+        label: Şerh
+        type: rich-text
+        description: Word gibi düzenlenir; başlık, kalın, italik, liste, tablo ve bağlantı ekleyebilirsin.
+  - name: cmk-serhi
+    label: CMK Şerhi
+    type: collection
+    path: src/content/serh/cmk
+    filename:
+      template: 'madde-{primary}.md'
+      field: create
+    view:
+      fields: [madde]
+      primary: madde
+    fields: *serh-alanlari

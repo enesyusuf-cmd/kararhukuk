@@ -69,4 +69,18 @@ const blog = defineCollection({
 		}),
 });
 
-export const collections = { blog };
+// TCK ve CMK şerhi: her dosya bir maddenin gerekçesi, şerhi (gövde) ve ilgili kararlarıdır.
+// Dosyalar src/content/serh/tck/ ve src/content/serh/cmk/ altında; madde sayfasıyla "madde" alanından eşleşir (src/lib/serh.ts).
+const serh = defineCollection({
+	loader: glob({ base: './src/content/serh', pattern: '{tck,cmk}/*.md' }),
+	schema: z.object({
+		madde: z.coerce.string(),
+		gerekce: metin,
+		kararlar: z.preprocess(
+			(v) => (Array.isArray(v) ? v.filter((k) => k && typeof k === 'object' && (k as { ad?: unknown }).ad) : undefined),
+			z.array(z.object({ ad: z.string(), url: metin, not: metin })).optional(),
+		),
+	}),
+});
+
+export const collections = { blog, serh };
