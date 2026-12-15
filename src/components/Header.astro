@@ -44,6 +44,16 @@ const yazilarAktif = path.startsWith('/yazilar') || path.startsWith('/blog') || 
 		localStorage.setItem('tema', yeni);
 	});
 
+	// Yazı ve şerh metinlerindeki Hukuk Sözlüğü bağlantıları yeni sekmede açılır; sözlüğün kendi sayfalarında aynı sekmede kalır.
+	if (!location.pathname.startsWith('/sozluk')) {
+		const sozluk = /^(https?:\/\/(www\.)?kararhukuk\.org)?\/sozluk\//i;
+		document.querySelectorAll<HTMLAnchorElement>('main a[href]').forEach((a) => {
+			if (!sozluk.test(a.getAttribute('href')!)) return;
+			a.target = '_blank';
+			a.rel = 'noopener';
+		});
+	}
+
 	// Kaydırınca beliren öğeler
 	const io = new IntersectionObserver(
 		(entries) =>
