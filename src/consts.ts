@@ -5,15 +5,8 @@ export const SITE_DESCRIPTION = 'Yargı kararları ve hukuki değerlendirmeler.'
 export const KATEGORILER = [
 	{ slug: 'ceza-hukuku', ad: 'Ceza Hukuku' },
 	{ slug: 'ceza-muhakemesi-hukuku', ad: 'Ceza Muhakemesi Hukuku' },
-	{ slug: 'idare-hukuku', ad: 'İdare Hukuku' },
-	{ slug: 'aile-hukuku', ad: 'Aile Hukuku' },
-	{ slug: 'anayasa-hukuku', ad: 'Anayasa Hukuku' },
-	{ slug: 'borclar-hukuku', ad: 'Borçlar Hukuku' },
-	{ slug: 'esya-hukuku', ad: 'Eşya Hukuku' },
-	{ slug: 'ticaret-hukuku', ad: 'Ticaret Hukuku' },
-	{ slug: 'is-hukuku', ad: 'İş Hukuku' },
-	{ slug: 'medeni-usul-hukuku', ad: 'Medeni Usul Hukuku' },
-	{ slug: 'icra-ve-iflas-hukuku', ad: 'İcra ve İflas Hukuku' },
+	{ slug: 'infaz-hukuku', ad: 'İnfaz Hukuku' },
+	{ slug: 'kriminoloji', ad: 'Kriminoloji' },
 ] as const;
 
 export type KategoriSlug = (typeof KATEGORILER)[number]['slug'];

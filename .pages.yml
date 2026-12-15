@@ -67,15 +67,8 @@ content:
           values:
             - { value: ceza-hukuku, label: Ceza Hukuku }
             - { value: ceza-muhakemesi-hukuku, label: Ceza Muhakemesi Hukuku }
-            - { value: idare-hukuku, label: İdare Hukuku }
-            - { value: aile-hukuku, label: Aile Hukuku }
-            - { value: anayasa-hukuku, label: Anayasa Hukuku }
-            - { value: borclar-hukuku, label: Borçlar Hukuku }
-            - { value: esya-hukuku, label: Eşya Hukuku }
-            - { value: ticaret-hukuku, label: Ticaret Hukuku }
-            - { value: is-hukuku, label: İş Hukuku }
-            - { value: medeni-usul-hukuku, label: Medeni Usul Hukuku }
-            - { value: icra-ve-iflas-hukuku, label: İcra ve İflas Hukuku }
+            - { value: infaz-hukuku, label: İnfaz Hukuku }
+            - { value: kriminoloji, label: Kriminoloji }
       - name: kunye
         label: Karar künyesi
         type: object
