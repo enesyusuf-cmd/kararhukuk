@@ -1,0 +1,105 @@
+---
+import { render } from 'astro:content';
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import Hero from '../../components/Hero.astro';
+import { sozlukTerimleri, type Terim } from '../../lib/sozluk';
+
+export async function getStaticPaths() {
+	const { terimler } = await sozlukTerimleri();
+	return terimler.map((t, i) => ({ params: { slug: t.slug }, props: { t, onceki: terimler[i - 1], sonraki: terimler[i + 1] } }));
+}
+interface Props {
+	t: Terim;
+	onceki?: Terim;
+	sonraki?: Terim;
+}
+const { t, onceki, sonraki } = Astro.props;
+const tanimlar = await Promise.all(
+	t.maddeler.map(async (m) => ({ ...m, Govde: m.kayit ? (await render(m.kayit)).Content : undefined })),
+);
+// Birden çok yazım bir sayfada toplandıysa (ör. "Âdet" ve "Adet") her tanımın üstünde yazımı göster.
+const yazimlar = new Set(t.maddeler.map((m) => m.terim)).size > 1;
+const ozet = (t.maddeler.find((m) => m.anlam)?.anlam ?? `${t.terim}: Karar Hukuk sözlük maddesi`).slice(0, 160);
+---
+
+<!doctype html>
+<html lang="tr">
+	<head>
+		<BaseHead title={`${t.terim} ne demek? · Hukuk Sözlüğü`} description={ozet} />
+	</head>
+	<body>
+		<Header />
+		<Hero title={t.terim} crumbs={[{ href: '/sozluk/', ad: 'Hukuk Sözlüğü' }, { ad: t.terim }]} />
+		<main>
+			{tanimlar.map(({ terim, anlam, Govde }) => (
+				<section class="tanim">
+					{yazimlar && <h2>{terim}</h2>}
+					{Govde ? (
+						<div class="govde">
+							<Govde />
+						</div>
+					) : (
+						<p>{anlam}</p>
+					)}
+				</section>
+			))}
+			<nav class="gezinme" aria-label="Sözlükte gezin">
+				{onceki ? <a href={`/sozluk/${onceki.slug}/`} rel="prev">‹ {onceki.terim}</a> : <span></span>}
+				<a href="/sozluk/">Tüm terimler</a>
+				{sonraki ? <a href={`/sozluk/${sonraki.slug}/`} rel="next">{sonraki.terim} ›</a> : <span></span>}
+			</nav>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	main {
+		padding-top: 2.5rem;
+	}
+	.tanim {
+		font-size: 1.25rem;
+		line-height: 1.6;
+	}
+	.tanim + .tanim {
+		margin-top: 1.5rem;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--separator);
+	}
+	.tanim h2 {
+		margin: 0 0 0.5rem;
+		font-size: 1.35rem;
+	}
+	.tanim > p {
+		margin: 0;
+	}
+	.govde :global(p) {
+		margin: 0 0 1rem;
+	}
+	.govde :global(ul) {
+		margin: 0 0 1rem;
+		padding-left: 1.25rem;
+	}
+	.gezinme {
+		display: grid;
+		grid-template-columns: 1fr auto 1fr;
+		gap: 1rem;
+		align-items: center;
+		margin-top: 3rem;
+		padding-top: 1.25rem;
+		border-top: 1px solid var(--separator);
+		font-size: 1.05rem;
+	}
+	.gezinme a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		color: var(--label);
+	}
+	.gezinme a[rel='next'] {
+		justify-self: end;
+		text-align: right;
+	}
+</style>

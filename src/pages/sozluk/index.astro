@@ -1,16 +1,19 @@
 ---
-import { render } from 'astro:content';
 import BaseHead from '../../components/BaseHead.astro';
 import Footer from '../../components/Footer.astro';
 import Header from '../../components/Header.astro';
 import Hero from '../../components/Hero.astro';
-import { sozlukMaddeleri } from '../../lib/sozluk';
+import { sozlukTerimleri } from '../../lib/sozluk';
 
-const { maddeler, harfler } = await sozlukMaddeleri();
-// Panelden eklenen terimlerin Markdown gövdesi önceden işlenir.
-const satirlar = await Promise.all(
-	maddeler.map(async (m) => ({ ...m, Govde: m.kayit ? (await render(m.kayit)).Content : undefined })),
-);
+const { terimler, harfler } = await sozlukTerimleri();
+// Listede kısa metin: hazır tanımlar düz yazı; panelden eklenenin ilk paragrafı, Markdown işaretleri ayıklanmış.
+const duz = (md = '') =>
+	md.trim().split(/\n\s*\n/)[0].replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_`#>]/g, '').trim();
+const satirlar = terimler.map((t) => ({
+	...t,
+	bizden: t.maddeler.some((m) => m.kayit),
+	ozet: t.maddeler.map((m) => (m.kayit ? duz(m.kayit.body) : m.anlam)).join(' · '),
+}));
 const ilkHarf = harfler[0];
 ---
 
@@ -23,7 +26,7 @@ const ilkHarf = harfler[0];
 		<Header />
 		<Hero
 			title="Hukuk Sözlüğü"
-			subtitle={`${maddeler.length.toLocaleString('tr')} hukuki terim ve anlamı.`}
+			subtitle={`${terimler.length.toLocaleString('tr')} hukuki terim ve anlamı.`}
 			crumbs={[{ ad: 'Hukuk Sözlüğü' }]}
 		>
 			<div class="arama">
@@ -43,13 +46,13 @@ const ilkHarf = harfler[0];
 				Aramayı kısaltmayı ya da harf listesinden göz atmayı deneyin.
 			</p>
 			<dl class="liste">
-				{satirlar.map(({ terim, anlam, harf, Govde }) => (
+				{satirlar.map(({ slug, terim, harf, bizden, ozet }) => (
 					<div class="madde" data-harf={harf} hidden={harf !== ilkHarf}>
 						<dt>
-							{terim}
-							{Govde && <span class="ek">Karar Hukuk notu</span>}
+							<a href={`/sozluk/${slug}/`}>{terim}</a>
+							{bizden && <span class="ek">Karar Hukuk notu</span>}
 						</dt>
-						<dd>{Govde ? <div class="govde"><Govde /></div> : anlam}</dd>
+						<dd>{ozet}</dd>
 					</div>
 				))}
 			</dl>
@@ -230,18 +233,12 @@ const ilkHarf = harfler[0];
 		line-height: 1.55;
 		color: var(--label-2);
 	}
-	.govde :global(p) {
-		margin: 0 0 0.8rem;
-	}
-	.govde :global(ul) {
-		margin: 0 0 0.8rem;
-		padding-left: 1.25rem;
-	}
-	.govde :global(strong) {
+	dt a {
 		color: var(--label);
+		text-decoration: none;
 	}
-	.govde :global(a) {
-		color: var(--label);
+	dt a:hover {
+		text-decoration: underline;
 	}
 	.kaynak {
 		margin: 2rem 0 0;
