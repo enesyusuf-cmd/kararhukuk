@@ -27,12 +27,7 @@ const alanlar = KATEGORILER.map((k) => ({
 		<Hero
 			title={SITE_TITLE}
 			subtitle={SITE_DESCRIPTION}
-		>
-			<div class="serhler" slot="sag">
-				<a href="/tck-serhi/">TCK Şerhi</a>
-				<a href="/cmk-serhi/">CMK Şerhi</a>
-			</div>
-		</Hero>
+		/>
 		<main class="wide">
 			{son && (
 				<section class="blok" aria-labelledby="son-yazi" data-reveal>
@@ -73,31 +68,6 @@ const alanlar = KATEGORILER.map((k) => ({
 	</body>
 </html>
 <style>
-	.serhler {
-		display: flex;
-		flex-direction: column;
-		gap: 1rem;
-		width: var(--serh-genislik);
-		max-width: 100%;
-	}
-	.serhler a {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		min-height: 64px;
-		padding: 0 1.5rem;
-		border: 1px solid rgb(247 247 245 / 0.3);
-		border-radius: 12px;
-		background: rgb(247 247 245 / 0.1);
-		color: var(--band-label);
-		font-size: 1.4rem;
-		font-weight: 600;
-		text-decoration: none;
-		transition: background-color 0.2s ease;
-	}
-	.serhler a:hover {
-		background: rgb(247 247 245 / 0.18);
-	}
 	.blok {
 		margin-bottom: 3.5rem;
 	}
@@ -209,11 +179,6 @@ const alanlar = KATEGORILER.map((k) => ({
 		font-weight: 600;
 		color: var(--label);
 		text-underline-offset: 0.2em;
-	}
-	@media (max-width: 720px) {
-		.serhler {
-			width: 100%;
-		}
 	}
 	@media (max-width: 640px) {
 		.one-cikan {
