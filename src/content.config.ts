@@ -102,4 +102,11 @@ const istatistik = defineCollection({
 	}),
 });
 
-export const collections = { blog, serh, genelGerekce, istatistik };
+// Hukuk Sözlüğü: panelden eklenen terimler (src/content/sozluk/*.md); tanım dosyanın gövdesidir.
+// Hazır sözlükler src/data/sozluk/*.json içindedir; birleştirme src/lib/sozluk.ts.
+const sozluk = defineCollection({
+	loader: glob({ base: './src/content/sozluk', pattern: '**/*.md' }),
+	schema: z.object({ terim: z.string().trim().min(1, 'Terim boş olamaz.') }),
+});
+
+export const collections = { blog, serh, genelGerekce, istatistik, sozluk };

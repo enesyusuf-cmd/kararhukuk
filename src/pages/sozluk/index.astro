@@ -1,0 +1,251 @@
+---
+import { render } from 'astro:content';
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import Hero from '../../components/Hero.astro';
+import { sozlukMaddeleri } from '../../lib/sozluk';
+
+const { maddeler, harfler } = await sozlukMaddeleri();
+// Panelden eklenen terimlerin Markdown gövdesi önceden işlenir.
+const satirlar = await Promise.all(
+	maddeler.map(async (m) => ({ ...m, Govde: m.kayit ? (await render(m.kayit)).Content : undefined })),
+);
+const ilkHarf = harfler[0];
+---
+
+<!doctype html>
+<html lang="tr">
+	<head>
+		<BaseHead title="Hukuk Sözlüğü" description="Hukuki terimler ve anlamları" />
+	</head>
+	<body>
+		<Header />
+		<Hero
+			title="Hukuk Sözlüğü"
+			subtitle={`${maddeler.length.toLocaleString('tr')} hukuki terim ve anlamı.`}
+			crumbs={[{ ad: 'Hukuk Sözlüğü' }]}
+		>
+			<div class="arama">
+				<label for="sozluk-ara">Terim ya da anlam içinde ara</label>
+				<input id="sozluk-ara" type="search" autocomplete="off" placeholder="Örneğin: muaccel, temerrüt, ihtiyati haciz" />
+			</div>
+		</Hero>
+		<main class="wide">
+			<div class="harfler" role="group" aria-label="Harfe göre göz at">
+				{harfler.map((h) => (
+					<button type="button" data-harf={h} aria-pressed={h === ilkHarf ? 'true' : 'false'}>{h}</button>
+				))}
+			</div>
+			<p class="durum" role="status"></p>
+			<p class="bos" hidden>
+				<span class="bos-baslik">Sonuç bulunamadı</span>
+				Aramayı kısaltmayı ya da harf listesinden göz atmayı deneyin.
+			</p>
+			<dl class="liste">
+				{satirlar.map(({ terim, anlam, harf, Govde }) => (
+					<div class="madde" data-harf={harf} hidden={harf !== ilkHarf}>
+						<dt>
+							{terim}
+							{Govde && <span class="ek">Karar Hukuk notu</span>}
+						</dt>
+						<dd>{Govde ? <div class="govde"><Govde /></div> : anlam}</dd>
+					</div>
+				))}
+			</dl>
+			<p class="kaynak">
+				Tanımların bir bölümü <a href="https://sozluk.adalet.gov.tr/">T.C. Adalet Bakanlığı Hukuk Sözlüğü</a>’nden derlenmiştir.
+			</p>
+		</main>
+		<Footer />
+		<script>
+			const SINIR = 300; // arama en çok bu kadar satır gösterir
+			const kucuk = (s: string) => s.toLocaleLowerCase('tr');
+			const kutu = document.querySelector<HTMLInputElement>('#sozluk-ara')!;
+			const dugmeler = [...document.querySelectorAll<HTMLButtonElement>('.harfler button')];
+			const satirlar = [...document.querySelectorAll<HTMLElement>('.madde')].map((el) => ({
+				el,
+				harf: el.dataset.harf!,
+				terim: kucuk(el.querySelector('dt')!.textContent || ''),
+				metin: kucuk(el.textContent || ''),
+			}));
+			const durum = document.querySelector<HTMLElement>('.durum')!;
+			const bos = document.querySelector<HTMLElement>('.bos')!;
+			let harf = dugmeler[0]?.dataset.harf ?? '';
+
+			const goster = () => {
+				const q = kucuk(kutu.value.trim());
+				let n = 0;
+				let toplam = 0;
+				if (q) {
+					// Terim adında geçenler önce gelsin diye iki tur
+					for (const tur of [true, false])
+						for (const s of satirlar) {
+							if (tur !== s.terim.includes(q)) continue;
+							const uygun = s.metin.includes(q);
+							if (uygun) toplam++;
+							const ac = uygun && n < SINIR;
+							if (ac) {
+								n++;
+								s.el.parentElement!.appendChild(s.el);
+							}
+							s.el.hidden = !ac;
+						}
+					durum.textContent = toplam > SINIR ? `${toplam} sonuçtan ilk ${SINIR} gösteriliyor.` : `${toplam} sonuç.`;
+				} else {
+					for (const s of satirlar) {
+						s.el.hidden = s.harf !== harf;
+						if (!s.el.hidden) n++;
+						s.el.parentElement!.appendChild(s.el); // alfabetik sırayı geri getir
+					}
+					durum.textContent = `${harf} harfiyle başlayan ${n} terim.`;
+				}
+				bos.hidden = n > 0;
+				dugmeler.forEach((d) => d.setAttribute('aria-pressed', String(!q && d.dataset.harf === harf)));
+			};
+			dugmeler.forEach((d) =>
+				d.addEventListener('click', () => {
+					harf = d.dataset.harf!;
+					kutu.value = '';
+					goster();
+				}),
+			);
+			let bekle: number | undefined;
+			kutu.addEventListener('input', () => {
+				clearTimeout(bekle);
+				bekle = window.setTimeout(goster, 120);
+			});
+			goster();
+		</script>
+	</body>
+</html>
+
+<style>
+	.arama {
+		margin-top: 1.75rem;
+		max-width: 40rem;
+	}
+	.arama label {
+		display: block;
+		margin-bottom: 0.5rem;
+		font-size: 1rem;
+		color: var(--band-label-2);
+	}
+	.arama input {
+		width: 100%;
+		box-sizing: border-box;
+		min-height: 52px;
+		padding: 0 1.1rem;
+		border: 1px solid rgb(247 247 245 / 0.3);
+		border-radius: 12px;
+		background: rgb(247 247 245 / 0.08);
+		color: var(--band-label);
+		font: inherit;
+		font-size: 1.15rem;
+	}
+	.arama input::placeholder {
+		color: var(--band-label-2);
+	}
+	main {
+		padding-top: 2rem;
+	}
+	.harfler {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		margin-bottom: 1.75rem;
+	}
+	.harfler button {
+		min-width: 44px;
+		min-height: 44px;
+		padding: 0 0.6rem;
+		border: 1px solid var(--separator);
+		border-radius: 10px;
+		background: var(--bg-2);
+		color: var(--label);
+		font: inherit;
+		font-size: 1.1rem;
+		cursor: pointer;
+	}
+	.harfler button[aria-pressed='true'] {
+		border-color: var(--label);
+		background: var(--label);
+		color: var(--bg);
+		font-weight: 600;
+	}
+	.durum {
+		margin: 0 0 0.75rem;
+		font-size: 1.05rem;
+		color: var(--label-2);
+	}
+	.bos {
+		margin: 0;
+		padding: 4rem 1.5rem;
+		border: 1px dashed var(--separator);
+		border-radius: 20px;
+		text-align: center;
+		color: var(--label-2);
+		font-size: 1.15rem;
+	}
+	.bos-baslik {
+		display: block;
+		margin-bottom: 0.5rem;
+		font-size: 1.6rem;
+		font-weight: 600;
+		color: var(--label);
+	}
+	.liste {
+		margin: 0;
+		border-top: 1px solid var(--separator);
+	}
+	.madde {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 2rem;
+		padding: 1.1rem 0.25rem;
+		border-bottom: 1px solid var(--separator);
+	}
+	.madde[hidden] {
+		display: none;
+	}
+	dt {
+		flex: 1 1 14rem;
+		max-width: 20rem;
+		font-size: 1.3rem;
+		line-height: 1.35;
+		font-weight: 600;
+	}
+	.ek {
+		display: block;
+		margin-top: 0.25rem;
+		font-size: 0.85rem;
+		font-weight: 400;
+		color: var(--label-2);
+	}
+	dd {
+		flex: 999 1 24rem;
+		min-width: 0;
+		margin: 0;
+		font-size: 1.15rem;
+		line-height: 1.55;
+		color: var(--label-2);
+	}
+	.govde :global(p) {
+		margin: 0 0 0.8rem;
+	}
+	.govde :global(ul) {
+		margin: 0 0 0.8rem;
+		padding-left: 1.25rem;
+	}
+	.govde :global(strong) {
+		color: var(--label);
+	}
+	.govde :global(a) {
+		color: var(--label);
+	}
+	.kaynak {
+		margin: 2rem 0 0;
+		font-size: 1rem;
+		color: var(--label-2);
+	}
+</style>

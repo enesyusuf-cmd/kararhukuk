@@ -1,0 +1,4370 @@
+[
+ {
+  "terim": "abideler ve asar-ı atika",
+  "anlam": "Anıtlar ve eski eserler."
+ },
+ {
+  "terim": "abluka",
+  "anlam": "Bir devletin dışarıyla olan ilişkilerini zor kullanarak kesme, kuşatma altına alma."
+ },
+ {
+  "terim": "acele itiraz",
+  "anlam": "Verilen kararın tefhim veya tebliğinden itibaren belirli bir süre içinde (genellikle bir hafta) yapılması gereken ve kanunda açıkça sayılan itiraz türü."
+ },
+ {
+  "terim": "acenta",
+  "anlam": "Ticari mümessil, ticari vekil, satış memuru veya müstahdem gibi bir sıfatı olmaksızın, bir sözleşmeye dayanarak belirli bir bölge içinde devamlı surette ticari bir işletmeyi ilgilendiren akitlerde aracılık etmeyi veya bunları o işletme adına yapmayı meslek edinen kimse."
+ },
+ {
+  "terim": "acir",
+  "anlam": "Kiraya veren kimse."
+ },
+ {
+  "terim": "aciz",
+  "anlam": "Bir şahsın borçlarını ödeyemeyecek durumda bulunması."
+ },
+ {
+  "terim": "aciz vesikası",
+  "anlam": "Alacaklı, alacağının tamamını tahsil edememişse, kalan miktar için kendisine verilen belge."
+ },
+ {
+  "terim": "açık artırma",
+  "anlam": "Bir malın, teklif veren kişiler arasında en yüksek bedeli önerene satılmasını sağlayan satış biçimi."
+ },
+ {
+  "terim": "ada",
+  "anlam": "Çevresi yollarla sınırlandırılmış, çeşitli parselleri kapsayan arsa parçası."
+ },
+ {
+  "terim": "adâd",
+  "anlam": "Adetler; sayılar."
+ },
+ {
+  "terim": "adalet",
+  "anlam": "Haklılık, hakkaniyet; hakka uygunluk."
+ },
+ {
+  "terim": "adem-i ifâ",
+  "anlam": "Yapmama; yerine getirmeme; borcu ödememe."
+ },
+ {
+  "terim": "adem-i iştirak",
+  "anlam": "Katılmama."
+ },
+ {
+  "terim": "adem-i selahiyet",
+  "anlam": "Yetkisizlik."
+ },
+ {
+  "terim": "adem-i vüsuk",
+  "anlam": "Gerçek olmama, güvenilir olmama."
+ },
+ {
+  "terim": "adi kira",
+  "anlam": "Kiraya verenin, belli bir ücret karşılığında bir şeyin kullanılmasını kiracıya bıraktığı sözleşme türü."
+ },
+ {
+  "terim": "adi şirket",
+  "anlam": "İki veya daha çok kimsenin, ortak bir amaca ulaşmak için emeklerini ve mallarını birleştirmeyi kabul ettikleri sözleşme ile kurulan ortaklık."
+ },
+ {
+  "terim": "adlî kaza",
+  "anlam": "Cezai, hukuki, ticari, nizalı ve nizasız yargı faaliyetlerinin tamamı."
+ },
+ {
+  "terim": "adlî müzaharet",
+  "anlam": "Adli yardım."
+ },
+ {
+  "terim": "ağlep",
+  "anlam": "Kuvvetli, büyük, baskın."
+ },
+ {
+  "terim": "ahar",
+  "anlam": "Başkası; üçüncü kişi; yabancı."
+ },
+ {
+  "terim": "ahde vefa",
+  "anlam": "Söze, sözleşmeye bağlılık."
+ },
+ {
+  "terim": "âhir",
+  "anlam": "Son; sondaki; en son."
+ },
+ {
+  "terim": "ahit",
+  "anlam": "Söz verme; taahhüt."
+ },
+ {
+  "terim": "ahkâm",
+  "anlam": "Hükümler."
+ },
+ {
+  "terim": "ahkâmı huzuriyye",
+  "anlam": "Hakim önünde yargılama usulüne ilişkin hükümler."
+ },
+ {
+  "terim": "ahkâmı mahsusa",
+  "anlam": "Özel hükümler."
+ },
+ {
+  "terim": "ahkâmı müteferia",
+  "anlam": "Ayrıntılı hükümler."
+ },
+ {
+  "terim": "ahkâmı mütehalife",
+  "anlam": "Birbirine aykırı, farklı hükümler."
+ },
+ {
+  "terim": "ahval",
+  "anlam": "Durumlar, haller, vaziyetler."
+ },
+ {
+  "terim": "ahz",
+  "anlam": "Alma."
+ },
+ {
+  "terim": "aile hukuku",
+  "anlam": "Aile ilişkilerini düzenleyen hukuk kuralları bütünü."
+ },
+ {
+  "terim": "aile şirketi",
+  "anlam": "Bir ailenin bireylerinden oluşan ortaklık."
+ },
+ {
+  "terim": "aile yurdu",
+  "anlam": "Bir kimsenin, ailenin gereksiniminden büyük olmamak ve bizzat kendisinin veya ailesinin işletmesi ya da oturması koşuluyla, aile bireylerinin geçimi ve oturmasını sağlamak amacıyla ayırdığı taşınmaz ve ekleri."
+ },
+ {
+  "terim": "akar",
+  "anlam": "Taşınmaz mal; kiraya verilen ve gelir sağlayan şeyler."
+ },
+ {
+  "terim": "akarâtı mevkufe",
+  "anlam": "Vakfedilmiş, gelir getiren mallar."
+ },
+ {
+  "terim": "akdetmek",
+  "anlam": "Sözleşmek; kararlaştırmak; sözleşme düzenlemek; bağlamak."
+ },
+ {
+  "terim": "akd-i mebhusün anh",
+  "anlam": "Sözü geçen akit, anlaşma, sözleşme."
+ },
+ {
+  "terim": "akd-i mezbur",
+  "anlam": "Sözü geçen akit, anlaşma, sözleşme."
+ },
+ {
+  "terim": "akd-i muvazaa",
+  "anlam": "Karşılıklı ödün verilerek yapılan akit, anlaşma, sözleşme."
+ },
+ {
+  "terim": "akd-i sahih",
+  "anlam": "Geçerli, kusursuz akit, anlaşma, sözleşme."
+ },
+ {
+  "terim": "âkideyn",
+  "anlam": "Her akitte, akdi yapan iki taraf."
+ },
+ {
+  "terim": "âkidîn",
+  "anlam": "Sözleşenler; sözleşme tarafları."
+ },
+ {
+  "terim": "âkit",
+  "anlam": "Bir işi karşılıklı olarak kararlaştırıp üstlenen taraflardan her biri; sözleşme yapan kişi."
+ },
+ {
+  "terim": "alâ hilaf-ül-kanun",
+  "anlam": "Kanuna aykırı olarak."
+ },
+ {
+  "terim": "alâkadar",
+  "anlam": "İlgili; ilişkili."
+ },
+ {
+  "terim": "alât",
+  "anlam": "Aletler; araçlar."
+ },
+ {
+  "terim": "aledderecat",
+  "anlam": "Sırasıyla; derecesine göre."
+ },
+ {
+  "terim": "alelhesap",
+  "anlam": "Hesaplaşmak üzere; hesaba sayarak; doğan kârdan bir bölümünün ileride tamamı üzerinde hesaba katılmak üzere önceden ödenmesi."
+ },
+ {
+  "terim": "ale-l-ıtlak",
+  "anlam": "Genel olarak; kayıtsız, sınırsız şekilde."
+ },
+ {
+  "terim": "ale-l-umûm",
+  "anlam": "Genel olarak; umumi biçimde; bütün olarak."
+ },
+ {
+  "terim": "alelusul",
+  "anlam": "Usulüne uygun olarak."
+ },
+ {
+  "terim": "aleniyet",
+  "anlam": "Açıklık; kamuya açık olma."
+ },
+ {
+  "terim": "alettakrib",
+  "anlam": "Takriben; yaklaşık olarak."
+ },
+ {
+  "terim": "amade",
+  "anlam": "Bir işi yapmaya hazır; hazırlanmış."
+ },
+ {
+  "terim": "amel",
+  "anlam": "İş; edim; fiil."
+ },
+ {
+  "terim": "amele",
+  "anlam": "İşçi; emekçi; ırgat."
+ },
+ {
+  "terim": "amelî",
+  "anlam": "İşe dayanan; uygulamalı; pratik."
+ },
+ {
+  "terim": "amenajman",
+  "anlam": "Doğal kaynakların işletilmesi, idaresi."
+ },
+ {
+  "terim": "âmil",
+  "anlam": "Yapan; etken; sebep; faktör."
+ },
+ {
+  "terim": "âmir",
+  "anlam": "Emreden; buyuran; üst görevli; bir fiili yapmaya veya yapmamaya zorlayan, buna gücü yeten."
+ },
+ {
+  "terim": "âmm",
+  "anlam": "Genel; umumi; herkese ait."
+ },
+ {
+  "terim": "amme",
+  "anlam": "Kamu."
+ },
+ {
+  "terim": "âmme hükmî şahsiyeti",
+  "anlam": "Kamu tüzel kişiliği."
+ },
+ {
+  "terim": "amme intizamı",
+  "anlam": "Kamu düzeni."
+ },
+ {
+  "terim": "anagayrimenkul",
+  "anlam": "Kat mülkiyetine konu olan taşınmazın bütünü."
+ },
+ {
+  "terim": "anayapı",
+  "anlam": "Kat mülkiyetine konu taşınmazın esas yapı kısmı."
+ },
+ {
+  "terim": "angaje",
+  "anlam": "Sözle veya yazılı olarak bağlanan; bağımlı."
+ },
+ {
+  "terim": "ani edim",
+  "anlam": "Bir anda yapılan belli davranışlarla yerine getirilen edim."
+ },
+ {
+  "terim": "ânif-ül-beyan",
+  "anlam": "Az önce beyan olunan, bildirilen."
+ },
+ {
+  "terim": "anmuhakemetin",
+  "anlam": "Muhakeme yaparak; yargılama yoluyla."
+ },
+ {
+  "terim": "antrepo",
+  "anlam": "Gümrüklere gelen ticari eşyanın konulduğu ve korunduğu yer; ardiye; ambar."
+ },
+ {
+  "terim": "âra",
+  "anlam": "Reyler; oylar."
+ },
+ {
+  "terim": "arazi mahlule",
+  "anlam": "Mutasarrıfın mirasçı bırakmadan ölümü ile boşa çıkan arazi-i emiriye."
+ },
+ {
+  "terim": "arazi-i emiriyye",
+  "anlam": "Beytülmale ait olarak devlet tarafından kişilere dağıtılan yerler; beylik arazi."
+ },
+ {
+  "terim": "arâzi-i haraciyye",
+  "anlam": "Haraca bağlı arazi."
+ },
+ {
+  "terim": "arâzi-i memlûke",
+  "anlam": "Mülk arazi; timar toprağı; mülkiyet yoluyla tasarruf olunan yerler."
+ },
+ {
+  "terim": "arâzi-i metrûke",
+  "anlam": "Halkın gereksinimi ve kullanımı için terk edilen arazi."
+ },
+ {
+  "terim": "arâzi-i mevât",
+  "anlam": "Hiç kimsenin tasarrufu altında olmayan ve halka terk ve tahsis edilmemiş bulunan, yerleşim yerlerinden oldukça uzak, kıraç, taşlık vb. yerler."
+ },
+ {
+  "terim": "arazi-i mevkufe",
+  "anlam": "Geliri belirli bir konuya tahsis olunan yer; vakıf arazi."
+ },
+ {
+  "terim": "arazi-i miriye",
+  "anlam": "Devlete ait arazi."
+ },
+ {
+  "terim": "arâzi-i öşriye",
+  "anlam": "Ürününün onda biri devlet payı olarak alınan ve üzerinde her türlü mülkiyet tasarrufları bulunan arazi."
+ },
+ {
+  "terim": "âri",
+  "anlam": "Boş; çıplak; soyut; arınmış; yükten arınmış."
+ },
+ {
+  "terim": "âriyet",
+  "anlam": "Ödünç; eğreti; ödünç sözleşmesi."
+ },
+ {
+  "terim": "arîz ve amîk",
+  "anlam": "Genişlik ve derinliğine; enine boyuna."
+ },
+ {
+  "terim": "arz",
+  "anlam": "Sunma; gösterme; bildirme."
+ },
+ {
+  "terim": "arsa payı",
+  "anlam": "Kat mülkiyetinde arsanın, kanunda belirtilen esasa göre bağımsız bölümlere ayrılan ortak mülkiyet payı."
+ },
+ {
+  "terim": "arsa",
+  "anlam": "Belediye sınırları içinde, belediye tarafından parsellenerek üzerine inşaat yapmak için ayrılan arazi parçası."
+ },
+ {
+  "terim": "arzuhal",
+  "anlam": "Dilekçe."
+ },
+ {
+  "terim": "asgarî",
+  "anlam": "En az; en aşağı; en düşük."
+ },
+ {
+  "terim": "ashab-ı intikal",
+  "anlam": "Verasetin geçişinde hak sahipleri."
+ },
+ {
+  "terim": "asrî",
+  "anlam": "Zamana uygun; çağdaş; modern."
+ },
+ {
+  "terim": "ateh",
+  "anlam": "Bunama; bunaklık."
+ },
+ {
+  "terim": "atıf",
+  "anlam": "Yollama; yöneltme; bağlama; ilişki kurma."
+ },
+ {
+  "terim": "âtî",
+  "anlam": "Gelecek; gelecek zaman."
+ },
+ {
+  "terim": "avans",
+  "anlam": "Alacağına sayılmak üzere önceden yapılan ödeme; öndelik."
+ },
+ {
+  "terim": "avârız",
+  "anlam": "Kazalar; belalar; borçlanma ve hak kazanma yeterliliğini kısan veya yok eden haller."
+ },
+ {
+  "terim": "avdet",
+  "anlam": "Dönüş; geri gelme."
+ },
+ {
+  "terim": "ayn",
+  "anlam": "Para dışında, kazanılabilen bütün servet unsurları."
+ },
+ {
+  "terim": "aynî",
+  "anlam": "Mala ilişkin; eşyaya bağlı; malın mülkiyetiyle ilgili; herkese karşı ileri sürülebilen."
+ },
+ {
+  "terim": "ayni haklar",
+  "anlam": "Eşya üzerinde doğrudan doğruya mutlak egemenlik yetkisi veren ve herkese karşı ileri sürülebilen haklar."
+ },
+ {
+  "terim": "âzâ",
+  "anlam": "Uzuvlar; üyeler; organlar."
+ },
+ {
+  "terim": "âzâde",
+  "anlam": "Serbest; hür; özgür."
+ },
+ {
+  "terim": "azamî",
+  "anlam": "En çok; en büyük; en yüksek."
+ },
+ {
+  "terim": "azimet",
+  "anlam": "Gidiş; yola çıkma."
+ },
+ {
+  "terim": "azil",
+  "anlam": "Verilen temsil yetkisinin ortadan kaldırılması."
+ },
+ {
+  "terim": "baba",
+  "anlam": "Doğuran ya da evlat edinme yoluyla çocukla soybağı kurulan erkek."
+ },
+ {
+  "terim": "babalık davası",
+  "anlam": "Çocuğun babasının tespiti için açılan dava."
+ },
+ {
+  "terim": "bâdî",
+  "anlam": "Önce; önceki."
+ },
+ {
+  "terim": "bâdi",
+  "anlam": "Sebep olan; gerektiren; zorunlu kılan."
+ },
+ {
+  "terim": "bakiye",
+  "anlam": "Kalan; artan; baki olan kısım."
+ },
+ {
+  "terim": "bakkal",
+  "anlam": "Perakende satış yapan küçük esnaf."
+ },
+ {
+  "terim": "bakîr",
+  "anlam": "Dokunulmamış; el değmemiş; bakire."
+ },
+ {
+  "terim": "bakan",
+  "anlam": "Bakanlık görevini yürütmekle yetkili kişi."
+ },
+ {
+  "terim": "bakanlık",
+  "anlam": "Devletin anayasal örgütlenmesi içinde, belirli bir kamu hizmet alanını düzenleyen ve yöneten teşkilat."
+ },
+ {
+  "terim": "bakanlar kurulu",
+  "anlam": "Eski sistemde yürütmenin bir bölümü güncel sistemde Cumhurbaşkanlığı kabinesi."
+ },
+ {
+  "terim": "balans",
+  "anlam": "Denge; hesap denkleştirme."
+ },
+ {
+  "terim": "banka",
+  "anlam": "Para kabulü, kredi verme, ödeme, tahsil, havale, teminat, saklama ve benzeri işlemleri yapmaya yetkili mali kuruluş."
+ },
+ {
+  "terim": "banker",
+  "anlam": "Kredi verme, para işletme ve aracılık faaliyetlerinde bulunan kişi."
+ },
+ {
+  "terim": "baro",
+  "anlam": "Avukatların bağlı olduğu kamu kurumu niteliğinde meslek örgütü."
+ },
+ {
+  "terim": "baro levhası",
+  "anlam": "Avukatların kayıtlı bulunduğu resmi liste."
+ },
+ {
+  "terim": "baro pulu",
+  "anlam": "Avukatların yaptıkları işlemlerde kullanmak zorunda oldukları pul."
+ },
+ {
+  "terim": "basiret",
+  "anlam": "Öngörü; dikkat; tedbirli davranma."
+ },
+ {
+  "terim": "basit yargılama usulü",
+  "anlam": "Dava ve işlerin daha hızlı ve sade şekilde yürütülmesine imkân veren özel yargılama usulü."
+ },
+ {
+  "terim": "başkaca delil",
+  "anlam": "Mevcut deliller dışında ileri sürülen ispat vasıtaları."
+ },
+ {
+  "terim": "başkası adına işlem",
+  "anlam": "Bir temsil yetkisi veya vekâlet uyarınca başka bir kişi adına yapılan hukuki işlem."
+ },
+ {
+  "terim": "başlama kararı",
+  "anlam": "Cezanın infazına başlanmasına ilişkin karar."
+ },
+ {
+  "terim": "başmüstakil",
+  "anlam": "Bağımsız; kendi başına; bitişik olmayan."
+ },
+ {
+  "terim": "batıl",
+  "anlam": "Hükümsüz; geçersiz; hukuki sonuç doğurmayan."
+ },
+ {
+  "terim": "bayi",
+  "anlam": "Belirli bir malı üretici veya ithalatçıdan alıp satma hakkı verilen kimse."
+ },
+ {
+  "terim": "beyan",
+  "anlam": "Açıklama; ifade; bildirim."
+ },
+ {
+  "terim": "beyana dayalı vergi",
+  "anlam": "Vergilendirme sürecinde mükellefin beyanının esas alındığı sistem."
+ },
+ {
+  "terim": "beyaz eşya",
+  "anlam": "Evlerde kullanılan büyük elektrikli eşyalar."
+ },
+ {
+  "terim": "belediye",
+  "anlam": "Yerel yönetim birimi; belde halkının mahallî müşterek ihtiyaçlarını karşılayan kamu kurumu."
+ },
+ {
+  "terim": "belediye encümeni",
+  "anlam": "Belediyenin karar ve yürütme organlarından biri."
+ },
+ {
+  "terim": "belediye meclisi",
+  "anlam": "Belediyenin karar organı."
+ },
+ {
+  "terim": "belediye sınırı",
+  "anlam": "Belediyenin yetki alanını belirleyen coğrafi sınır."
+ },
+ {
+  "terim": "belge",
+  "anlam": "Bir olayın veya işlemin varlığını kanıtlayan yazılı materyal."
+ },
+ {
+  "terim": "belge silsilesi",
+  "anlam": "Belirli bir işleme ilişkin belgelerin tamamı; evrak zinciri."
+ },
+ {
+  "terim": "belirsiz alacak davası",
+  "anlam": "Dava açılırken alacağın miktarının tam belirlenemediği hâllerde açılan dava türü."
+ },
+ {
+  "terim": "belirtili mahsup",
+  "anlam": "Belirli bir alacak için yapılan mahsup."
+ },
+ {
+  "terim": "bent",
+  "anlam": "Kanun, sözleşme veya yönetmelikte alt düzenleme birimi."
+ },
+ {
+  "terim": "beraat",
+  "anlam": "Ceza yargılamasında suçsuzluk kararı."
+ },
+ {
+  "terim": "berk",
+  "anlam": "Sağlam; dayanıklı."
+ },
+ {
+  "terim": "berkitmek",
+  "anlam": "Sağlamlaştırmak; güçlendirmek."
+ },
+ {
+  "terim": "ber-muceb",
+  "anlam": "Gereğince; uyarınca; gereği; göre."
+ },
+ {
+  "terim": "ber-vech-i atıf",
+  "anlam": "Atıf yoluyla; gönderme yapılarak."
+ },
+ {
+  "terim": "beşeri ilaç",
+  "anlam": "İnsan sağlığında tedavi amaçlı kullanılan tıbbi ürün."
+ },
+ {
+  "terim": "bila kayd-ü şart",
+  "anlam": "Kayıtsız ve şartsız."
+ },
+ {
+  "terim": "bilirkişi",
+  "anlam": "Uzmanlık gerektiren konularda mahkemeye yardımcı olan kişi."
+ },
+ {
+  "terim": "bilirkişi raporu",
+  "anlam": "Bilirkişinin görüş ve değerlendirmelerini içeren yazılı belge."
+ },
+ {
+  "terim": "bilumum",
+  "anlam": "Bütün; hepsi; tamamı."
+ },
+ {
+  "terim": "binâenaleyh",
+  "anlam": "Buna göre; bu sebeple; sonuç olarak."
+ },
+ {
+  "terim": "birleşik dava",
+  "anlam": "Aynı taraflar arasında görülen ve bağlantı nedeniyle birleştirilen davalar."
+ },
+ {
+  "terim": "bist",
+  "anlam": "Yirmi."
+ },
+ {
+  "terim": "bittabi",
+  "anlam": "Tabii ki; elbette."
+ },
+ {
+  "terim": "borç",
+  "anlam": "Bir kimsenin diğerine karşı bir edimi yerine getirme yükümlülüğü."
+ },
+ {
+  "terim": "borç ilişkisi",
+  "anlam": "Borç ve alacak yönünden taraflar arasında kurulan hukuki bağ."
+ },
+ {
+  "terim": "borçlar hukuku",
+  "anlam": "Borç ilişkilerinden doğan hak ve yükümlülükleri düzenleyen hukuk dalı."
+ },
+ {
+  "terim": "borçlunun temerrüdü",
+  "anlam": "Borçlunun borcunu zamanında ifa etmemesi durumu."
+ },
+ {
+  "terim": "borçtan kurtulma davası",
+  "anlam": "Borçlu olmadığını ileri süren kişinin açtığı menfi tespit davası."
+ },
+ {
+  "terim": "boşanma",
+  "anlam": "Evlilik birliğinin mahkeme kararıyla sona ermesi."
+ },
+ {
+  "terim": "bozma kararı",
+  "anlam": "Üst mahkeme tarafından verilen, alt mahkeme kararını hükümsüz kılan karar."
+ },
+ {
+  "terim": "cabir",
+  "anlam": "Zorlayıcı; cebredici."
+ },
+ {
+  "terim": "cabr",
+  "anlam": "Zorlama; cebir."
+ },
+ {
+  "terim": "cabrî icra",
+  "anlam": "Zorla yerine getirme; cebrî icra."
+ },
+ {
+  "terim": "cabrî satış",
+  "anlam": "İcra yoluyla yapılan zorunlu satış."
+ },
+ {
+  "terim": "câiz",
+  "anlam": "Uygun; izin verilen; meşru; hukuken yapılabilir."
+ },
+ {
+  "terim": "câiz olmayan iş",
+  "anlam": "Hukuka aykırı işlem."
+ },
+ {
+  "terim": "câri",
+  "anlam": "Yürürlükte; uygulanmakta olan."
+ },
+ {
+  "terim": "câri hesap",
+  "anlam": "Tarafların karşılıklı alacaklarının birbirine mahsup edilerek yalnızca bakiyenin talep edilebildiği hesap türü."
+ },
+ {
+  "terim": "celb",
+  "anlam": "Getirme; çağırma; huzura alma."
+ },
+ {
+  "terim": "celpname",
+  "anlam": "Mahkeme davet kâğıdı."
+ },
+ {
+  "terim": "cem",
+  "anlam": "Toplama; bir araya getirme."
+ },
+ {
+  "terim": "cemiyet",
+  "anlam": "Topluluk; dernek; kurul."
+ },
+ {
+  "terim": "celse",
+  "anlam": "Duruşma; mahkeme oturumu."
+ },
+ {
+  "terim": "cevap dilekçesi",
+  "anlam": "Davalının davaya ilişkin savunmalarını sunduğu dilekçe."
+ },
+ {
+  "terim": "ceza",
+  "anlam": "Hukuka aykırı fiil nedeniyle uygulanan yaptırım."
+ },
+ {
+  "terim": "ceza hukuku",
+  "anlam": "Suç ve cezalara ilişkin hukuk dalı."
+ },
+ {
+  "terim": "ceza infazı",
+  "anlam": "Verilen cezanın yerine getirilmesi süreci."
+ },
+ {
+  "terim": "cezai şart",
+  "anlam": "Sözleşmeye aykırılık hâlinde ödenmesi kararlaştırılan para veya edim."
+ },
+ {
+  "terim": "cezai sorumluluk",
+  "anlam": "Kişinin işlediği suç nedeniyle hukuki sonuçlara katlanma yükümlülüğü."
+ },
+ {
+  "terim": "çadır",
+  "anlam": "Geçici barınma amacıyla kullanılan örtülü yapı."
+ },
+ {
+  "terim": "çalışma belgesi",
+  "anlam": "İşveren tarafından çalışana verilen, çalışma süresi ve niteliklerini gösteren belge."
+ },
+ {
+  "terim": "çalışma hayatı",
+  "anlam": "İş ilişkilerinin tümünü ifade eden kavram."
+ },
+ {
+  "terim": "çalışma izni",
+  "anlam": "Yabancıların Türkiye'de çalışabilmesi için gerekli resmi izin."
+ },
+ {
+  "terim": "çар",
+  "anlam": "Tapu sicilinde taşınmazın konum ve sınırlarının gösterildiği plan."
+ },
+ {
+  "terim": "çapul",
+  "anlam": "Yağma; talan."
+ },
+ {
+  "terim": "çare",
+  "anlam": "Çözüm; hukuken başvurulabilecek yol."
+ },
+ {
+  "terim": "çatı",
+  "anlam": "Bina örtüsü."
+ },
+ {
+  "terim": "çek",
+  "anlam": "Belirli bir bedelin ödenmesi için düzenlenen kıymetli evrak niteliğinde ödeme aracı."
+ },
+ {
+  "terim": "çekişme",
+  "anlam": "Taraflar arasında uyuşmazlık."
+ },
+ {
+  "terim": "çekişmeli yargı",
+  "anlam": "Tarafların karşı karşıya olduğu, uyuşmazlığın çözüldüğü yargılama usulü."
+ },
+ {
+  "terim": "çekişmesiz yargı",
+  "anlam": "Uyuşmazlık bulunmayan ve mahkemenin hukukî durum tespiti yaptığı yargı türü."
+ },
+ {
+  "terim": "çetele",
+  "anlam": "Kayıt; liste."
+ },
+ {
+  "terim": "çevre hukuku",
+  "anlam": "Çevrenin korunmasına ilişkin hukuk kuralları bütünü."
+ },
+ {
+  "terim": "daire",
+  "anlam": "Bakanlık birimi; mahkeme dairesi; bağımsız bölüm; devlet dairesi."
+ },
+ {
+  "terim": "dâhil",
+  "anlam": "İçinde; kapsamına giren."
+ },
+ {
+  "terim": "dahili dava",
+  "anlam": "Asıl davaya sonradan dâhil olan tarafça açılan ek dava."
+ },
+ {
+  "terim": "dahili davalı",
+  "anlam": "Asıl davaya yan olarak çağrılan kişi."
+ },
+ {
+  "terim": "dahili bağlantı",
+  "anlam": "Dosya ve talepler arasında mevcut hukuki ilişki."
+ },
+ {
+  "terim": "dahilî talimat",
+  "anlam": "Bir kurumun iç düzenine ilişkin talimatname."
+ },
+ {
+  "terim": "dalalet",
+  "anlam": "Yanılma; şaşma; sapma."
+ },
+ {
+  "terim": "damga vergisi",
+  "anlam": "Belirli belgeler üzerinden alınan vergi türü."
+ },
+ {
+  "terim": "dâmi",
+  "anlam": "Davayı açan; dava eden (davacı)."
+ },
+ {
+  "terim": "dâmi olan",
+  "anlam": "Davacı taraf."
+ },
+ {
+  "terim": "danıştay",
+  "anlam": "İdari yargının en yüksek mahkemesi."
+ },
+ {
+  "terim": "dar",
+  "anlam": "Dar; sınırlı; kısıtlı."
+ },
+ {
+  "terim": "dar mülkiyet",
+  "anlam": "Kısıtlı mülkiyet; tasarrufu sınırlı mülkiyet türü."
+ },
+ {
+  "terim": "davacı",
+  "anlam": "Davayı açan taraf."
+ },
+ {
+  "terim": "davalı",
+  "anlam": "Dava edilen taraf."
+ },
+ {
+  "terim": "dava",
+  "anlam": "Mahkemeye taşınan hukuki uyuşmazlık."
+ },
+ {
+  "terim": "dava dilekçesi",
+  "anlam": "Davacının iddialarını mahkemeye sunduğu ilk dilekçe."
+ },
+ {
+  "terim": "dava dosyası",
+  "anlam": "Dava sürecindeki tüm belgelerin bulunduğu dosya."
+ },
+ {
+  "terim": "dava ehliyeti",
+  "anlam": "Kişinin mahkemede taraf olabilme yeteneği."
+ },
+ {
+  "terim": "dava hakkı",
+  "anlam": "Bir talebin devlet gücüyle ileri sürülebilmesi hakkı."
+ },
+ {
+  "terim": "dava konusu",
+  "anlam": "Dava edilen talebin hukuki ve maddi içeriği."
+ },
+ {
+  "terim": "dava şartı",
+  "anlam": "Davanın esasa girilebilmesi için gerekli koşullar."
+ },
+ {
+  "terim": "davasız olmaz",
+  "anlam": "Mahkemenin taleple bağlılığı ilkesini ifade eden söz."
+ },
+ {
+  "terim": "dayanak",
+  "anlam": "Bir iddianın veya işlemin temel alındığı belge, sebep."
+ },
+ {
+  "terim": "def'i",
+  "anlam": "Savunma; dava şartı veya esasa ilişkin olarak ileri sürülen itiraz."
+ },
+ {
+  "terim": "defter",
+  "anlam": "Kayıt defteri; hukuki işlemlerin yazıldığı resmi kayıt."
+ },
+ {
+  "terim": "değerlendirme",
+  "anlam": "Bir olay, delil veya hukuki durumun incelenmesi."
+ },
+ {
+  "terim": "değişik iş",
+  "anlam": "Mahkemeye müracaat gerektiren fakat bir dava niteliği taşımayan işler."
+ },
+ {
+  "terim": "değişiklik",
+  "anlam": "Mevcut durumun yeni bir işleme konu edilmesi; tadilat; düzeltme."
+ },
+ {
+  "terim": "delil",
+  "anlam": "Bir vakıanın doğruluğunu ispatlamaya yarayan araç."
+ },
+ {
+  "terim": "delil başlangıcı",
+  "anlam": "Tam ispat sağlamayan ancak kuvvetli emare oluşturan belge veya vakıa."
+ },
+ {
+  "terim": "dem",
+  "anlam": "Zaman; vakit."
+ },
+ {
+  "terim": "denetim",
+  "anlam": "Kontrol; teftiş."
+ },
+ {
+  "terim": "denetimli serbestlik",
+  "anlam": "Ceza infazına ilişkin toplum içinde gözetim ve denetim usulü."
+ },
+ {
+  "terim": "denk",
+  "anlam": "Eşit; uygun; karşılığı olan."
+ },
+ {
+  "terim": "denkleştirme",
+  "anlam": "Hak ve borçların dengeli hâle getirilmesi."
+ },
+ {
+  "terim": "denkleştirme davası",
+  "anlam": "Pay ortaklığında yapılan ödemelerin denkleştirilmesi için açılan dava."
+ },
+ {
+  "terim": "depo",
+  "anlam": "Malzeme konulan yer."
+ },
+ {
+  "terim": "deprem",
+  "anlam": "Yer sarsıntısı; doğal afet."
+ },
+ {
+  "terim": "derdest",
+  "anlam": "Devam eden; görülmekte olan dava."
+ },
+ {
+  "terim": "derhal",
+  "anlam": "Hemen; gecikmeksizin."
+ },
+ {
+  "terim": "derkenar",
+  "anlam": "Belgenin alt veya yan kısmına düşülen ek açıklama; şerh."
+ },
+ {
+  "terim": "derman",
+  "anlam": "Çare; çözüm."
+ },
+ {
+  "terim": "dert",
+  "anlam": "Zarar; sıkıntı; zarar nedeni."
+ },
+ {
+  "terim": "deruhte",
+  "anlam": "Üstlenme; yüklenme."
+ },
+ {
+  "terim": "deruhte etmek",
+  "anlam": "Bir işi üstlenmek; sorumluluğu almak."
+ },
+ {
+  "terim": "deşarj",
+  "anlam": "Boşaltma; tahliye."
+ },
+ {
+  "terim": "deşifre",
+  "anlam": "Gizli olanı ortaya çıkarma."
+ },
+ {
+  "terim": "deşin",
+  "anlam": "Kazı; açma işlemi."
+ },
+ {
+  "terim": "devam",
+  "anlam": "Sürme; süreklilik."
+ },
+ {
+  "terim": "devlet",
+  "anlam": "Kamu gücü kullanan siyasi varlık."
+ },
+ {
+  "terim": "devlet memuru",
+  "anlam": "Kamu hizmetinde görev yapan kişi."
+ },
+ {
+  "terim": "devlet sırrı",
+  "anlam": "Açığa çıkarılması devlet güvenliği açısından tehlike doğuracak bilgi."
+ },
+ {
+  "terim": "devredilemez hak",
+  "anlam": "Kişiye sıkı sıkıya bağlı, başkasına devri mümkün olmayan hak."
+ },
+ {
+  "terim": "devri",
+  "anlam": "Bir hakkın, malın veya yetkinin başkasına geçirilmesi."
+ },
+ {
+  "terim": "dewletlü",
+  "anlam": "Devletçe yüksek mevkiye sahip olan kimse (tarihsel)."
+ },
+ {
+  "terim": "dezavantaj",
+  "anlam": "Olumsuzluk; eksiklik."
+ },
+ {
+  "terim": "dikey bütünleşme",
+  "anlam": "Üretim zincirinin farklı aşamalarının tek elde toplanması."
+ },
+ {
+  "terim": "dil",
+  "anlam": "Lisan; söz."
+ },
+ {
+  "terim": "dilekçe",
+  "anlam": "Bir talebin yazılı olarak sunulduğu belge."
+ },
+ {
+  "terim": "dilekçe hakkı",
+  "anlam": "Herkesin devlet organlarına yazılı başvurabilme hakkı."
+ },
+ {
+  "terim": "dilekçe örneği",
+  "anlam": "Dilekçede bulunması gereken unsurları gösteren örnek belge."
+ },
+ {
+  "terim": "ecir",
+  "anlam": "Ücret; kira; bir iş karşılığı alınan bedel."
+ },
+ {
+  "terim": "ecnebi",
+  "anlam": "Yabancı; başka devlet uyruğunda olan kişi."
+ },
+ {
+  "terim": "ecza",
+  "anlam": "İlaç; tıbbi madde."
+ },
+ {
+  "terim": "edâ",
+  "anlam": "Yerine getirme; ifa."
+ },
+ {
+  "terim": "edim",
+  "anlam": "Borç ilişkisinde borçlunun yerine getirmek zorunda olduğu davranış."
+ },
+ {
+  "terim": "edimin ifası",
+  "anlam": "Borçlunun borcunu hukuka uygun biçimde yerine getirmesi."
+ },
+ {
+  "terim": "efektif",
+  "anlam": "Fiilî; nakit para."
+ },
+ {
+  "terim": "ecrimisil",
+  "anlam": "Haksız işgal nedeniyle ödenen tazminat niteliğinde bedel."
+ },
+ {
+  "terim": "ecr-i misli",
+  "anlam": "Bir malın misli olan kullanım bedeli."
+ },
+ {
+  "terim": "edna",
+  "anlam": "Aşağı; düşük; basit."
+ },
+ {
+  "terim": "efradı cami ağyarı mani",
+  "anlam": "Bir tarife nötr; kapsayıcı ve dışlayıcı biçimde eksiksiz tanımlama."
+ },
+ {
+  "terim": "egemenlik",
+  "anlam": "Devletin kendi ülkesinde en üstün güç ve yetkiye sahip olması durumu."
+ },
+ {
+  "terim": "ehil",
+  "anlam": "Yeterli; yetkili; bir işi yapmaya elverişli."
+ },
+ {
+  "terim": "ehliyet",
+  "anlam": "Hukuken işlem yapabilme yeteneği."
+ },
+ {
+  "terim": "ehliyetname",
+  "anlam": "Yetki veya yeterlilik belgesi."
+ },
+ {
+  "terim": "ehliyetli",
+  "anlam": "Hukuken işlem yapma yetkisine sahip."
+ },
+ {
+  "terim": "ehl-i vukuf",
+  "anlam": "Uzman; bilirkişi."
+ },
+ {
+  "terim": "ehem",
+  "anlam": "Daha önemli; öncelikli."
+ },
+ {
+  "terim": "ehemmiyet",
+  "anlam": "Önem; değer; kıymet."
+ },
+ {
+  "terim": "eksik ifa",
+  "anlam": "Borcun tam olarak yerine getirilmemesi."
+ },
+ {
+  "terim": "eksik borç",
+  "anlam": "Dava edilemeyen ancak ifa edildiğinde geri istenemeyen borç."
+ },
+ {
+  "terim": "ek icra",
+  "anlam": "Tamamlayıcı veya ek haciz, ek takip işlemleri."
+ },
+ {
+  "terim": "ek ödeme",
+  "anlam": "Asıl ödemenin dışında yapılan ikinci bir ödeme."
+ },
+ {
+  "terim": "ekran görüntüsü",
+  "anlam": "Bir olayın ispatı için sunulabilen dijital çıktı."
+ },
+ {
+  "terim": "ek sözleşme",
+  "anlam": "Mevcut sözleşmeye ek hüküm getiren düzenleme."
+ },
+ {
+  "terim": "elbirliği mülkiyeti",
+  "anlam": "Payların belirlenmediği, ortakların birlikte tasarruf ettiği mülkiyet türü."
+ },
+ {
+  "terim": "elden ödeme",
+  "anlam": "Nakit olarak yapılan ödeme."
+ },
+ {
+  "terim": "ele geçirme",
+  "anlam": "Bir eşyayı veya hakkı zilyetliğe konu olacak şekilde alma."
+ },
+ {
+  "terim": "emsal",
+  "anlam": "Örnek alınan karar, ölçü; kıyas değeri."
+ },
+ {
+  "terim": "emsal bedel",
+  "anlam": "Benzer iş veya işlemlerde kabul edilen ortalama değer."
+ },
+ {
+  "terim": "emsal kira",
+  "anlam": "Benzer taşınmazlar için ödenen ortalama kira bedeli."
+ },
+ {
+  "terim": "emlak",
+  "anlam": "Taşınmaz malların tümü."
+ },
+ {
+  "terim": "emlak vergisi",
+  "anlam": "Taşınmaz üzerinden alınan vergi."
+ },
+ {
+  "terim": "emniyet",
+  "anlam": "Güvenlik; güvenilirlik."
+ },
+ {
+  "terim": "emniyet müdürlüğü",
+  "anlam": "Kolluk teşkilatının il düzeyindeki idari birimi."
+ },
+ {
+  "terim": "emrine amade",
+  "anlam": "Hazır; kullanımınıza sunulmuş."
+ },
+ {
+  "terim": "emtia",
+  "anlam": "Mal; ticari meta."
+ },
+ {
+  "terim": "emval",
+  "anlam": "Mallar; varlıklar."
+ },
+ {
+  "terim": "emval-i metruke",
+  "anlam": "Terk edilmiş mallar."
+ },
+ {
+  "terim": "enfial",
+  "anlam": "Olup biten hâller; olaylar."
+ },
+ {
+  "terim": "engin",
+  "anlam": "Geniş; kapsamlı."
+ },
+ {
+  "terim": "enkaz",
+  "anlam": "Yıkıntı; çöküntü."
+ },
+ {
+  "terim": "en mühim",
+  "anlam": "En önemli; en gerekli."
+ },
+ {
+  "terim": "ensest",
+  "anlam": "Akrabalar arasında cinsel ilişki yasağı."
+ },
+ {
+  "terim": "enterpolasyon",
+  "anlam": "Metin içinde sonradan ekleme yapma."
+ },
+ {
+  "terim": "enval",
+  "anlam": "Servet unsurları."
+ },
+ {
+  "terim": "envanter",
+  "anlam": "Mevcutların listesi; malvarlığı dökümü."
+ },
+ {
+  "terim": "enyakin",
+  "anlam": "En yakın."
+ },
+ {
+  "terim": "enyakin hısım",
+  "anlam": "En yakın akraba."
+ },
+ {
+  "terim": "eşdeğer",
+  "anlam": "Karşılığı olan; denk değerde."
+ },
+ {
+  "terim": "eşitlik ilkesi",
+  "anlam": "Hukuk karşısında herkesin eşit olması ilkesi."
+ },
+ {
+  "terim": "eşya",
+  "anlam": "Taşınır veya taşınmaz maddi varlıklar."
+ },
+ {
+  "terim": "eşya hukuku",
+  "anlam": "Eşyaya ilişkin hak ve yetkileri düzenleyen hukuk dalı."
+ },
+ {
+  "terim": "evrak",
+  "anlam": "Belgeler; yazılı dokümanlar."
+ },
+ {
+  "terim": "evlat edinme",
+  "anlam": "Bir kimsenin mahkeme kararıyla başka birini kendi çocuğu olarak kabul etmesi."
+ },
+ {
+  "terim": "evlenme",
+  "anlam": "Resmî bir akitle kurulan aile birliği."
+ },
+ {
+  "terim": "evlilik birliği",
+  "anlam": "Evlilik dolayısıyla kurulan ortak yaşam."
+ },
+ {
+  "terim": "fahiş",
+  "anlam": "Aşırı; olağan dışı yüksek."
+ },
+ {
+  "terim": "faiz",
+  "anlam": "Gecikme veya ödünç işleminden doğan getiri."
+ },
+ {
+  "terim": "fâiz borcu",
+  "anlam": "Asıl borca ek olarak ödenen faiz yükümlülüğü."
+ },
+ {
+  "terim": "fail",
+  "anlam": "Suç işleyen kişi."
+ },
+ {
+  "terim": "faiz",
+  "anlam": "Borç ilişkisinde paranın kullanım bedeli."
+ },
+ {
+  "terim": "faiz oranı",
+  "anlam": "Faizin hesaplanmasında kullanılan yüzde."
+ },
+ {
+  "terim": "faizsiz kazanç",
+  "anlam": "İslami finans kapsamında faiz yasağına tabi kazanç türü."
+ },
+ {
+  "terim": "faks",
+  "anlam": "Elektronik belge iletme yöntemi."
+ },
+ {
+  "terim": "fark giderim bedeli",
+  "anlam": "Eksik veya kusurlu ifadan kaynaklanan farkın giderilmesi için ödenen bedel."
+ },
+ {
+  "terim": "fenni muayene",
+  "anlam": "Teknik inceleme; kontrol."
+ },
+ {
+  "terim": "feragat",
+  "anlam": "Haktan vazgeçme; hakkı kullanmama iradesi."
+ },
+ {
+  "terim": "fer'i hak",
+  "anlam": "Bir asıl hakka bağlı olan hak."
+ },
+ {
+  "terim": "fesih",
+  "anlam": "Sözleşmenin veya hukuki işlemin sona erdirilmesi."
+ },
+ {
+  "terim": "fesih bildirimi",
+  "anlam": "Sözleşmenin sona erdirildiğinin diğer tarafa bildirilmesi."
+ },
+ {
+  "terim": "fevkinde",
+  "anlam": "Üstünde; daha yukarıda."
+ },
+ {
+  "terim": "fevkalade hal",
+  "anlam": "Olağanüstü hâl."
+ },
+ {
+  "terim": "fevkalâde itiraz",
+  "anlam": "Kesin hükme karşı olağanüstü kanun yolu."
+ },
+ {
+  "terim": "fiil",
+  "anlam": "Hukuki sonuç doğuran davranış."
+ },
+ {
+  "terim": "fiil ehliyeti",
+  "anlam": "Kişinin kendi işlemleriyle borç altına girebilme yeteneği."
+ },
+ {
+  "terim": "fiili hizmet zammı",
+  "anlam": "Ağır ve yıpratıcı işlerde çalışanlara verilen ek hizmet süresi."
+ },
+ {
+  "terim": "fikri hak",
+  "anlam": "Eser sahibine tanınan manevi ve mali haklar."
+ },
+ {
+  "terim": "fikri mülkiyet",
+  "anlam": "Eser, buluş, marka gibi gayri maddi varlıklar üzerindeki haklar."
+ },
+ {
+  "terim": "fiş",
+  "anlam": "İşlem belgesi; ödeme makbuzu."
+ },
+ {
+  "terim": "fiktif",
+  "anlam": "Gerçek olmayan; varsayımsal."
+ },
+ {
+  "terim": "filhakika",
+  "anlam": "Gerçekten; doğrusu."
+ },
+ {
+  "terim": "finansal kiralama (leasing)",
+  "anlam": "Belirli malın kullanım hakkının kira bedeli karşılığında devri."
+ },
+ {
+  "terim": "fiskal",
+  "anlam": "Mali; vergisel."
+ },
+ {
+  "terim": "fiili durum",
+  "anlam": "Hukuken değil, fiilen var olan durum."
+ },
+ {
+  "terim": "fiyat farkı",
+  "anlam": "İhale ve sözleşmelerde meydana gelen fiyat değişikliği."
+ },
+ {
+  "terim": "fiziki teslim",
+  "anlam": "Eşyanın bizzat teslimi."
+ },
+ {
+  "terim": "fuzuli işgal",
+  "anlam": "Haksız kullanım; hukuki dayanak olmaksızın bir taşınmazı işgal."
+ },
+ {
+  "terim": "gaip",
+  "anlam": "Uzun süre kayıp bulunan kişi."
+ },
+ {
+  "terim": "gaiplik kararı",
+  "anlam": "Bir kişinin uzun süre haber alınamaması hâlinde verilen mahkeme kararı."
+ },
+ {
+  "terim": "galiz",
+  "anlam": "Ağır; kaba; ciddi."
+ },
+ {
+  "terim": "garameten",
+  "anlam": "Toplu olarak; birlikte."
+ },
+ {
+  "terim": "garanti",
+  "anlam": "Belirli bir sürede mal veya hizmetin ayıpsız kullanılmasını güvence altına alma."
+ },
+ {
+  "terim": "garanti belgesi",
+  "anlam": "Satıcı tarafından verilen ve ürünün belirli süre ayıpsız işleyeceğini taahhüt eden belge."
+ },
+ {
+  "terim": "gayrimenkul",
+  "anlam": "Taşınmaz."
+ },
+ {
+  "terim": "gayri maddi hak",
+  "anlam": "Fiziksel varlığı olmayan, hukuken korunan hak."
+ },
+ {
+  "terim": "gayrikabil",
+  "anlam": "Mümkün olmayan; yapılamaz."
+ },
+ {
+  "terim": "gayrikabili rücu",
+  "anlam": "Geri alınamaz; dönülmez."
+ },
+ {
+  "terim": "gayrimenkul satış vaadi",
+  "anlam": "İleride yapılacak satış için tarafların bağlayıcı taahhüdü."
+ },
+ {
+  "terim": "gayrimüslim",
+  "anlam": "Müslüman olmayan kişi."
+ },
+ {
+  "terim": "gecikme cezası",
+  "anlam": "Faiz veya sözleşmesel gecikme yaptırımı."
+ },
+ {
+  "terim": "gecikme zammı",
+  "anlam": "Vergi ve kamu borçlarında gecikme nedeniyle uygulanan ek tutar."
+ },
+ {
+  "terim": "geçici hukuki koruma",
+  "anlam": "İhtiyati tedbir, ihtiyati haciz gibi koruyucu önlemler."
+ },
+ {
+  "terim": "geçici iflas",
+  "anlam": "İflasın ertelenmesi veya geçici olarak uygulanması."
+ },
+ {
+  "terim": "geçit hakkı",
+  "anlam": "Taşınmazın kamu yolu ile bağlantısının sağlanması için verilen irtifak hakkı."
+ },
+ {
+  "terim": "gelir",
+  "anlam": "Kişinin malvarlığında artış sağlayan değerler."
+ },
+ {
+  "terim": "gelir vergisi",
+  "anlam": "Gerçek kişilerin gelirleri üzerinden alınan vergi."
+ },
+ {
+  "terim": "gemi",
+  "anlam": "Deniz taşımacılığında kullanılan araç."
+ },
+ {
+  "terim": "geminin donatımı",
+  "anlam": "Geminin sefer için hazırlanması."
+ },
+ {
+  "terim": "genel af",
+  "anlam": "Suçun tüm sonuçlarıyla birlikte ortadan kaldırılması."
+ },
+ {
+  "terim": "genel kurul",
+  "anlam": "Tüzel kişilerin en yüksek karar organı."
+ },
+ {
+  "terim": "genel hüküm",
+  "anlam": "Özel hüküm bulunmadığında uygulanan temel kural."
+ },
+ {
+  "terim": "genel işlem şartı",
+  "anlam": "Standart sözleşmelerde önceden hazırlanan hükümler."
+ },
+ {
+  "terim": "gerçek kişi",
+  "anlam": "Hak ve borç sahibi olabilen insan."
+ },
+ {
+  "terim": "gerçek değer",
+  "anlam": "Bir malın piyasadaki gerçek karşılığı."
+ },
+ {
+  "terim": "gereksiz zenginleşme",
+  "anlam": "Haksız kazanç; sebepsiz zenginleşme."
+ },
+ {
+  "terim": "gerekçe",
+  "anlam": "Bir karar veya işlemin dayandırıldığı nedenler."
+ },
+ {
+  "terim": "gıyap",
+  "anlam": "Yokluk; bulunmama."
+ },
+ {
+  "terim": "gıyabi karar",
+  "anlam": "Tarafın yokluğunda verilen karar."
+ },
+ {
+  "terim": "gider avansı",
+  "anlam": "Dava sürecinde yapılacak masraflar için alınan avans."
+ },
+ {
+  "terim": "gider pusulası",
+  "anlam": "Vergi mevzuatına göre ödeme belgesi."
+ },
+ {
+  "terim": "giderim",
+  "anlam": "Zararın karşılanması; tazmin."
+ },
+ {
+  "terim": "giderim davası",
+  "anlam": "Tazminat istemli dava."
+ },
+ {
+  "terim": "giderim yükümlülüğü",
+  "anlam": "Zararı tazmin etme yükümlülüğü."
+ },
+ {
+  "terim": "gizli ayıp",
+  "anlam": "Teslimde fark edilemeyen ayıp."
+ },
+ {
+  "terim": "gizlilik sözleşmesi (NDA)",
+  "anlam": "Tarafların gizli bilgileri koruma taahhüdü."
+ },
+ {
+  "terim": "gözaltı",
+  "anlam": "Şüpheli kişinin kolluk tarafından geçici olarak özgürlüğünün kısıtlanması."
+ },
+ {
+  "terim": "görev",
+  "anlam": "Yetkili makam veya mahkemeye verilen iş alanı."
+ },
+ {
+  "terim": "görev uyuşmazlığı",
+  "anlam": "Hangi mahkemenin görevli olduğu konusunda çıkan uyuşmazlık."
+ },
+ {
+  "terim": "görev yönünden reddi hâkim",
+  "anlam": "Hâkimin görevli olmaması nedeniyle reddi."
+ },
+ {
+  "terim": "görevsizlik kararı",
+  "anlam": "Mahkemenin görevli olmadığına ilişkin kararı."
+ },
+ {
+  "terim": "görev suçu",
+  "anlam": "Kamu görevlisinin göreviyle ilgili işlediği suç."
+ },
+ {
+  "terim": "görevli mahkeme",
+  "anlam": "Davanın konusu itibarıyla bakmakla yetkili mahkeme."
+ },
+ {
+  "terim": "görüşme",
+  "anlam": "Tarafların veya uzmanların yaptığı değerlendirme konuşması."
+ },
+ {
+  "terim": "görülmekte olan dava",
+  "anlam": "Halen mahkemede devam eden dava."
+ },
+ {
+  "terim": "gözetim",
+  "anlam": "Kontrol altında tutma, denetleme."
+ },
+ {
+  "terim": "güç kullanma",
+  "anlam": "Kolluk tarafından zor kullanma yetkisi."
+ },
+ {
+  "terim": "güvence",
+  "anlam": "Teminat; güvence altına alma aracı."
+ },
+ {
+  "terim": "güvence bedeli",
+  "anlam": "Depozito; teminat amacıyla alınan bedel."
+ },
+ {
+  "terim": "güvence hesabı",
+  "anlam": "Sigortacılıkta zararların giderilmesi için oluşturulan hesap."
+ },
+ {
+  "terim": "güvence hukuku",
+  "anlam": "Teminat ilişkilerini düzenleyen hukuk alanı."
+ },
+ {
+  "terim": "haber",
+  "anlam": "Bilgi; bildirim; duyuru."
+ },
+ {
+  "terim": "haciz",
+  "anlam": "Borçlunun malvarlığına devlet gücüyle el konulması."
+ },
+ {
+  "terim": "haciz ihbarnamesi",
+  "anlam": "Haciz işlemleri kapsamında üçüncü kişilere gönderilen bildirim."
+ },
+ {
+  "terim": "haciz tutanağı",
+  "anlam": "Haciz sırasında düzenlenen resmi belge."
+ },
+ {
+  "terim": "haddizatında",
+  "anlam": "Aslında; gerçekte."
+ },
+ {
+  "terim": "hadsiz",
+  "anlam": "Aşırı; ölçüsüz."
+ },
+ {
+  "terim": "hâkim",
+  "anlam": "Yargı yetkisini kullanan kişi."
+ },
+ {
+  "terim": "hâkim kararı",
+  "anlam": "Yargısal makamca verilen karar."
+ },
+ {
+  "terim": "hâkimlik teminatı",
+  "anlam": "Hâkimlerin bağımsızlığını güvence altına alan ilkeler bütünü."
+ },
+ {
+  "terim": "hak",
+  "anlam": "Kişiye tanınmış yetki; hukuk düzenince korunan menfaat."
+ },
+ {
+  "terim": "hakaret",
+  "anlam": "Bir kişiye onur kırıcı söz veya davranış."
+ },
+ {
+  "terim": "hakem",
+  "anlam": "Uyuşmazlığı mahkeme dışında çözen kişi."
+ },
+ {
+  "terim": "hakem heyeti",
+  "anlam": "Birden fazla hakemden oluşan kurul."
+ },
+ {
+  "terim": "hakimiyet",
+  "anlam": "Egemenlik; otorite."
+ },
+ {
+  "terim": "haklı sebep",
+  "anlam": "Bir işlemi veya feshi meşru gösteren haklı neden."
+ },
+ {
+  "terim": "hak sahipliği",
+  "anlam": "Bir hakkın sahibine tanınan hukuki konum."
+ },
+ {
+  "terim": "hakem kararı",
+  "anlam": "Tahkim yargılaması sonunda verilen karar."
+ },
+ {
+  "terim": "hakimin reddi",
+  "anlam": "Tarafsızlığı şüpheli hâl durumlarında hâkimin davadan çekilmesi talebi."
+ },
+ {
+  "terim": "hakimin takdiri",
+  "anlam": "Hâkimin olayları değerlendirme ve kanaat oluşturma yetkisi."
+ },
+ {
+  "terim": "hakimin takdir yetkisi",
+  "anlam": "Kanunda açık düzenleme olmadığında hâkimin yaptığı değerlendirme."
+ },
+ {
+  "terim": "hak düşürücü süre",
+  "anlam": "Süresi içinde kullanılmayan hakkın sona erdiği süre."
+ },
+ {
+  "terim": "hâlihazır",
+  "anlam": "Mevcut; şu anki durum."
+ },
+ {
+  "terim": "halka arz",
+  "anlam": "Şirket paylarının yatırımcılara satışa sunulması."
+ },
+ {
+  "terim": "halefiyet",
+  "anlam": "Bir kişinin hak veya borçta başka bir kişinin yerine geçmesi."
+ },
+ {
+  "terim": "hall",
+  "anlam": "Soru; mesele; çözüm."
+ },
+ {
+  "terim": "halka açık şirket",
+  "anlam": "Payları halka arz edilmiş şirket."
+ },
+ {
+  "terim": "hal-i hazır",
+  "anlam": "Şimdiki hâl; bugünkü durum."
+ },
+ {
+  "terim": "hamil",
+  "anlam": "Kıymetli evrakı elinde bulunduran kişi."
+ },
+ {
+  "terim": "hamiline yazılı senet",
+  "anlam": "Sahibine değil, senedi elinde tutana hak sağlayan senet."
+ },
+ {
+  "terim": "hamili",
+  "anlam": "Elinde bulunduran."
+ },
+ {
+  "terim": "hapis",
+  "anlam": "Özgürlüğün kısıtlanması cezası."
+ },
+ {
+  "terim": "hapiste bulunma",
+  "anlam": "Cezanın infaz edildiği dönem."
+ },
+ {
+  "terim": "harç",
+  "anlam": "Devletin sunduğu hizmetler için alınan para."
+ },
+ {
+  "terim": "harç tahsilâtı",
+  "anlam": "Alınan harcın ödeme süreci."
+ },
+ {
+  "terim": "hasar",
+  "anlam": "Zarar; kayıp."
+ },
+ {
+  "terim": "hasar tespiti",
+  "anlam": "Zararın miktarının belirlenmesi."
+ },
+ {
+  "terim": "hasılat",
+  "anlam": "Gelir; elde edilen toplam kazanç."
+ },
+ {
+  "terim": "hassas",
+  "anlam": "Duyarlı; dikkat gerektiren."
+ },
+ {
+  "terim": "hata",
+  "anlam": "Yanılma; kastın bulunmadığı hukuka aykırı davranış."
+ },
+ {
+  "terim": "hatalı işlem",
+  "anlam": "Hukuka veya usule aykırı işlem."
+ },
+ {
+  "terim": "hâttâ",
+  "anlam": "Hatta; üstelik."
+ },
+ {
+  "terim": "havale",
+  "anlam": "Bir kimsenin borcunu üçüncü kişiye ödeme yönlendirmesi."
+ },
+ {
+  "terim": "hava kirliliği",
+  "anlam": "Çevrenin hukuki korunmasını gerektiren durum."
+ },
+ {
+  "terim": "hayat sigortası",
+  "anlam": "Sigortalının ölümü veya yaşaması hâlinde ödeme yapılan sigorta türü."
+ },
+ {
+  "terim": "hayrat",
+  "anlam": "Hayır işleri için vakfedilmiş mal."
+ },
+ {
+  "terim": "hazır",
+  "anlam": "Mevcut; toplantıya katılan."
+ },
+ {
+  "terim": "hazırlık soruşturması",
+  "anlam": "Ceza yargılamasının ilk aşaması; kolluk ve savcılık süreci."
+ },
+ {
+  "terim": "hazırun",
+  "anlam": "Hazirun; toplantıya katılanlar listesi."
+ },
+ {
+  "terim": "hedef",
+  "anlam": "Amaç; ulaşılmak istenen sonuç."
+ },
+ {
+  "terim": "hedef kişi",
+  "anlam": "Soruşturma kapsamında hakkında işlem yapılan kişi."
+ },
+ {
+  "terim": "hemen",
+  "anlam": "Gecikmeksizin; derhal."
+ },
+ {
+  "terim": "hemfikir",
+  "anlam": "Aynı görüşte olan."
+ },
+ {
+  "terim": "henüz",
+  "anlam": "Daha; şimdiye kadar olmayıp ileride olabilecek."
+ },
+ {
+  "terim": "herkese karşı ileri sürülebilir hak",
+  "anlam": "Mutlak hak; aynî hak gibi."
+ },
+ {
+  "terim": "hesap",
+  "anlam": "Mali kayıt; değerlendirme."
+ },
+ {
+  "terim": "heves",
+  "anlam": "İstek; amaç dışı keyfi davranış."
+ },
+ {
+  "terim": "heyet",
+  "anlam": "Kurul; mahkeme heyeti."
+ },
+ {
+  "terim": "hibe",
+  "anlam": "Karşılıksız mal veya hakkın devri."
+ },
+ {
+  "terim": "hiddet",
+  "anlam": "Öfke; kızgınlık."
+ },
+ {
+  "terim": "hizmet akdi",
+  "anlam": "İşçi ile işveren arasındaki iş sözleşmesi."
+ },
+ {
+  "terim": "hizmet bedeli",
+  "anlam": "Yapılan hizmet karşılığı ödenen ücret."
+ },
+ {
+  "terim": "hizmet tespiti davası",
+  "anlam": "Sigortalı çalışmanın tespiti için açılan dava."
+ },
+ {
+  "terim": "hizmet kusuru",
+  "anlam": "İdarenin yürüttüğü kamu hizmetindeki aksaklık."
+ },
+ {
+  "terim": "hizmet süresi",
+  "anlam": "Bir kişinin çalışma süresi."
+ },
+ {
+  "terim": "hürriyet",
+  "anlam": "Özgürlük."
+ },
+ {
+  "terim": "hukuk",
+  "anlam": "Toplumsal düzeni sağlayan kurallar bütünü."
+ },
+ {
+  "terim": "hukuk devleti",
+  "anlam": "Temel haklara dayalı, hukukun üstünlüğünü esas alan devlet yapısı."
+ },
+ {
+  "terim": "hukuk dışı",
+  "anlam": "Hukuka aykırı."
+ },
+ {
+  "terim": "hukuki işlem",
+  "anlam": "Hukuki sonuç doğuran irade beyanı."
+ },
+ {
+  "terim": "hukuki güvenlik",
+  "anlam": "Bireylerin hukuk karşısında öngörülebilirliğinin sağlanması ilkesi."
+ },
+ {
+  "terim": "hukuki yarar",
+  "anlam": "Dava açmak için gerekli menfaat."
+ },
+ {
+  "terim": "isdar",
+  "anlam": "Çıkarma; ortaya koyma; yayınlama."
+ },
+ {
+  "terim": "ıslah",
+  "anlam": "Dilekçe veya talebin düzeltilmesi."
+ },
+ {
+  "terim": "islahen",
+  "anlam": "Düzelterek; ıslah yoluyla."
+ },
+ {
+  "terim": "iskat",
+  "anlam": "Bir hakkın düşürülmesi; mirastan çıkarma."
+ },
+ {
+  "terim": "ıslak imza",
+  "anlam": "El ile atılan geleneksel imza."
+ },
+ {
+  "terim": "itraz",
+  "anlam": "Hata; yanlışlık (eskimiş)."
+ },
+ {
+  "terim": "iaşe",
+  "anlam": "Besleme; geçim; yaşam giderlerinin karşılanması."
+ },
+ {
+  "terim": "ibra",
+  "anlam": "Alacaklının borçluyu borçtan kurtarması."
+ },
+ {
+  "terim": "ibraz",
+  "anlam": "Gösterme; sunma."
+ },
+ {
+  "terim": "icap",
+  "anlam": "Sözleşme kurmak için yapılan ilk teklif."
+ },
+ {
+  "terim": "icap ve kabul",
+  "anlam": "Sözleşmenin kurulmasını sağlayan iki temel irade açıklaması."
+ },
+ {
+  "terim": "iddia",
+  "anlam": "Bir hakkın veya vakıanın ileri sürülmesi."
+ },
+ {
+  "terim": "iddianame",
+  "anlam": "Savcının mahkemeye sunduğu suçlamayı içeren belge."
+ },
+ {
+  "terim": "idam",
+  "anlam": "Ölüm cezası (güncel hukukta yoktur)."
+ },
+ {
+  "terim": "iade",
+  "anlam": "Geri verme; teslim edilenin geri alınması."
+ },
+ {
+  "terim": "iade talebi",
+  "anlam": "Verilen bir bedelin veya eşyanın geri istenmesi."
+ },
+ {
+  "terim": "idare",
+  "anlam": "Yönetim; kamu idaresi."
+ },
+ {
+  "terim": "idari işlem",
+  "anlam": "İdarenin tek taraflı işlemleri."
+ },
+ {
+  "terim": "idari yargı",
+  "anlam": "İdarenin işlem ve eylemlerinin denetlendiği yargı kolu."
+ },
+ {
+  "terim": "idari para cezası",
+  "anlam": "İdari makamlarca verilen para cezası."
+ },
+ {
+  "terim": "ihale",
+  "anlam": "En uygun teklifle kamu veya özel alım-satım işleminin yapılması."
+ },
+ {
+  "terim": "ihale bedeli",
+  "anlam": "İhalenin kazandığı bedel."
+ },
+ {
+  "terim": "ihaleye fesat karıştırma",
+  "anlam": "İhale sürecini hukuka aykırı şekilde bozma suçu."
+ },
+ {
+  "terim": "ihanet",
+  "anlam": "Sadakatsizlik; güveni kötüye kullanma."
+ },
+ {
+  "terim": "ihbar",
+  "anlam": "Bildirim; suç duyurusu."
+ },
+ {
+  "terim": "ihtarname",
+  "anlam": "Resmî uyarı niteliğinde yazılı bildirim."
+ },
+ {
+  "terim": "ihya",
+  "anlam": "Canlandırma; yeniden faaliyete geçirme."
+ },
+ {
+  "terim": "ikame",
+  "anlam": "Yerine geçirme; ikame dava."
+ },
+ {
+  "terim": "ikame bedeli",
+  "anlam": "Yerine koyma maliyeti."
+ },
+ {
+  "terim": "ikamet",
+  "anlam": "Yerleşim yeri; oturma."
+ },
+ {
+  "terim": "ikametgah",
+  "anlam": "Yerleşim adresi."
+ },
+ {
+  "terim": "iktisap",
+  "anlam": "Edinme; kazanma."
+ },
+ {
+  "terim": "iktisadi işletme",
+  "anlam": "Gelir sağlamak amacıyla sürekli faaliyet gösteren kuruluş."
+ },
+ {
+  "terim": "iktisadi değer",
+  "anlam": "Ekonomik açıdan değer taşıyan varlık."
+ },
+ {
+  "terim": "ilaç",
+  "anlam": "Tıbbi ürün."
+ },
+ {
+  "terim": "ilam",
+  "anlam": "Mahkeme kararı."
+ },
+ {
+  "terim": "ilamlı icra",
+  "anlam": "Mahkeme kararına dayanarak yapılan takip."
+ },
+ {
+  "terim": "ilan",
+  "anlam": "Duyuru; kamuya bildiri."
+ },
+ {
+  "terim": "ileti",
+  "anlam": "Mesaj; bildirim."
+ },
+ {
+  "terim": "ilgili",
+  "anlam": "İlişkili; bağlantılı."
+ },
+ {
+  "terim": "ilişik kesme",
+  "anlam": "Çalışanın kurumla ilişiğinin sonlandırılması."
+ },
+ {
+  "terim": "iltizam",
+  "anlam": "Yüklenme; üstlenme."
+ },
+ {
+  "terim": "iltibas",
+  "anlam": "Karıştırma; başkasının mal veya markasıyla karıştırılma."
+ },
+ {
+  "terim": "iltisak",
+  "anlam": "Temas; bağlantı."
+ },
+ {
+  "terim": "imza",
+  "anlam": "Kişiye ait kimlik belirten özel işaret."
+ },
+ {
+  "terim": "imtiyaz",
+  "anlam": "Özel yetki; ayrıcalık."
+ },
+ {
+  "terim": "imtiyazlı hisse",
+  "anlam": "Bazı paylara diğerlerinden üstün hak tanıyan hisse."
+ },
+ {
+  "terim": "inadî",
+  "anlam": "İnatla; kötü niyetle."
+ },
+ {
+  "terim": "inceleme",
+  "anlam": "Araştırma; değerlendirme süreci."
+ },
+ {
+  "terim": "infaz",
+  "anlam": "Hükmün yerine getirilmesi."
+ },
+ {
+  "terim": "infaz kurumu",
+  "anlam": "Ceza infazının yapıldığı kurum."
+ },
+ {
+  "terim": "inhisâr",
+  "anlam": "Tekel; münhasırlık."
+ },
+ {
+  "terim": "inisiyatif",
+  "anlam": "Öncelik; hareket etme özgürlüğü."
+ },
+ {
+  "terim": "inkâr",
+  "anlam": "Kabul etmeme; reddetme."
+ },
+ {
+  "terim": "inkâr tazminatı",
+  "anlam": "İcra inkarında haksız çıkan borçlunun ödediği tazminat."
+ },
+ {
+  "terim": "inkılap",
+  "anlam": "Köklü değişiklik."
+ },
+ {
+  "terim": "insan hakları",
+  "anlam": "Temel ve evrensel haklar."
+ },
+ {
+  "terim": "intikal",
+  "anlam": "Geçiş; miras yoluyla devretme."
+ },
+ {
+  "terim": "intifa hakkı",
+  "anlam": "Bir malın kullanılmasından yararlanma hakkı."
+ },
+ {
+  "terim": "inzibat",
+  "anlam": "Disiplin; düzen."
+ },
+ {
+  "terim": "kabahat",
+  "anlam": "Ceza hukuku dışındaki haksız davranışlara verilen idari yaptırım türü."
+ },
+ {
+  "terim": "kabil",
+  "anlam": "Uygun; mümkün."
+ },
+ {
+  "terim": "kabule şayan",
+  "anlam": "Kabul edilebilir."
+ },
+ {
+  "terim": "kabule değer",
+  "anlam": "Değerli; kabul edilebilir."
+ },
+ {
+  "terim": "kabza",
+  "anlam": "Teslim alma."
+ },
+ {
+  "terim": "kabul",
+  "anlam": "Teklifin karşı tarafça onaylanması."
+ },
+ {
+  "terim": "kaçakçılık",
+  "anlam": "Gümrük ve vergi kaçaklığı suçu."
+ },
+ {
+  "terim": "kaim",
+  "anlam": "Dayanıklı; geçerli; yerini tutan."
+ },
+ {
+  "terim": "kalan",
+  "anlam": "Artan; bakiye."
+ },
+ {
+  "terim": "kalem",
+  "anlam": "Mahkeme kalemi; yazı işleri."
+ },
+ {
+  "terim": "kalem müdürü",
+  "anlam": "Yazı işleri müdürü."
+ },
+ {
+  "terim": "kambiyo senedi",
+  "anlam": "Çek, poliçe ve bono gibi ödeme belgeleri."
+ },
+ {
+  "terim": "kanun",
+  "anlam": "TBMM tarafından çıkarılan yazılı hukuk kuralı."
+ },
+ {
+  "terim": "kanun hükmünde kararname (KHK)",
+  "anlam": "Eski sistemde çıkarılan düzenleyici işlem."
+ },
+ {
+  "terim": "kanun koyucu",
+  "anlam": "Yasama organı."
+ },
+ {
+  "terim": "kanuni faiz",
+  "anlam": "Kanunda belirlenen faiz oranı."
+ },
+ {
+  "terim": "kanuni temsilci",
+  "anlam": "Vesayet veya velayet nedeniyle temsil yetkisine sahip kişi."
+ },
+ {
+  "terim": "kanuni süre",
+  "anlam": "Kanunda belirlenmiş zaman dilimi."
+ },
+ {
+  "terim": "kapalı duruşma",
+  "anlam": "Kamuya kapalı yapılan duruşma."
+ },
+ {
+  "terim": "kapalı zarf sistemi",
+  "anlam": "Tekliflerin kapalı zarfta verildiği ihale yöntemi."
+ },
+ {
+  "terim": "kapsam",
+  "anlam": "İçerik; düzenlenen alan."
+ },
+ {
+  "terim": "kar",
+  "anlam": "Kazanç; gelir fazlalığı."
+ },
+ {
+  "terim": "karar",
+  "anlam": "Mahkeme veya kurul tarafından verilen hüküm."
+ },
+ {
+  "terim": "karar düzeltme",
+  "anlam": "Yargı kararının yeniden incelenmesi talebi."
+ },
+ {
+  "terim": "karar örneği",
+  "anlam": "Mahkeme kararının sureti."
+ },
+ {
+  "terim": "karar kesinleşmesi",
+  "anlam": "Kararın artık değiştirilemez hâle gelmesi."
+ },
+ {
+  "terim": "karar mercii",
+  "anlam": "Yetkili karar organı."
+ },
+ {
+  "terim": "karar numarası",
+  "anlam": "Her kararın kendi dosyasındaki kayıt numarası."
+ },
+ {
+  "terim": "karar tarihi",
+  "anlam": "Kararın verildiği gün."
+ },
+ {
+  "terim": "karar tebliği",
+  "anlam": "Kararın taraflara bildirilmesi."
+ },
+ {
+  "terim": "karara bağlanma",
+  "anlam": "Hükme bağlama; sonuca ulaşma."
+ },
+ {
+  "terim": "karargâh",
+  "anlam": "Kurumsal yönetim merkezi."
+ },
+ {
+  "terim": "karine",
+  "anlam": "Bir olaydan başka bir olaya dair hukuki sonuç çıkarma yöntemi."
+ },
+ {
+  "terim": "karışık mal rejimi",
+  "anlam": "Evlilik birliğinde mal paylaşımı rejimi."
+ },
+ {
+  "terim": "kasıt",
+  "anlam": "Bir fiilin bilerek ve isteyerek yapılması."
+ },
+ {
+  "terim": "kat maliki",
+  "anlam": "Kat mülkiyeti bağımsız bölümünün sahibi."
+ },
+ {
+  "terim": "kat irtifakı",
+  "anlam": "Tamamlanmamış yapı üzerinde kurulan geçici hak."
+ },
+ {
+  "terim": "katılma alacağı",
+  "anlam": "Edinilmiş mallara katılma rejiminde eşin hakkı."
+ },
+ {
+  "terim": "kat karşılığı inşaat sözleşmesi",
+  "anlam": "Arsa karşılığında bağımsız bölüm verme taahhüdü içeren sözleşme."
+ },
+ {
+  "terim": "katılma payı",
+  "anlam": "Aidat; ortak gider katkı bedeli."
+ },
+ {
+  "terim": "katsi",
+  "anlam": "Kesin; açık."
+ },
+ {
+  "terim": "kayyım",
+  "anlam": "Vesayet altında olmayan kişiler için belirli bir işte atanmış temsilci."
+ },
+ {
+  "terim": "kazanç",
+  "anlam": "Gelir; ekonomik değer artışı."
+ },
+ {
+  "terim": "kazai rüçhan",
+  "anlam": "Yargısal öncelik."
+ },
+ {
+  "terim": "kaza",
+  "anlam": "Hukuki uyuşmazlık; yargı olgusu. (Tarihsel kullanım: 'yargı')."
+ },
+ {
+  "terim": "kazanç tespiti",
+  "anlam": "Gelirin belirlenmesi."
+ },
+ {
+  "terim": "kazandırıcı zamanaşımı",
+  "anlam": "Zamanaşımıyla mülkiyet kazanılması."
+ },
+ {
+  "terim": "kazanılmış hak",
+  "anlam": "Doğmuş ve güvence altına alınmış hak."
+ },
+ {
+  "terim": "kefalet",
+  "anlam": "Bir borcun yerine getirilmesini güvence altına alan sözleşme."
+ },
+ {
+  "terim": "kefil",
+  "anlam": "Kefalet veren kişi."
+ },
+ {
+  "terim": "kesin hüküm",
+  "anlam": "Artık değiştirilemeyen ve bağlayıcı nitelik kazanmış yargı kararı."
+ },
+ {
+  "terim": "kesinleşme şerhi",
+  "anlam": "Kararın kesinleştiğini belirten şerh."
+ },
+ {
+  "terim": "kesinti",
+  "anlam": "Vergi veya masraf nedeniyle yapılan düşüm."
+ },
+ {
+  "terim": "keza",
+  "anlam": "Aynı şekilde; ayrıca."
+ },
+ {
+  "terim": "keşif",
+  "anlam": "Mahkemece yerinde yapılan inceleme."
+ },
+ {
+  "terim": "keşide",
+  "anlam": "Kıymetli evrak düzenleme."
+ },
+ {
+  "terim": "keşideci",
+  "anlam": "Çek veya senedi düzenleyen kişi."
+ },
+ {
+  "terim": "kıdem tazminatı",
+  "anlam": "İşçinin belli şartlarda hak kazandığı tazminat."
+ },
+ {
+  "terim": "kıymetli evrak",
+  "anlam": "Üzerine yazılı hakkın senetten ayrı devredilemediği belge."
+ },
+ {
+  "terim": "kıymet takdiri",
+  "anlam": "Bir malın değerinin belirlenmesi."
+ },
+ {
+  "terim": "kısmî dava",
+  "anlam": "Alacağın bir kısmı için açılan dava."
+ },
+ {
+  "terim": "kısmi ifa",
+  "anlam": "Borcun bir bölümünün yerine getirilmesi."
+ },
+ {
+  "terim": "kısıtlılık",
+  "anlam": "Tasarruf ehliyetinin sınırlandırılması."
+ },
+ {
+  "terim": "kişisel hak",
+  "anlam": "Bir kişiye karşı ileri sürülebilen nispi hak."
+ },
+ {
+  "terim": "kişiye sıkı sıkıya bağlı hak",
+  "anlam": "Kişinin bizzat kullanması gereken, devredilemeyen hak."
+ },
+ {
+  "terim": "kişisel veri",
+  "anlam": "Kimliği belirli veya belirlenebilir kişiye ilişkin veri."
+ },
+ {
+  "terim": "kişisel veri işleme",
+  "anlam": "Verinin elde edilmesi, saklanması, kullanılması."
+ },
+ {
+  "terim": "kitabına uygun",
+  "anlam": "Kurallara uygun; usulüne uygun."
+ },
+ {
+  "terim": "kıyasen uygulama",
+  "anlam": "Benzer durumlara kıyas yoluyla hüküm uygulama."
+ },
+ {
+  "terim": "kıyı kenar çizgisi",
+  "anlam": "Kıyı ile kara arasındaki sınır çizgisi."
+ },
+ {
+  "terim": "kıymetli maden",
+  "anlam": "Altın, gümüş gibi maddi değer taşıyan varlık."
+ },
+ {
+  "terim": "lafzi yorum",
+  "anlam": "Kanun metninin kelimelerine bağlı kalarak yapılan yorum."
+ },
+ {
+  "terim": "lakin",
+  "anlam": "Ancak; fakat."
+ },
+ {
+  "terim": "lehtar",
+  "anlam": "Bir hakkın kendisine tanındığı kişi; senetten yararlanan."
+ },
+ {
+  "terim": "lehine",
+  "anlam": "Yararına; avantaj sağlayan."
+ },
+ {
+  "terim": "lehdar",
+  "anlam": "Hak sahibi; menfaat sahibi."
+ },
+ {
+  "terim": "lehe olan hüküm",
+  "anlam": "Sanık lehine daha hafif sonuç doğuran hüküm."
+ },
+ {
+  "terim": "lehine bozma",
+  "anlam": "Üst mahkemenin kararı sanık lehine bozması."
+ },
+ {
+  "terim": "lehtar banka",
+  "anlam": "Teminat mektubunda yararlanıcı banka."
+ },
+ {
+  "terim": "lien (rehin)",
+  "anlam": "Teminat amacıyla eşya üzerinde kurulan sınırlı aynî hak."
+ },
+ {
+  "terim": "likidite",
+  "anlam": "Nakit veya hemen nakde dönüşebilirlik."
+ },
+ {
+  "terim": "limit",
+  "anlam": "Sınır; üst tutar."
+ },
+ {
+  "terim": "linç",
+  "anlam": "Topluluk tarafından hukuka aykırı şekilde saldırı."
+ },
+ {
+  "terim": "lisans",
+  "anlam": "Bir hakkın kullanımına verilen izin; ruhsat."
+ },
+ {
+  "terim": "lisans sözleşmesi",
+  "anlam": "Marka, patent, eser gibi hakların kullanımını düzenleyen sözleşme."
+ },
+ {
+  "terim": "lojman",
+  "anlam": "Kamu personeli için tahsis edilen konut."
+ },
+ {
+  "terim": "maaş",
+  "anlam": "Aylık ücret."
+ },
+ {
+  "terim": "maktu",
+  "anlam": "Sabit; belirli; değişmeyen."
+ },
+ {
+  "terim": "maktu vergi",
+  "anlam": "Tutarı sabit olan vergi."
+ },
+ {
+  "terim": "madde",
+  "anlam": "Kanun veya sözleşmenin bölümlerinden her biri."
+ },
+ {
+  "terim": "madde bağımlısı",
+  "anlam": "Uyuşturucu maddeye bağımlı kişi."
+ },
+ {
+  "terim": "maddi hasar",
+  "anlam": "Eşya üzerinde meydana gelen zarar."
+ },
+ {
+  "terim": "maddi tazminat",
+  "anlam": "Maddi zararın giderimi için ödenen bedel."
+ },
+ {
+  "terim": "maddi vakıa",
+  "anlam": "Somut olay; fiili durum."
+ },
+ {
+  "terim": "mahcuz",
+  "anlam": "Haczedilmiş mal."
+ },
+ {
+  "terim": "mahfuz",
+  "anlam": "Saklı; korunmuş."
+ },
+ {
+  "terim": "mahiyet",
+  "anlam": "Nitelik; özellik."
+ },
+ {
+  "terim": "mahkeme",
+  "anlam": "Yargı yetkisini kullanan organ."
+ },
+ {
+  "terim": "mahkeme kararı",
+  "anlam": "Mahkeme tarafından verilen hüküm."
+ },
+ {
+  "terim": "mahkeme masrafı",
+  "anlam": "Yargılama sürecinde yapılan masraflar."
+ },
+ {
+  "terim": "mahkûm",
+  "anlam": "Hükümlü; cezası kesinleşmiş kişi."
+ },
+ {
+  "terim": "mahsetmek",
+  "anlam": "Yazıyı çizmek, karalamak; hükmü ortadan kaldırmak (eskimiş)."
+ },
+ {
+  "terim": "mahsuben",
+  "anlam": "Mahsup yoluyla; düşülerek."
+ },
+ {
+  "terim": "mahzurlu",
+  "anlam": "Sakıncalı; zararlı."
+ },
+ {
+  "terim": "manevi tazminat",
+  "anlam": "Kişinin ruhsal veya kişilik zararlarının giderimi için ödenen bedel."
+ },
+ {
+  "terim": "mani",
+  "anlam": "Engel; engelleyici."
+ },
+ {
+  "terim": "manen",
+  "anlam": "Manevi olarak; ruhen."
+ },
+ {
+  "terim": "maraz",
+  "anlam": "Hastalık; rahatsızlık."
+ },
+ {
+  "terim": "marjinal",
+  "anlam": "Alışılagelmişin dışında; uç noktada."
+ },
+ {
+  "terim": "müruruzaman (zamanaşımı)",
+  "anlam": "Belirli sürenin geçmesiyle hakkın kaybedilmesi veya dava edilememesi."
+ },
+ {
+  "terim": "masraf",
+  "anlam": "Gider; harcama."
+ },
+ {
+  "terim": "masraf avansı",
+  "anlam": "Yargılama sürecinde yapılacak giderler için alınan avans."
+ },
+ {
+  "terim": "mecra",
+  "anlam": "Akış yolu; su veya enerji hattı."
+ },
+ {
+  "terim": "medeni hal",
+  "anlam": "Kişinin evli, bekar, dul vb. durumunu ifade eder."
+ },
+ {
+  "terim": "medeni kanun",
+  "anlam": "Kişi, aile, miras ve eşya hukukunu düzenleyen temel kanun."
+ },
+ {
+  "terim": "mehaz",
+  "anlam": "Kaynak; dayanak."
+ },
+ {
+  "terim": "mehil",
+  "anlam": "Süre; belirli süre tanıma."
+ },
+ {
+  "terim": "mehil vesikası",
+  "anlam": "Süre verildiğini gösteren belge."
+ },
+ {
+  "terim": "mehil talebi",
+  "anlam": "Süre istemi."
+ },
+ {
+  "terim": "mehil tanınması",
+  "anlam": "Ek süre verilmesi."
+ },
+ {
+  "terim": "mekan",
+  "anlam": "Yer; konum."
+ },
+ {
+  "terim": "men",
+  "anlam": "Yasaklama; engelleme."
+ },
+ {
+  "terim": "menfi tespit davası",
+  "anlam": "Borçlu olunmadığının tespiti için açılan dava."
+ },
+ {
+  "terim": "menkul",
+  "anlam": "Taşınır mal."
+ },
+ {
+  "terim": "menkul kıymet",
+  "anlam": "Hisse senedi, tahvil gibi finansal araçlar."
+ },
+ {
+  "terim": "meram",
+  "anlam": "Amaç; istek; maksadın anlatımı."
+ },
+ {
+  "terim": "mer'i",
+  "anlam": "Yürürlükte olan."
+ },
+ {
+  "terim": "merkez",
+  "anlam": "Ana yönetim yeri."
+ },
+ {
+  "terim": "merci",
+  "anlam": "Başvurulacak makam."
+ },
+ {
+  "terim": "mercii tayini",
+  "anlam": "Başvurulacak yargı veya idari merciin belirlenmesi."
+ },
+ {
+  "terim": "mesken",
+  "anlam": "Konut; yerleşim yeri."
+ },
+ {
+  "terim": "metruk",
+  "anlam": "Terk edilmiş; kullanılmayan."
+ },
+ {
+  "terim": "mevduat",
+  "anlam": "Banka nezdinde tutulan para."
+ },
+ {
+  "terim": "mevki",
+  "anlam": "Konum; yer."
+ },
+ {
+  "terim": "mevkut",
+  "anlam": "Belirli; süresi olan."
+ },
+ {
+  "terim": "mevzu",
+  "anlam": "Konu; mesele."
+ },
+ {
+  "terim": "mevzuat",
+  "anlam": "Hukuk kaynakları bütünü; kanun, yönetmelik vb."
+ },
+ {
+  "terim": "mevsuf",
+  "anlam": "Nitelikli; sıfatlandırılmış."
+ },
+ {
+  "terim": "mezkûr",
+  "anlam": "Sözü geçen; anılan."
+ },
+ {
+  "terim": "mezkur madde",
+  "anlam": "Bahsi geçen madde."
+ },
+ {
+  "terim": "nafaka",
+  "anlam": "Bakım yükümlülüğü kapsamında ödenen bedel."
+ },
+ {
+  "terim": "nafaka yükümlüsü",
+  "anlam": "Nafaka ödemekle sorumlu kişi."
+ },
+ {
+  "terim": "nafaka alacaklısı",
+  "anlam": "Nafaka hakkına sahip kişi."
+ },
+ {
+  "terim": "naip",
+  "anlam": "Vekil; temsilci."
+ },
+ {
+  "terim": "nâkıs",
+  "anlam": "Eksik; tamamlanmamış."
+ },
+ {
+  "terim": "nakdi ödeme",
+  "anlam": "Nakit ödeme."
+ },
+ {
+  "terim": "nakil",
+  "anlam": "Taşıma; aktarma; devretme."
+ },
+ {
+  "terim": "namı hesabına",
+  "anlam": "Kendi adına fakat başkasının hesabına."
+ },
+ {
+  "terim": "namus",
+  "anlam": "Onur; ahlaki değer."
+ },
+ {
+  "terim": "nazım plan",
+  "anlam": "Yerleşim planlarının ana çerçevesi."
+ },
+ {
+  "terim": "nazaran",
+  "anlam": "Göre; kıyasla."
+ },
+ {
+  "terim": "nefaset",
+  "anlam": "Kalite; değer."
+ },
+ {
+  "terim": "netice",
+  "anlam": "Sonuç."
+ },
+ {
+  "terim": "nevi",
+  "anlam": "Tür; çeşit."
+ },
+ {
+  "terim": "nitelik",
+  "anlam": "Bir şeyin belirleyici özelliği."
+ },
+ {
+  "terim": "nitekim",
+  "anlam": "Zaten; nitekim; gerçekten."
+ },
+ {
+  "terim": "niza",
+  "anlam": "Uyuşmazlık; çekişme."
+ },
+ {
+  "terim": "nizalı",
+  "anlam": "Uyuşmazlık konusu."
+ },
+ {
+  "terim": "nizasız yargı",
+  "anlam": "Uyuşmazlık bulunmayan yargı türü."
+ },
+ {
+  "terim": "noter",
+  "anlam": "Belge ve işlemleri resmî şekilde yapan kamu görevlisi."
+ },
+ {
+  "terim": "noter onayı",
+  "anlam": "Belgenin noter tarafından tasdik edilmesi."
+ },
+ {
+  "terim": "noterlik işlemi",
+  "anlam": "Noter tarafından yapılan tescil, tasdik, düzenleme işlemleri."
+ },
+ {
+  "terim": "obje",
+  "anlam": "Nesne; konu edilen şey."
+ },
+ {
+  "terim": "obsesif",
+  "anlam": "Takıntılı."
+ },
+ {
+  "terim": "ödememe",
+  "anlam": "Borcu ifa etmeme."
+ },
+ {
+  "terim": "ödeme emri",
+  "anlam": "İcra dairesinin borçluya gönderdiği ödeme çağrısı."
+ },
+ {
+  "terim": "ödenek",
+  "anlam": "Belirli amaçlar için ayrılmış para."
+ },
+ {
+  "terim": "ödenebilir",
+  "anlam": "Ödenmesi mümkün olan."
+ },
+ {
+  "terim": "ödenti",
+  "anlam": "Vergi veya benzeri mali yükümlülük."
+ },
+ {
+  "terim": "ödünç",
+  "anlam": "Geçici olarak verilmiş mal veya para."
+ },
+ {
+  "terim": "ödünç sözleşmesi",
+  "anlam": "Karz veya kullanım ödüncü şeklinde yapılan sözleşme."
+ },
+ {
+  "terim": "öğrenme tarihi",
+  "anlam": "Hak veya işlemin öğrenildiği tarih."
+ },
+ {
+  "terim": "öğreti",
+  "anlam": "Doktrin; bilimsel görüşler."
+ },
+ {
+  "terim": "öngörülebilirlik",
+  "anlam": "İleride ortaya çıkacak sonuçların tahmin edilebilirliği."
+ },
+ {
+  "terim": "önalım hakkı (şufa)",
+  "anlam": "Belirli koşullarda satışta öncelikli alım hakkı."
+ },
+ {
+  "terim": "önceki hüküm",
+  "anlam": "Eski karar; önceki yargısal sonuç."
+ },
+ {
+  "terim": "önel",
+  "anlam": "Süre; tanınan zaman."
+ },
+ {
+  "terim": "önemli sebep",
+  "anlam": "Haklı ve geçerli sebep."
+ },
+ {
+  "terim": "ön inceleme",
+  "anlam": "Dava şartları ve usuli eksikliklerin incelendiği ilk aşama."
+ },
+ {
+  "terim": "önleyici tedbir",
+  "anlam": "Zarar doğmaması için alınan hukuki önlemler."
+ },
+ {
+  "terim": "ön protokol",
+  "anlam": "Tarafların ana sözleşme öncesi yaptığı hazırlık anlaşması."
+ },
+ {
+  "terim": "önyargı",
+  "anlam": "Peşin kanaat; objektif olmayan ön kabul."
+ },
+ {
+  "terim": "ödenek",
+  "anlam": "Bütçeden ayrılan para."
+ },
+ {
+  "terim": "ödenmemiş borç",
+  "anlam": "Vadesi geldiği hâlde ödenmeyen borç."
+ },
+ {
+  "terim": "ören yeri",
+  "anlam": "Korunan kültürel ve tarihî alan."
+ },
+ {
+  "terim": "öşür",
+  "anlam": "Tarihi vergi türü; üründen alınan onda bir vergi."
+ },
+ {
+  "terim": "öşür arazi",
+  "anlam": "Üründen öşür alınan arazi."
+ },
+ {
+  "terim": "öz",
+  "anlam": "Esas; içerik; ana nitelik."
+ },
+ {
+  "terim": "özel hukuk",
+  "anlam": "Kişiler arasındaki ilişkileri düzenleyen hukuk dalı."
+ },
+ {
+  "terim": "özel mülkiyet",
+  "anlam": "Kişinin malvarlığı üzerinde tam tasarruf yetkisinin bulunduğu mülkiyet."
+ },
+ {
+  "terim": "özel yetki",
+  "anlam": "Sınırlı bir konuda verilen temsil yetkisi."
+ },
+ {
+  "terim": "özgüleme",
+  "anlam": "Belirli bir amaca tahsis etme; özgüleme işlemi."
+ },
+ {
+  "terim": "özür",
+  "anlam": "Geçerli mazeret; haklı sebep."
+ },
+ {
+  "terim": "özür hali",
+  "anlam": "Mazeret kabul edilen durum."
+ },
+ {
+  "terim": "özgür irade",
+  "anlam": "Kişinin kararlarını baskı olmaksızın vermesi."
+ },
+ {
+  "terim": "pakt",
+  "anlam": "Anlaşma; uzlaşma."
+ },
+ {
+  "terim": "paktum",
+  "anlam": "Sözleşme; mutabakat (Latin)."
+ },
+ {
+  "terim": "paraf",
+  "anlam": "Belgenin altına değil, kenarına atılan kısa imza işareti."
+ },
+ {
+  "terim": "parsel",
+  "anlam": "Kadastroda belirli sınırlarla ayrılmış arazi bölümü."
+ },
+ {
+  "terim": "parselasyon",
+  "anlam": "Bir arazinin imar planına göre parsellere bölünmesi."
+ },
+ {
+  "terim": "pasif husumet",
+  "anlam": "Davalı sıfatı; davada kendisine karşı talepte bulunulan kişi olma durumu."
+ },
+ {
+  "terim": "pasif husumet ehliyeti",
+  "anlam": "Davalı olabilme yeteneği."
+ },
+ {
+  "terim": "patent",
+  "anlam": "Buluş sahibine tanınan münhasır hak."
+ },
+ {
+  "terim": "patent hakkı",
+  "anlam": "Patent sahibinin buluşu kullanma ve kullandırmama yetkisi."
+ },
+ {
+  "terim": "pay",
+  "anlam": "Ortaklıkta veya malda hak oranını gösteren kısım."
+ },
+ {
+  "terim": "paydaş",
+  "anlam": "Paylı mülkiyette pay sahibi olan kişi."
+ },
+ {
+  "terim": "paydaşlık",
+  "anlam": "Paylı mülkiyet ilişkisi."
+ },
+ {
+  "terim": "pay devri",
+  "anlam": "Hisse veya payın başkasına aktarılması."
+ },
+ {
+  "terim": "peşin ödeme",
+  "anlam": "İşlemin başında yapılan ödeme."
+ },
+ {
+  "terim": "peşinen tahsil",
+  "anlam": "Önceden tahsilât yapılması."
+ },
+ {
+  "terim": "peştemaliye",
+  "anlam": "Kiralanan taşınmazı teslim alma sırasında ödenen depozito niteliğinde bedel (tarihsel)."
+ },
+ {
+  "terim": "peyderpey",
+  "anlam": "Aşama aşama; zaman içinde."
+ },
+ {
+  "terim": "peyderpey ifa",
+  "anlam": "Edimin kısım kısım yerine getirilmesi."
+ },
+ {
+  "terim": "poliçe",
+  "anlam": "Belirli bir bedelin ödenmesi için düzenlenen kıymetli evrak."
+ },
+ {
+  "terim": "prejudis",
+  "anlam": "Ön sorun; davanın sonucunu etkileyen ön mesele."
+ },
+ {
+  "terim": "protokol",
+  "anlam": "Taraflar arasında düzenlenen resmî metin."
+ },
+ {
+  "terim": "prosedür",
+  "anlam": "İzlenecek sıra; usul."
+ },
+ {
+  "terim": "proses",
+  "anlam": "Süreç; işlem dizisi."
+ },
+ {
+  "terim": "pusula",
+  "anlam": "Bildirim; yazılı not; seçimlerde oy pusulası."
+ },
+ {
+  "terim": "rabıt",
+  "anlam": "Bağlantı; ilişki."
+ },
+ {
+  "terim": "raci",
+  "anlam": "Dönen; geri dönebilir; döndürülebilen."
+ },
+ {
+  "terim": "raci hak",
+  "anlam": "Geri dönme hakkı."
+ },
+ {
+  "terim": "racileştirme",
+  "anlam": "Geri alma; iade."
+ },
+ {
+  "terim": "raf",
+  "anlam": "Kaldırma; yürürlükten çıkarma (kanun için)."
+ },
+ {
+  "terim": "rahatsız etme yasağı",
+  "anlam": "Gürültü, koku vb. ile komşuluk hukukuna aykırı davranışların yasaklanması."
+ },
+ {
+  "terim": "rahim",
+  "anlam": "Merhametli; bağışlayıcı (dini-hukuki metinlerde)."
+ },
+ {
+  "terim": "rakam",
+  "anlam": "Sayısal değer."
+ },
+ {
+  "terim": "randevu",
+  "anlam": "Görüşme için belirlenen zaman."
+ },
+ {
+  "terim": "rant",
+  "anlam": "Gelir; kazanç; değer artışı."
+ },
+ {
+  "terim": "rapor",
+  "anlam": "İnceleme sonucunun yazılı belgesi."
+ },
+ {
+  "terim": "rayiç bedel",
+  "anlam": "Piyasa değeri; gerçek piyasa fiyatı."
+ },
+ {
+  "terim": "re'sen",
+  "anlam": "Kendiliğinden; kendiliğinden yapılan işlem."
+ },
+ {
+  "terim": "re'sen araştırma ilkesi",
+  "anlam": "Mahkemenin gerekli gördüğü hâllerde kendiliğinden delil toplama yetkisi."
+ },
+ {
+  "terim": "reddi hâkim",
+  "anlam": "Hâkimin tarafsızlığına şüphe doğduğunda reddi talebi."
+ },
+ {
+  "terim": "redd-i miras",
+  "anlam": "Mirasın reddedilmesi."
+ },
+ {
+  "terim": "ref'i",
+  "anlam": "Kaldırma; ortadan kaldırma."
+ },
+ {
+  "terim": "refah",
+  "anlam": "İyi yaşam; ekonomik rahatlık."
+ },
+ {
+  "terim": "rehnedilme",
+  "anlam": "Teminat olarak gösterilme."
+ },
+ {
+  "terim": "rehin",
+  "anlam": "Borcu güvence altına alan sınırlı aynî hak."
+ },
+ {
+  "terim": "rehin hakları",
+  "anlam": "Taşınır veya taşınmaz üzerinde alacak için kurulan teminat hakları."
+ },
+ {
+  "terim": "rekabet yasağı",
+  "anlam": "Belirli süre işverene karşı rekabet etmeme yükümlülüğü."
+ },
+ {
+  "terim": "rencide",
+  "anlam": "Üzüntüye sevk eden; kırıcı."
+ },
+ {
+  "terim": "resmî",
+  "anlam": "Devlete veya kamuya ait; resmi nitelikte."
+ },
+ {
+  "terim": "resmî belge",
+  "anlam": "Kamu görevlisi tarafından düzenlenmiş belge."
+ },
+ {
+  "terim": "resmî şekil şartı",
+  "anlam": "İşlemin geçerli olması için kanunda aranan zorunlu şekil."
+ },
+ {
+  "terim": "resmî senet",
+  "anlam": "Tapu müdürlüğü gibi yetkili makamca düzenlenen senet."
+ },
+ {
+  "terim": "resmî nikâh",
+  "anlam": "Devlet nezdinde yapılan evlilik işlemi."
+ },
+ {
+  "terim": "resmî tatil",
+  "anlam": "Kanunen belirlenen tatil günü."
+ },
+ {
+  "terim": "ret",
+  "anlam": "Kabul etmeme; reddetme."
+ },
+ {
+  "terim": "riza",
+  "anlam": "Istekle ve bilerek kabul."
+ },
+ {
+  "terim": "rıza dışı",
+  "anlam": "İstem dışı; zorla."
+ },
+ {
+  "terim": "rizaen",
+  "anlam": "Rızayla; kendi isteğiyle."
+ },
+ {
+  "terim": "sabit",
+  "anlam": "Belirlenmiş; değişmez."
+ },
+ {
+  "terim": "sabık",
+  "anlam": "Eski; geçirilmiş."
+ },
+ {
+  "terim": "sabıka kaydı",
+  "anlam": "Adli sicil kaydı."
+ },
+ {
+  "terim": "sadakat",
+  "anlam": "Bağlılık; dürüstlük; evlilikte sadakat yükümlülüğü."
+ },
+ {
+  "terim": "sahife",
+  "anlam": "Sayfa (eski kullanım)."
+ },
+ {
+  "terim": "sahih",
+  "anlam": "Doğru; geçerli."
+ },
+ {
+  "terim": "sahtecilik",
+  "anlam": "Belgeyi tahrif etme veya sahte belge kullanma suçu."
+ },
+ {
+  "terim": "sahte senet",
+  "anlam": "Gerçeğe aykırı oluşturulmuş belge."
+ },
+ {
+  "terim": "sair",
+  "anlam": "Diğer; başka."
+ },
+ {
+  "terim": "saik",
+  "anlam": "Sebep; güdü; motive eden neden."
+ },
+ {
+  "terim": "sakat",
+  "anlam": "Geçersiz; hükümsüz."
+ },
+ {
+  "terim": "saklı pay",
+  "anlam": "Miras hukukunda miras bırakanın tasarruf edemeyeceği pay."
+ },
+ {
+  "terim": "saklama yükümlülüğü",
+  "anlam": "Belirli süre belge veya eşyayı muhafaza etme zorunluluğu."
+ },
+ {
+  "terim": "salahiyet",
+  "anlam": "Yetki."
+ },
+ {
+  "terim": "salahiyetli",
+  "anlam": "Yetkili."
+ },
+ {
+  "terim": "salâhiyetname",
+  "anlam": "Yetki belgesi."
+ },
+ {
+  "terim": "sâlik",
+  "anlam": "Giden; takip eden (tarihsel/hukuki)."
+ },
+ {
+  "terim": "salim",
+  "anlam": "Sağlam; hukuken geçerli."
+ },
+ {
+  "terim": "salma",
+  "anlam": "Katkı payı; ek ödeme."
+ },
+ {
+  "terim": "salt çoğunluk",
+  "anlam": "Yarısından bir fazlasının oyuyla alınan karar."
+ },
+ {
+  "terim": "sarf",
+  "anlam": "Harcama; tüketme."
+ },
+ {
+  "terim": "sarfiyat",
+  "anlam": "Gider; masraf."
+ },
+ {
+  "terim": "satış vaadi",
+  "anlam": "İleride yapılacak bir satış için tarafların taahhüdü."
+ },
+ {
+  "terim": "sav",
+  "anlam": "İddia; ileri sürülen tez."
+ },
+ {
+  "terim": "savcı",
+  "anlam": "Kamu adına ceza soruşturması yürüten görevli."
+ },
+ {
+  "terim": "sayın",
+  "anlam": "Hitap kelimesi; resmî yazışmalarda kullanılır."
+ },
+ {
+  "terim": "sekestr",
+  "anlam": "Emanete alma; mahkemenin eşya üzerinde gözetim sağlaması."
+ },
+ {
+  "terim": "seksen",
+  "anlam": "80."
+ },
+ {
+  "terim": "selâhiyet",
+  "anlam": "Yetki."
+ },
+ {
+  "terim": "selem",
+  "anlam": "Peşin ödeme karşılığı ileride teslim şartı içeren satış türü (fıkıh)."
+ },
+ {
+  "terim": "selim",
+  "anlam": "Sağlam; uygun; geçerli."
+ },
+ {
+  "terim": "sevk",
+  "anlam": "Gönderme; yöneltme; gönderilme."
+ },
+ {
+  "terim": "sevk irsaliyesi",
+  "anlam": "Malın taşınması sırasında düzenlenen resmi belge."
+ },
+ {
+  "terim": "seyir defteri",
+  "anlam": "Gemi kayıt defteri."
+ },
+ {
+  "terim": "seyyanen",
+  "anlam": "Eşit şekilde; eşit dağılımla."
+ },
+ {
+  "terim": "sicil",
+  "anlam": "Kayıt; resmi kayıt defteri."
+ },
+ {
+  "terim": "sicil memuru",
+  "anlam": "Resmî kayıtları tutan görevli."
+ },
+ {
+  "terim": "sicil hâkimliği",
+  "anlam": "Nüfus kayıt işlemlerini yürüten yargısal birim."
+ },
+ {
+  "terim": "sicil numarası",
+  "anlam": "Resmî kayıt sistemi içindeki özel kimlik numarası."
+ },
+ {
+  "terim": "silsile",
+  "anlam": "Zincir; ardışık işlemler."
+ },
+ {
+  "terim": "simsar",
+  "anlam": "Aracı; komisyoncu."
+ },
+ {
+  "terim": "sınai mülkiyet",
+  "anlam": "Patent, marka, tasarım gibi teknik hakları içeren mülkiyet dalı."
+ },
+ {
+  "terim": "sınır",
+  "anlam": "Alan veya yetki çizgisi."
+ },
+ {
+  "terim": "sır saklama yükümlülüğü",
+  "anlam": "Meslek mensuplarının gizli bilgileri saklama zorunluluğu."
+ },
+ {
+  "terim": "sirküler",
+  "anlam": "Duyuru; bildiri; genel yazı."
+ },
+ {
+  "terim": "sistematik yorum",
+  "anlam": "Hükmü, bütün kanun sistemi içindeki yerine göre yorumlama."
+ },
+ {
+  "terim": "sizeden",
+  "anlam": "Sizden; talep eden kişiye hitap (eski metinlerde)."
+ },
+ {
+  "terim": "sorumluluk",
+  "anlam": "Bir davranışın hukuk düzenindeki sonuçlarını üstlenme."
+ },
+ {
+  "terim": "sözleşme",
+  "anlam": "Tarafların karşılıklı iradeleriyle kurulan hukuki işlem."
+ },
+ {
+  "terim": "sözleşme serbestisi",
+  "anlam": "Tarafların sözleşme yapıp yapmamakta özgür olması ilkesi."
+ },
+ {
+  "terim": "sözlü yargılama",
+  "anlam": "Duruşmada yapılan sözlü beyanlara dayanan yargılama aşaması."
+ },
+ {
+  "terim": "sulh",
+  "anlam": "Uyuşmazlığın tarafların anlaşmasıyla çözülmesi."
+ },
+ {
+  "terim": "sulh ceza hâkimliği",
+  "anlam": "Ceza yargılamasında basit işler için kurulan hâkimlik."
+ },
+ {
+  "terim": "sulh hukuk mahkemesi",
+  "anlam": "Çekişmesiz yargı işlerine bakan mahkeme."
+ },
+ {
+  "terim": "süre",
+  "anlam": "Belirli zaman dilimi."
+ },
+ {
+  "terim": "süre aşımı",
+  "anlam": "Sürenin geçmesiyle hakkın sona ermesi."
+ },
+ {
+  "terim": "süre tutum dilekçesi",
+  "anlam": "Kanun yoluna başvuru süresini koruyan dilekçe."
+ },
+ {
+  "terim": "sürat",
+  "anlam": "Hız; çabukluk."
+ },
+ {
+  "terim": "süreklilik arz eden iş",
+  "anlam": "Devamlılık gösteren iş ilişkisi."
+ },
+ {
+  "terim": "sürüm",
+  "anlam": "Satış; piyasaya sunma."
+ },
+ {
+  "terim": "suç",
+  "anlam": "Kanunun suç saydığı fiil."
+ },
+ {
+  "terim": "suç duyurusu",
+  "anlam": "Savcılığa yapılan resmi bildirim."
+ },
+ {
+  "terim": "suistimal",
+  "anlam": "Kötüye kullanma."
+ },
+ {
+  "terim": "sulhname",
+  "anlam": "Sulh sözleşmesini gösteren belge."
+ },
+ {
+  "terim": "şahadet",
+  "anlam": "Tanıklık; tanık beyanı."
+ },
+ {
+  "terim": "şahsi hak",
+  "anlam": "Bir kişiye karşı ileri sürülebilen nispi hak."
+ },
+ {
+  "terim": "şahıs",
+  "anlam": "Kişi."
+ },
+ {
+  "terim": "şahıs şirketi",
+  "anlam": "Ortakların şahsi sorumluluklarının bulunduğu şirket türü."
+ },
+ {
+  "terim": "şahsi sorumluluk",
+  "anlam": "Kişinin kendi malvarlığıyla sorumluluğu."
+ },
+ {
+  "terim": "şarta bağlı işlem",
+  "anlam": "Koşul gerçekleştiğinde sonuç doğuran işlem."
+ },
+ {
+  "terim": "şartlı tahliye",
+  "anlam": "Belirli koşullarla cezanın infazdan önce sona ermesi."
+ },
+ {
+  "terim": "şayi",
+  "anlam": "Paylı mülkiyette her paydaşın bütün maldan yararlanabilmesi (şayi pay)."
+ },
+ {
+  "terim": "şefaat",
+  "anlam": "Aracılık; talepte bulunma (dini-hukuki eski kullanım)."
+ },
+ {
+  "terim": "şehadetname",
+  "anlam": "Belge; resmî diploma."
+ },
+ {
+  "terim": "şehriye",
+  "anlam": "Kira gibi düzenli ödemeler (tarihsel)."
+ },
+ {
+  "terim": "şerh",
+  "anlam": "Tapuda veya resmi belgede açıklama niteliğinde kayıt."
+ },
+ {
+  "terim": "şerh verilmesi",
+  "anlam": "Belgeye resmî kayıt düşülmesi."
+ },
+ {
+  "terim": "şerh düşmek",
+  "anlam": "Belgeye açıklama kaydı eklemek."
+ },
+ {
+  "terim": "şiddet",
+  "anlam": "Aşırı güç kullanma; fiziksel saldırı."
+ },
+ {
+  "terim": "şikâyet",
+  "anlam": "Ceza soruşturmasını başlatan irade beyanı."
+ },
+ {
+  "terim": "şirayet",
+  "anlam": "Yayılma; bulaşma (hukuki değil, teknik-tarihsel)."
+ },
+ {
+  "terim": "şirket",
+  "anlam": "Birden çok kişinin ortak amaçla kurduğu tüzel kişilik."
+ },
+ {
+  "terim": "şirket sözleşmesi",
+  "anlam": "Ortaklık ilişkisini düzenleyen sözleşme."
+ },
+ {
+  "terim": "şölen",
+  "anlam": "Kutlama; tören (hukuki terim sayılmaz, ancak metinlerde geçebilir)."
+ },
+ {
+  "terim": "şufa hakkı (önalım)",
+  "anlam": "Paydaşın satışta öncelik hakkı."
+ },
+ {
+  "terim": "tabi",
+  "anlam": "Bağlı; tâbi; uyan."
+ },
+ {
+  "terim": "tacir",
+  "anlam": "Ticari işletmeyi kısmen de olsa kendi adına işleten kişi."
+ },
+ {
+  "terim": "tacir sıfatı",
+  "anlam": "Kişinin ticari işletme işlettiği için kazandığı hukuki statü."
+ },
+ {
+  "terim": "tadil",
+  "anlam": "Düzeltme; değiştirme; yenileme."
+ },
+ {
+  "terim": "tafsilat",
+  "anlam": "Ayrıntı; açıklama."
+ },
+ {
+  "terim": "tafsil etmek",
+  "anlam": "Açıklamak; ayrıntılandırmak."
+ },
+ {
+  "terim": "tafsili karar",
+  "anlam": "Gerekçeli karar."
+ },
+ {
+  "terim": "tahakkuk",
+  "anlam": "Borç veya verginin kesinleşmesi."
+ },
+ {
+  "terim": "tahakkuk fişi",
+  "anlam": "Tahakkuku gösteren belge."
+ },
+ {
+  "terim": "tahakkuk eden vergi",
+  "anlam": "Kesinleşmiş vergi."
+ },
+ {
+  "terim": "tahammül",
+  "anlam": "Katlanma; dayanma."
+ },
+ {
+  "terim": "tahkim",
+  "anlam": "Uyuşmazlığın mahkeme dışında hakemlerce çözümü."
+ },
+ {
+  "terim": "tahkikat",
+  "anlam": "Araştırma; inceleme."
+ },
+ {
+  "terim": "tahkime elverişlilik",
+  "anlam": "Uyuşmazlığın tahkim yoluyla çözülebilir olması."
+ },
+ {
+  "terim": "tahliye",
+  "anlam": "Boşaltma; serbest bırakma."
+ },
+ {
+  "terim": "tahliye davası",
+  "anlam": "Kiralık taşınmazın boşaltılması için açılan dava."
+ },
+ {
+  "terim": "tahsil",
+  "anlam": "Alacağın toplanması."
+ },
+ {
+  "terim": "tahsilat makbuzu",
+  "anlam": "Alındı belgesi."
+ },
+ {
+  "terim": "tahsis",
+  "anlam": "Belirli bir amaç için ayırma."
+ },
+ {
+  "terim": "tahsis edilen yer",
+  "anlam": "Kullanılmak üzere ayrılmış yer."
+ },
+ {
+  "terim": "tahvil",
+  "anlam": "Borçlanma senedi."
+ },
+ {
+  "terim": "takas",
+  "anlam": "Karşılıklı alacakların birbirine mahsup edilmesi."
+ },
+ {
+  "terim": "takdir",
+  "anlam": "Değerlendirme; belirleme."
+ },
+ {
+  "terim": "takdir yetkisi",
+  "anlam": "Hâkimin olaylara göre değerlendirme yapabilme yetkisi."
+ },
+ {
+  "terim": "taksir",
+  "anlam": "Dikkatsizlik veya tedbirsizlik sonucu hukuka aykırı fiil."
+ },
+ {
+  "terim": "taksirli suç",
+  "anlam": "Kasten değil, kusur sonucu işlenen suç."
+ },
+ {
+  "terim": "taksite bağlama",
+  "anlam": "Ödemenin parçalara bölünmesi."
+ },
+ {
+  "terim": "takyon",
+  "anlam": "Savunmada açık yersiz görüş öne sürme (hukuk dışı, ancak sözlüklerde geçebilir)."
+ },
+ {
+  "terim": "talep",
+  "anlam": "İstek; başvuru."
+ },
+ {
+  "terim": "talep hâlinde",
+  "anlam": "İstek olduğunda."
+ },
+ {
+  "terim": "talep sonucu",
+  "anlam": "Davada ileri sürülen taleplerin özeti."
+ },
+ {
+  "terim": "tamamlayıcı hüküm",
+  "anlam": "Taraflar aksini kararlaştırmadıkça uygulanan hüküm."
+ },
+ {
+  "terim": "tamamlık ilkesi",
+  "anlam": "Hükmün açık, kesin ve çelişkisiz olması ilkesi."
+ },
+ {
+  "terim": "tapu",
+  "anlam": "Taşınmazın kayıtlarını gösteren resmi belge."
+ },
+ {
+  "terim": "tapu sicili",
+  "anlam": "Taşınmaz kayıtlarının tutulduğu resmî sicil."
+ },
+ {
+  "terim": "tapu kaydı",
+  "anlam": "Taşınmazın tapu defterindeki kaydı."
+ },
+ {
+  "terim": "tasarruf",
+  "anlam": "Bir mal veya hak üzerinde işlem yapma yetkisi."
+ },
+ {
+  "terim": "tasarruf hakkı",
+  "anlam": "Kişinin malı üzerinde dilediği gibi işlem yapabilmesi."
+ },
+ {
+  "terim": "tasarruf işlemi",
+  "anlam": "Hakkın devri, temliki, rehnedilmesi gibi işlemler."
+ },
+ {
+  "terim": "tasdik",
+  "anlam": "Onay; onama."
+ },
+ {
+  "terim": "taşınır",
+  "anlam": "Mülkiyeti devredilebilen her türlü eşya."
+ },
+ {
+  "terim": "taşınmaz",
+  "anlam": "Arazi, bağımsız bölüm, yapı vb. taşınamaz mallar."
+ },
+ {
+  "terim": "taşınmazın aynına ilişkin dava",
+  "anlam": "Mülkiyet gibi aynî haklara ilişkin dava."
+ },
+ {
+  "terim": "taşınmaz devri",
+  "anlam": "Taşınmazın mülkiyetinin el değiştirmesi."
+ },
+ {
+  "terim": "taşınmaz satış vaadi",
+  "anlam": "İleride taşınmaz satılacağına dair bağlayıcı vaat."
+ },
+ {
+  "terim": "tavassut",
+  "anlam": "Aracılık; vasıta olma."
+ },
+ {
+  "terim": "tazmin",
+  "anlam": "Zararı giderme; tazminat ödeme."
+ },
+ {
+  "terim": "tazminat",
+  "anlam": "Zararın karşılanması için yapılan ödeme."
+ },
+ {
+  "terim": "tebellüğ",
+  "anlam": "Tebliğ edilen şeyi teslim alma."
+ },
+ {
+  "terim": "tebellüğ belgesi",
+  "anlam": "Teslim aldığını gösteren belge."
+ },
+ {
+  "terim": "tebliğ",
+  "anlam": "Resmî bildirim."
+ },
+ {
+  "terim": "tebliğ mazbatası",
+  "anlam": "Tebliğin yapıldığını gösteren belge."
+ },
+ {
+  "terim": "tebliğ edilmemiş karar",
+  "anlam": "Taraflara ulaştırılmamış karar."
+ },
+ {
+  "terim": "tefecilik",
+  "anlam": "Yasadışı yüksek faizle borç verme suçu."
+ },
+ {
+  "terim": "tefrik",
+  "anlam": "Ayırma; ayrıştırma; davanın bölünmesi."
+ },
+ {
+  "terim": "tefrik kararı",
+  "anlam": "Davaların ayrılarak görülmesi kararı."
+ },
+ {
+  "terim": "tehir",
+  "anlam": "Ertleme; geciktirme."
+ },
+ {
+  "terim": "tehir-i icra",
+  "anlam": "İcranın ertelenmesi."
+ },
+ {
+  "terim": "tek taraflı işlem",
+  "anlam": "Tek kişinin irade açıklamasıyla yapılan işlem."
+ },
+ {
+  "terim": "teminat",
+  "anlam": "Güvence; alacağı koruyan hak veya belge."
+ },
+ {
+  "terim": "teminat mektubu",
+  "anlam": "Banka güvencesini içeren belge."
+ },
+ {
+  "terim": "temerrüt",
+  "anlam": "Borcun zamanında ifa edilmemesi."
+ },
+ {
+  "terim": "temerrüt faizi",
+  "anlam": "Geciken borca uygulanan faiz."
+ },
+ {
+  "terim": "temlik",
+  "anlam": "Hakkın veya malın devri."
+ },
+ {
+  "terim": "temyiz",
+  "anlam": "Üst mahkemede kararın denetlenmesi."
+ },
+ {
+  "terim": "temyiz dilekçesi",
+  "anlam": "Temyiz talebinin yazılı beyanı."
+ },
+ {
+  "terim": "tenkis",
+  "anlam": "Miras hukukunda saklı payı koruyan indirme sistemi."
+ },
+ {
+  "terim": "teşebbüs",
+  "anlam": "Başlamış suç girişimi; ticari girişim."
+ },
+ {
+  "terim": "tescil",
+  "anlam": "Resmî kayda geçirme."
+ },
+ {
+  "terim": "tesis",
+  "anlam": "Kurma; oluşturma; yapı."
+ },
+ {
+  "terim": "tespit",
+  "anlam": "Belirleme; ortaya koyma."
+ },
+ {
+  "terim": "tespit davası",
+  "anlam": "Bir hakkın veya hukuki durumun belirlenmesi için açılan dava."
+ },
+ {
+  "terim": "tevdi",
+  "anlam": "Emanete bırakma."
+ },
+ {
+  "terim": "tevhid-i davalar",
+  "anlam": "Davaların birleştirilmesi."
+ },
+ {
+  "terim": "tevzi",
+  "anlam": "Dağıtma; bölüştürme."
+ },
+ {
+  "terim": "tevzî defteri",
+  "anlam": "Dosyaların dağıtım kayıt defteri."
+ },
+ {
+  "terim": "tevzi merkezi",
+  "anlam": "Dosyaların mahkemelere dağıtıldığı birim."
+ },
+ {
+  "terim": "tezgah altı",
+  "anlam": "Kayıtdışı, usulsüz işlem."
+ },
+ {
+  "terim": "tıbbi hata",
+  "anlam": "Sağlık çalışanının özen yükümlülüğüne aykırı davranışı."
+ },
+ {
+  "terim": "ticari defter",
+  "anlam": "Tacirin tutmak zorunda olduğu resmi defterler."
+ },
+ {
+  "terim": "ticari işletme",
+  "anlam": "Gelir sağlamak amacıyla kurulan işletme."
+ },
+ {
+  "terim": "ticari iş",
+  "anlam": "Ticari nitelik taşıyan işlem."
+ },
+ {
+  "terim": "ticaret sicili",
+  "anlam": "Ticari kayıtların tutulduğu resmi sicil."
+ },
+ {
+  "terim": "ticaret ünvanı",
+  "anlam": "Tacirin tescil edilmiş adı."
+ },
+ {
+  "terim": "toksik",
+  "anlam": "Zehirli; zararlı madde."
+ },
+ {
+  "terim": "toplu iş sözleşmesi",
+  "anlam": "İşçi sendikası ile işveren arasında yapılan sözleşme."
+ },
+ {
+  "terim": "toprak",
+  "anlam": "Arazi; taşınmaz."
+ },
+ {
+  "terim": "toptan satış",
+  "anlam": "Büyük miktarda yapılan satış."
+ },
+ {
+  "terim": "tökezleme",
+  "anlam": "Hukuki süreçte duraksama; geçici aksama (mecazi)."
+ },
+ {
+  "terim": "tutanak",
+  "anlam": "Bir olayın yazılı olarak kaydedildiği resmî belge."
+ },
+ {
+  "terim": "tutuklama",
+  "anlam": "Şüphelinin özgürlüğünün geçici olarak kısıtlanması."
+ },
+ {
+  "terim": "tutukluluk",
+  "anlam": "Tutuklama hâli."
+ },
+ {
+  "terim": "tutuklama kararı",
+  "anlam": "Mahkemenin verdiği tutuklama kararı."
+ },
+ {
+  "terim": "tutukevi",
+  "anlam": "Ceza infaz kurumu; tutukevi."
+ },
+ {
+  "terim": "tüketici",
+  "anlam": "Tüketim amacıyla mal veya hizmet alan kişi."
+ },
+ {
+  "terim": "tüketici hakem heyeti",
+  "anlam": "Tüketici uyuşmazlıklarını çözen idari kurul."
+ },
+ {
+  "terim": "tüketici mahkemesi",
+  "anlam": "Tüketici işlemlerinden doğan uyuşmazlıklara bakan mahkeme."
+ },
+ {
+  "terim": "tüzük",
+  "anlam": "Kanuna uygun olarak çıkarılan düzenleyici işlem."
+ },
+ {
+  "terim": "ucuzlatma",
+  "anlam": "Fiyat düşürme; indirim."
+ },
+ {
+  "terim": "ufaklık",
+  "anlam": "Küçük miktar; düşük seviye."
+ },
+ {
+  "terim": "ugratma",
+  "anlam": "Zarar verme; mağdur etme."
+ },
+ {
+  "terim": "uhde",
+  "anlam": "Bir kimsenin sorumluluğu altında bulunma."
+ },
+ {
+  "terim": "uhdesinde bulunmak",
+  "anlam": "Bir hakkın veya borcun kişinin sorumluluğunda olması."
+ },
+ {
+  "terim": "uhrevi",
+  "anlam": "Dünya dışı; ahiretle ilgili (metinlerde mecazi geçer)."
+ },
+ {
+  "terim": "ulusal",
+  "anlam": "Millete ait; ülke düzeyinde."
+ },
+ {
+  "terim": "ulusal güvenlik",
+  "anlam": "Devletin güvenliğini sağlayan düzenlemeler bütünü."
+ },
+ {
+  "terim": "uluslararası hukuk",
+  "anlam": "Devletler arasındaki ilişkileri düzenleyen hukuk dalı."
+ },
+ {
+  "terim": "umumi",
+  "anlam": "Genel; herkesçe bilinen veya kullanılan."
+ },
+ {
+  "terim": "umumi yer",
+  "anlam": "Kamunun kullanımına açık alan."
+ },
+ {
+  "terim": "umur",
+  "anlam": "İşler; konular; hususlar."
+ },
+ {
+  "terim": "umursamazlık",
+  "anlam": "Dikkatsizlik; kayıtsızlık; kusur türü."
+ },
+ {
+  "terim": "unsur",
+  "anlam": "Öğe; bir bütünün parçası."
+ },
+ {
+  "terim": "unsurları oluşmamış suç",
+  "anlam": "Suç tanımındaki maddi ve manevi unsurları taşımayan fiil."
+ },
+ {
+  "terim": "usul",
+  "anlam": "Yöntem; işlem sırası."
+ },
+ {
+  "terim": "usul hukuku",
+  "anlam": "Yargılamanın nasıl yürütüleceğini düzenleyen hukuk dalı."
+ },
+ {
+  "terim": "usulsüzlük",
+  "anlam": "Kurallara aykırı davranış."
+ },
+ {
+  "terim": "uyap",
+  "anlam": "Ulusal Yargı Ağı Bilişim Sistemi."
+ },
+ {
+  "terim": "uyarlama davası",
+  "anlam": "Sözleşmenin değişen koşullara göre yeniden düzenlenmesini talep eden dava."
+ },
+ {
+  "terim": "uyarı",
+  "anlam": "Resmî bildirim; ihtar."
+ },
+ {
+  "terim": "uyuşmazlık",
+  "anlam": "İki taraf arasında çıkan anlaşmazlık; niza."
+ },
+ {
+  "terim": "uyuşmazlık çözümü",
+  "anlam": "Uyuşmazlığın tahkim, sulh, arabuluculuk veya yargı yoluyla çözülmesi."
+ },
+ {
+  "terim": "uyutma",
+  "anlam": "Ceza hukukunda 'failin iradesini devre dışı bırakma' (tıbbi/teknik anlamda da kullanılır)."
+ },
+ {
+  "terim": "ücret",
+  "anlam": "Bir iş karşılığında ödenen bedel."
+ },
+ {
+  "terim": "ücret bordrosu",
+  "anlam": "İşçiye ödenen ücretin ayrıntılarını gösteren belge."
+ },
+ {
+  "terim": "ücretli izin",
+  "anlam": "Çalışanın ücret kesintisi olmadan kullandığı izin."
+ },
+ {
+  "terim": "ücret sözleşmesi",
+  "anlam": "Tarafların ücret ve çalışma koşullarını kararlaştırdığı sözleşme."
+ },
+ {
+  "terim": "üçüncü kişi",
+  "anlam": "Taraflar dışında kalan kişi."
+ },
+ {
+  "terim": "üçüncü kişinin hakları",
+  "anlam": "Sözleşme tarafları dışındaki kişilerin korunması gereken hakları."
+ },
+ {
+  "terim": "üleşme",
+  "anlam": "Paylaştırma; bölüşme."
+ },
+ {
+  "terim": "ümran",
+  "anlam": "Bayındırlık; gelişmişlik (eski metinlerde)."
+ },
+ {
+  "terim": "ümrî hak",
+  "anlam": "Bir kişinin yaşamı süresince devam eden sınırlı aynî hak."
+ },
+ {
+  "terim": "ün",
+  "anlam": "Şöhret; itibar; marka değeri."
+ },
+ {
+  "terim": "ünvan",
+  "anlam": "Kişinin veya şirketin resmi adı."
+ },
+ {
+  "terim": "üst hakkı",
+  "anlam": "Başkasına ait arazi üzerinde yapı yapma veya mevcut yapıyı kullanma hakkı."
+ },
+ {
+  "terim": "üst sınır",
+  "anlam": "En yüksek tutar."
+ },
+ {
+  "terim": "vaat",
+  "anlam": "Söz verme; taahhüt."
+ },
+ {
+  "terim": "vadeli ödeme",
+  "anlam": "Belirli tarihte yapılması kararlaştırılmış ödeme."
+ },
+ {
+  "terim": "vade",
+  "anlam": "Ödemenin veya borcun yerine getirileceği zaman."
+ },
+ {
+  "terim": "vade farkı",
+  "anlam": "Vadeli satışta eklenen bedel farkı."
+ },
+ {
+  "terim": "vasi",
+  "anlam": "Kısıtlıya kanunen atanmış yasal temsilci."
+ },
+ {
+  "terim": "vasiyet",
+  "anlam": "Miras bırakanın ölümden sonra hüküm doğuracak irade açıklaması."
+ },
+ {
+  "terim": "vasiyetname",
+  "anlam": "Vasiyetin yazılı şekli."
+ },
+ {
+  "terim": "vekâlet",
+  "anlam": "Bir kimsenin iradesiyle bir başkasına verilen temsil yetkisi."
+ },
+ {
+  "terim": "vekâlet ücreti",
+  "anlam": "Avukatın emeği karşılığında aldığı ücret."
+ },
+ {
+  "terim": "vekâletname",
+  "anlam": "Temsil yetkisini gösteren belge."
+ },
+ {
+  "terim": "vekil",
+  "anlam": "Temsil yetkisi verilen kişi."
+ },
+ {
+  "terim": "velayet",
+  "anlam": "Çocuğun bakım, eğitim ve temsil yetkisi."
+ },
+ {
+  "terim": "veraset",
+  "anlam": "Miras; murisin malvarlığının mirasçılarına intikali."
+ },
+ {
+  "terim": "veraset ilamı",
+  "anlam": "Mirasçılık belgesi."
+ },
+ {
+  "terim": "vergi",
+  "anlam": "Devlet tarafından kişilerden alınan para yükümlülüğü."
+ },
+ {
+  "terim": "vergi mükellefi",
+  "anlam": "Vergi ödeme yükümlüsü."
+ },
+ {
+  "terim": "vergi tahakkuku",
+  "anlam": "Verginin kesinleşmesi."
+ },
+ {
+  "terim": "vergi ziyaı",
+  "anlam": "Verginin eksik tahakkuku veya hiç ödenmemesi durumu."
+ },
+ {
+  "terim": "vesayet",
+  "anlam": "Kısıtlı kişilerin korunması için kurulan hukuki kurum."
+ },
+ {
+  "terim": "vesayet makamı",
+  "anlam": "Sulh hukuk mahkemesi."
+ },
+ {
+  "terim": "vesika",
+  "anlam": "Belge; doküman (eski kullanım)."
+ },
+ {
+  "terim": "vicahi",
+  "anlam": "Yüzyüze; huzurda."
+ },
+ {
+  "terim": "vicdani kanaat",
+  "anlam": "Hâkimin delilleri değerlendirerek ulaştığı kanaat."
+ },
+ {
+  "terim": "vidanjör",
+  "anlam": "Atık boşaltma aracı (çeşitli idari düzenlemelerde geçer)."
+ },
+ {
+  "terim": "vilayet",
+  "anlam": "İl; idari bölge."
+ },
+ {
+  "terim": "vücut dokunulmazlığı",
+  "anlam": "Kişinin beden bütünlüğü üzerindeki temel hak."
+ },
+ {
+  "terim": "yağma",
+  "anlam": "Cebir veya tehdit ile mal alma suçu."
+ },
+ {
+  "terim": "yahut",
+  "anlam": "Veya; ya da."
+ },
+ {
+  "terim": "yakalama",
+  "anlam": "Kolluğun şüpheli kişiyi özgürlüğünden geçici olarak yoksun bırakması."
+ },
+ {
+  "terim": "yakalama kararı",
+  "anlam": "Mahkeme veya savcılıkça verilen yakalama yetkisi."
+ },
+ {
+  "terim": "yakın akraba",
+  "anlam": "Altsoy, üstsoy, kardeşler gibi yakın hısımlar."
+ },
+ {
+  "terim": "yaklaşık maliyet",
+  "anlam": "İhale mevzuatında işin ön hesap bedeli."
+ },
+ {
+  "terim": "yalan tanıklık",
+  "anlam": "Gerçeğe aykırı tanıklık."
+ },
+ {
+  "terim": "yan delil",
+  "anlam": "Asıl delili destekleyen yardımcı delil."
+ },
+ {
+  "terim": "yanlışlıkla ödeme",
+  "anlam": "Sebepsiz zenginleşme doğuran ödeme."
+ },
+ {
+  "terim": "yansıma",
+  "anlam": "Etkisinin başka alanlara geçmesi; hukuki sonuçların dolaylı etkisi."
+ },
+ {
+  "terim": "yargı",
+  "anlam": "Mahkemeler eliyle uyuşmazlıkların çözülmesi."
+ },
+ {
+  "terim": "yargılama gideri",
+  "anlam": "Dava sürecinde yapılan tüm giderler."
+ },
+ {
+  "terim": "yargılama usulü",
+  "anlam": "Yargılamanın nasıl yürütüleceğine dair kurallar bütünü."
+ },
+ {
+  "terim": "yargıtay",
+  "anlam": "Türkiye'de temyiz incelemesini yapan yüksek mahkeme."
+ },
+ {
+  "terim": "yargı yolu",
+  "anlam": "Uyuşmazlığın hangi yargı kolunda çözüleceği (idari-adli)."
+ },
+ {
+  "terim": "yarı açık cezaevi",
+  "anlam": "Hükümlülerin daha az güvenlikli koşullarda tutulduğu infaz kurumu."
+ },
+ {
+  "terim": "yasak",
+  "anlam": "Bir davranışın hukuk düzenince yasaklanması."
+ },
+ {
+  "terim": "yasal temsilci",
+  "anlam": "Kanun gereği temsil yetkisine sahip kişi."
+ },
+ {
+  "terim": "yasal süre",
+  "anlam": "Kanunda belirlenmiş süre."
+ },
+ {
+  "terim": "yasal dayanak",
+  "anlam": "İşlem veya talebin bağlı olduğu kanuni temel."
+ },
+ {
+  "terim": "yasa koyucu",
+  "anlam": "Parlamento; TBMM."
+ },
+ {
+  "terim": "yasa yolları",
+  "anlam": "Istinaf ve temyiz gibi kanun yolları."
+ },
+ {
+  "terim": "yazılı delil",
+  "anlam": "Belge ile ispat zorunluluğu olan durumlarda kullanılan delil."
+ },
+ {
+  "terim": "yazılı yargılama",
+  "anlam": "Daha çok dilekçeler üzerinden yürütülen yargılama usulü."
+ },
+ {
+  "terim": "yediemin",
+  "anlam": "Eşyanın güvenilir bir kişiye emanet edilmesi."
+ },
+ {
+  "terim": "yeniden yargılama",
+  "anlam": "Kesin hükme rağmen belirli şartlarla davanın yeniden görülmesi."
+ },
+ {
+  "terim": "yerleşim yeri (ikametgah)",
+  "anlam": "Bir kimsenin sürekli kalma niyetiyle oturduğu yer."
+ },
+ {
+  "terim": "yerine getirme",
+  "anlam": "İfa; edimin gerçekleştirilmesi."
+ },
+ {
+  "terim": "yeşil alan",
+  "anlam": "Park, bahçe gibi kamusal açık alan."
+ },
+ {
+  "terim": "yetki",
+  "anlam": "Belirli bir konuda işlem yapabilme gücü."
+ },
+ {
+  "terim": "yetki belgesi",
+  "anlam": "Kişiye yetki verildiğini gösteren resmî belge."
+ },
+ {
+  "terim": "yetkisizlik kararı",
+  "anlam": "Mahkemenin görevli veya yetkili olmadığına dair kararı."
+ },
+ {
+  "terim": "yetkisiz temsil",
+  "anlam": "Temsil yetkisi olmadan başkası adına işlem yapılması."
+ },
+ {
+  "terim": "yıpranma payı",
+  "anlam": "Bazı mesleklerde erken emeklilik avantajı sağlayan ek süre."
+ },
+ {
+  "terim": "yığma yapı",
+  "anlam": "Taşıyıcı duvarlarla inşa edilen yapı türü."
+ },
+ {
+  "terim": "zabıta",
+  "anlam": "Belediye kolluk birimi."
+ },
+ {
+  "terim": "zabt",
+  "anlam": "Bir eşyanın devletçe alıkonulması."
+ },
+ {
+  "terim": "zahir",
+  "anlam": "Açık; görünen; belirli."
+ },
+ {
+  "terim": "zahiri karine",
+  "anlam": "İlk bakışta doğruluğu kabul edilen karine."
+ },
+ {
+  "terim": "zaman aşımı",
+  "anlam": "Sürenin geçmesiyle hak arama imkânının kalkması."
+ },
+ {
+  "terim": "zaman aşımı süresi",
+  "anlam": "Hak veya dava süresinin biteceği zaman aralığı."
+ },
+ {
+  "terim": "zamanaşımı def'i",
+  "anlam": "Davalının zamanaşımı nedeniyle borcu reddetmesi."
+ },
+ {
+  "terim": "zamanaşımı kesilmesi",
+  "anlam": "Belirli işlemle zamanaşımının sıfırdan başlaması."
+ },
+ {
+  "terim": "zamanaşımı durması",
+  "anlam": "Belirli sebeplerle sürenin işlememesidir."
+ },
+ {
+  "terim": "zarar",
+  "anlam": "Hak ve menfaatlerde azalma; kayıp."
+ },
+ {
+  "terim": "zararın giderilmesi",
+  "anlam": "Tazminatla zararın karşılanması."
+ },
+ {
+  "terim": "zaruret",
+  "anlam": "Zorunluluk hâli."
+ },
+ {
+  "terim": "zayi",
+  "anlam": "Kayıp; yok olma."
+ },
+ {
+  "terim": "zilyet",
+  "anlam": "Bir şey üzerinde fiili hakimiyet sahibi kişi."
+ },
+ {
+  "terim": "zilyetlik",
+  "anlam": "Bir eşya üzerinde fiili hakimiyet."
+ },
+ {
+  "terim": "zilyetlik devri",
+  "anlam": "Fiili hâkimiyetin başkasına geçirilmesi."
+ },
+ {
+  "terim": "zira",
+  "anlam": "Çünkü; zira."
+ },
+ {
+  "terim": "ziraat",
+  "anlam": "Tarım; ekim-dikim faaliyetleri."
+ },
+ {
+  "terim": "zımni",
+  "anlam": "Üstü kapalı; örtülü."
+ },
+ {
+  "terim": "zımni kabul",
+  "anlam": "Açıkça karşı çıkılmadığı için kabul sayılan durum."
+ },
+ {
+  "terim": "zımni ret",
+  "anlam": "İşleme karşı yanıt verilmemesi hâlinde ret anlamı doğması."
+ },
+ {
+  "terim": "zincirleme suç",
+  "anlam": "Aynı suçun değişik zamanlarda birden fazla işlenmesi."
+ },
+ {
+  "terim": "ziraî taşınmaz",
+  "anlam": "Tarım amacıyla kullanılan taşınmaz."
+ },
+ {
+  "terim": "ziyaret hakkı",
+  "anlam": "Çocuğu görme hakkı; kişisel ilişki kurma hakkı."
+ },
+ {
+  "terim": "zorunlu sigorta",
+  "anlam": "Kanunen yapılması zorunlu sigorta."
+ },
+ {
+  "terim": "zorunlu müdafi",
+  "anlam": "Savunma hakkı için mahkemece görevlendirilen avukat."
+ },
+ {
+  "terim": "zuhul",
+  "anlam": "Dikkatsizlik; yanılma."
+ },
+ {
+  "terim": "zuhur",
+  "anlam": "Ortaya çıkma; meydana gelme."
+ },
+ {
+  "terim": "zürriyet",
+  "anlam": "Soy; nesil."
+ }
+]

@@ -260,3 +260,27 @@ content:
         label: Metin
         type: rich-text
         description: Tablo, başlık, liste ve bağlantı ekleyebilirsin. Kaynak gösterilen istatistiğin açık erişim bağlantısını ekle.
+
+  # Hukuk Sözlüğü (/sozluk/): buraya eklenen terimler hazır sözlüklerle (src/data/sozluk/*.json) birlikte listelenir.
+  # Aynı adlı hazır tanımların yerine geçer. Birleştirme: src/lib/sozluk.ts.
+  - name: sozluk
+    label: Hukuk Sözlüğü
+    type: collection
+    path: src/content/sozluk
+    filename:
+      template: '{primary}.md'
+      field: create
+    view:
+      fields: [terim]
+      primary: terim
+      sort: [terim]
+    fields:
+      - name: terim
+        label: Terim
+        type: string
+        required: true
+        description: Sözlükte göründüğü gibi yaz, ör. *Hassas terazi*. Hazır sözlüklerde aynı adla bir terim varsa sizin tanımınız onun yerine geçer.
+      - name: body
+        label: Tanım
+        type: rich-text
+        description: Terimin anlamı. Kalın, liste ve bağlantı (ör. karar bağlantısı) ekleyebilirsin.
