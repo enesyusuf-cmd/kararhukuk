@@ -14,12 +14,15 @@ type Props = Omit<CollectionEntry<'blog'>['data'], 'pubDate' | 'taslak'> & {
 	pubDate?: Date;
 	basliklar?: MarkdownHeading[];
 	kararlar?: Karar[];
+	ust?: { href: string; ad: string }; // kategori yerine konum satırında görünecek üst sayfa
 };
 
-const { title, description, pubDate, updatedDate, kunye, kategori, basliklar = [], kararlar = [] } = Astro.props;
+const { title, description, pubDate, updatedDate, kunye, kategori, basliklar = [], kararlar = [], ust } = Astro.props;
 const incelenen = kararlar.filter((k) => k.incelenen);
 const atif = kararlar.filter((k) => !k.incelenen);
-const crumbs = kategori
+const crumbs = ust
+	? [ust, { ad: title }]
+	: kategori
 	? [{ href: `/kategori/${kategori}/`, ad: kategoriAdi(kategori) }, { ad: title }]
 	: [{ ad: title }];
 ---

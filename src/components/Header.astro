@@ -11,6 +11,7 @@ const yazilarAktif = path.startsWith('/yazilar') || path.startsWith('/blog') || 
 			<a class="site-title" href="/">{SITE_TITLE}</a>
 			<a class="yazar" href="/hakkimda/" aria-current={path.startsWith('/hakkimda') ? 'page' : undefined}>Av. Enes Yusuf Şahin</a>
 		</div>
+		<div class="menu">
 		<div class="links">
 			<a class="item" href="/yazilar/" aria-current={yazilarAktif ? 'page' : undefined}>Yazılar</a>
 			<a class="item" href="/hakkinda/" aria-current={path.startsWith('/hakkinda') ? 'page' : undefined}>Site Hakkında</a>
@@ -18,6 +19,8 @@ const yazilarAktif = path.startsWith('/yazilar') || path.startsWith('/blog') || 
 				<svg class="ay" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></svg>
 				<svg class="gunes" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" /></g></svg>
 			</button>
+		</div>
+		<a class="item istatistik" href="/istatistikler/" aria-current={path.startsWith('/istatistikler') ? 'page' : undefined}>İstatistikler</a>
 		</div>
 	</nav>
 </header>
@@ -89,11 +92,19 @@ const yazilarAktif = path.startsWith('/yazilar') || path.startsWith('/blog') || 
 		color: var(--nav-fg);
 		text-decoration: none;
 	}
-	.links {
+	.menu {
 		display: flex;
+		flex-direction: column;
 		gap: 0.5rem;
 		box-sizing: border-box;
 		width: var(--serh-genislik);
+	}
+	.links {
+		display: flex;
+		gap: 0.5rem;
+	}
+	.istatistik {
+		justify-content: center;
 	}
 	.links a.item {
 		flex: 1;
@@ -187,7 +198,7 @@ const yazilarAktif = path.startsWith('/yazilar') || path.startsWith('/blog') || 
 			flex-wrap: wrap;
 			row-gap: 0.25rem;
 		}
-		.links {
+		.menu {
 			width: 100%;
 		}
 	}

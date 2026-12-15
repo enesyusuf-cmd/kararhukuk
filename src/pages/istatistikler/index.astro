@@ -1,0 +1,166 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+import Header from '../../components/Header.astro';
+import Hero from '../../components/Hero.astro';
+import { TURLER, istatistikler, turAdi } from '../../lib/istatistik';
+
+const kayitlar = await istatistikler();
+const secenekler = [
+	{ slug: 'tumu', ad: 'Tümü', sayi: kayitlar.length },
+	...TURLER.map((t) => ({ ...t, sayi: kayitlar.filter((k) => k.data.tur === t.slug).length })),
+];
+---
+
+<!doctype html>
+<html lang="tr">
+	<head>
+		<BaseHead title="İstatistikler" description="Adalet Bakanlığı adli istatistikleri ve değerlendirme yazıları" />
+	</head>
+	<body>
+		<Header />
+		<Hero
+			title="İstatistikler"
+			subtitle="Adalet Bakanlığı adli istatistikleri ve değerlendirme yazıları."
+			crumbs={[{ ad: 'İstatistikler' }]}
+		/>
+		<main class="wide">
+			<div class="suzgec" role="group" aria-label="Türe göre süz">
+				{secenekler.map((s, i) => (
+					<button type="button" data-tur={s.slug} aria-pressed={i === 0 ? 'true' : 'false'}>
+						{s.ad}
+						{s.sayi > 0 && <span class="sayi">{s.sayi}</span>}
+					</button>
+				))}
+			</div>
+			{kayitlar.length === 0 ? (
+				<div class="bos">
+					<p class="bos-baslik">Henüz içerik eklenmedi</p>
+					<p>Adalet Bakanlığı istatistikleri ve değerlendirme yazıları eklendikçe burada görünecek.</p>
+				</div>
+			) : (
+				<>
+					<p class="bos tur-bos" hidden>Bu türde henüz içerik yok.</p>
+					<ol class="liste">
+						{kayitlar.map((k) => (
+							<li data-tur={k.data.tur}>
+								<a href={`/istatistikler/${k.id}/`}>
+									<span class="meta">
+										{turAdi(k.data.tur)} · <FormattedDate date={k.data.pubDate} />
+									</span>
+									<span class="baslik">{k.data.baslik}</span>
+									<span class="ozet">{k.data.description}</span>
+								</a>
+							</li>
+						))}
+					</ol>
+				</>
+			)}
+		</main>
+		<Footer />
+		<script>
+			const dugmeler = document.querySelectorAll<HTMLButtonElement>('.suzgec button');
+			const satirlar = document.querySelectorAll<HTMLElement>('.liste li');
+			const bos = document.querySelector<HTMLElement>('.tur-bos');
+			dugmeler.forEach((d) =>
+				d.addEventListener('click', () => {
+					const tur = d.dataset.tur;
+					dugmeler.forEach((x) => x.setAttribute('aria-pressed', String(x === d)));
+					let gorunen = 0;
+					satirlar.forEach((s) => {
+						const goster = tur === 'tumu' || s.dataset.tur === tur;
+						s.hidden = !goster;
+						if (goster) gorunen++;
+					});
+					if (bos) bos.hidden = gorunen > 0 || satirlar.length === 0;
+				}),
+			);
+		</script>
+	</body>
+</html>
+
+<style>
+	main {
+		padding-top: 2rem;
+	}
+	.suzgec {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin-bottom: 2rem;
+	}
+	.suzgec button {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		min-height: 44px;
+		padding: 0 1rem;
+		border: 1px solid var(--separator);
+		border-radius: 999px;
+		background: var(--bg-2);
+		color: var(--label);
+		font: inherit;
+		font-size: 1.05rem;
+		cursor: pointer;
+	}
+	.suzgec button[aria-pressed='true'] {
+		border-color: var(--label);
+		background: var(--label);
+		color: var(--bg);
+		font-weight: 600;
+	}
+	.sayi {
+		opacity: 0.7;
+	}
+	.bos {
+		padding: 4rem 1.5rem;
+		border: 1px dashed var(--separator);
+		border-radius: 20px;
+		text-align: center;
+		color: var(--label-2);
+		font-size: 1.15rem;
+	}
+	.bos p {
+		margin: 0;
+	}
+	.bos-baslik {
+		margin-bottom: 0.5rem !important;
+		font-size: 1.6rem;
+		font-weight: 600;
+		color: var(--label);
+	}
+	.liste {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		border-top: 1px solid var(--separator);
+	}
+	.liste li {
+		border-bottom: 1px solid var(--separator);
+	}
+	.liste a {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		padding: 1.5rem 0.25rem;
+		color: var(--label);
+		text-decoration: none;
+	}
+	.meta {
+		font-size: 1rem;
+		color: var(--label-2);
+	}
+	.baslik {
+		max-width: 60rem;
+		font-size: 1.5rem;
+		line-height: 1.3;
+		font-weight: 600;
+	}
+	.ozet {
+		max-width: 52rem;
+		font-size: 1.15rem;
+		line-height: 1.55;
+		color: var(--label-2);
+	}
+</style>

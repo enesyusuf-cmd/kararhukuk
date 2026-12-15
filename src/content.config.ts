@@ -83,4 +83,23 @@ const serh = defineCollection({
 	}),
 });
 
-export const collections = { blog, serh };
+// Kanunların genel gerekçesi: src/content/genel-gerekce/tck.md ve cmk.md; metin dosyanın gövdesidir.
+const genelGerekce = defineCollection({
+	loader: glob({ base: './src/content/genel-gerekce', pattern: '{tck,cmk}.md' }),
+	schema: z.object({ kaynak: metin }),
+});
+
+// İstatistikler: Adalet Bakanlığı istatistikleri ve değerlendirme yazıları (src/content/istatistikler/*.md).
+const istatistik = defineCollection({
+	loader: glob({ base: './src/content/istatistikler', pattern: '**/*.md' }),
+	schema: z.object({
+		baslik: z.string(),
+		description: z.string(),
+		pubDate: z.coerce.date(),
+		updatedDate: z.preprocess(bos, z.coerce.date().optional()),
+		tur: z.preprocess(bos, z.enum(['istatistik', 'degerlendirme']).default('istatistik')),
+		taslak: z.preprocess(bos, z.boolean().default(false)),
+	}),
+});
+
+export const collections = { blog, serh, genelGerekce, istatistik };

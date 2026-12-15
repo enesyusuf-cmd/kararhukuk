@@ -185,3 +185,78 @@ content:
       fields: [madde]
       primary: madde
     fields: *serh-alanlari
+
+  # Kanunların genel gerekçesi: TCK ve CMK şerhi sayfalarındaki "Genel gerekçe" düğmesinin açtığı sayfa.
+  - name: tck-genel-gerekce
+    label: TCK Genel Gerekçe
+    type: file
+    path: src/content/genel-gerekce/tck.md
+    fields: &genel-gerekce-alanlari
+      - name: kaynak
+        label: Kaynak
+        type: string
+        description: İsteğe bağlı; metnin alındığı açık erişimli kaynak (ör. TBMM sıra sayısı). Sayfanın altında görünür.
+      - name: body
+        label: Genel gerekçe
+        type: rich-text
+        description: Kanunun genel gerekçesinin tam metni. Boşsa sayfada "henüz eklenmedi" yazar.
+  - name: cmk-genel-gerekce
+    label: CMK Genel Gerekçe
+    type: file
+    path: src/content/genel-gerekce/cmk.md
+    fields: *genel-gerekce-alanlari
+
+  # İstatistikler sayfası: Adalet Bakanlığı istatistikleri ve değerlendirme yazıları (/istatistikler/).
+  - name: istatistikler
+    label: İstatistikler
+    type: collection
+    path: src/content/istatistikler
+    filename:
+      template: '{primary}.md'
+      field: create
+    view:
+      fields: [baslik, tur, pubDate, taslak]
+      primary: baslik
+      sort: [pubDate, baslik]
+      default:
+        sort: pubDate
+        order: desc
+    fields:
+      - name: baslik
+        label: Başlık
+        type: string
+        required: true
+      - name: tur
+        label: Tür
+        type: select
+        default: istatistik
+        options:
+          values:
+            - { value: istatistik, label: İstatistik }
+            - { value: degerlendirme, label: Değerlendirme }
+      - name: description
+        label: Kısa özet
+        type: text
+        required: true
+        description: Listede başlığın altında görünen tek cümle.
+      - name: pubDate
+        label: Yayın tarihi
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: updatedDate
+        label: Güncelleme tarihi
+        type: date
+        default: ""
+        options:
+          format: yyyy-MM-dd
+      - name: taslak
+        label: Taslak
+        type: boolean
+        default: true
+        description: İşaretliyken sitede görünmez. Yayına almak için işareti kaldır.
+      - name: body
+        label: Metin
+        type: rich-text
+        description: Tablo, başlık, liste ve bağlantı ekleyebilirsin. Kaynak gösterilen istatistiğin açık erişim bağlantısını ekle.

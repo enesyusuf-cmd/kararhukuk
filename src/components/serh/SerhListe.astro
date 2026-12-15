@@ -24,7 +24,10 @@ const baslik = `${k.kisa} Şerhi`;
 		<main class="wide serh">
 			<div class="ozet">
 				<p class="not">{k.kisa} şerhi devam eden bir projenin ürünüdür.</p>
-				<button type="button" class="hepsi" data-acik="0">Tümünü aç</button>
+				<div class="dugmeler">
+					<a class="genel" href={`${k.yol}/genel-gerekce/`}>Genel gerekçe</a>
+					<button type="button" class="hepsi" data-acik="0">Tümünü aç</button>
+				</div>
 			</div>
 			{k.g.map((g, gi) =>
 				g.m.length === 0 ? (
@@ -85,6 +88,23 @@ const baslik = `${k.kisa} Şerhi`;
 	}
 	.ozet .not {
 		font-style: italic;
+	}
+	.dugmeler {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+	.genel {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		padding: 0 1.1rem;
+		border: 1px solid var(--label);
+		border-radius: 10px;
+		background: var(--label);
+		color: var(--bg);
+		font-weight: 600;
+		text-decoration: none;
 	}
 	.hepsi {
 		min-height: 44px;

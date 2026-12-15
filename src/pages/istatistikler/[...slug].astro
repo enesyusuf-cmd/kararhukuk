@@ -1,0 +1,24 @@
+---
+import { type CollectionEntry, render } from 'astro:content';
+import BlogPost from '../../layouts/BlogPost.astro';
+import { istatistikler } from '../../lib/istatistik';
+
+export async function getStaticPaths() {
+	return (await istatistikler()).map((k) => ({ params: { slug: k.id }, props: k }));
+}
+type Props = CollectionEntry<'istatistik'>;
+
+const k = Astro.props;
+const { Content, headings } = await render(k);
+---
+
+<BlogPost
+	title={k.data.baslik}
+	description={k.data.description}
+	pubDate={k.data.pubDate}
+	updatedDate={k.data.updatedDate}
+	ust={{ href: '/istatistikler/', ad: 'İstatistikler' }}
+	basliklar={headings.filter((h) => h.depth <= 3)}
+>
+	<Content />
+</BlogPost>

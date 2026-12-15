@@ -1,0 +1,99 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseHead from '../BaseHead.astro';
+import Footer from '../Footer.astro';
+import Header from '../Header.astro';
+import Hero from '../Hero.astro';
+import { KANUNLAR } from '../../lib/serh';
+
+interface Props {
+	kod: 'tck' | 'cmk';
+}
+const kod = Astro.props.kod;
+const k = KANUNLAR[kod];
+const NO = { tck: '5237', cmk: '5271' }[kod];
+const serhAdi = `${k.kisa} Şerhi`;
+// Metin panelde "Genel gerekçe" bölümünden girilir: src/content/genel-gerekce/<kod>.md (gövde).
+const kayit = await getEntry('genelGerekce', kod);
+const Metin = kayit?.body?.trim() ? (await render(kayit)).Content : undefined;
+const kaynak = kayit?.data.kaynak;
+---
+
+<!doctype html>
+<html lang="tr">
+	<head>
+		<BaseHead title={`${k.kisa} Genel Gerekçe`} description={`${NO} sayılı ${k.ad} genel gerekçesi`} />
+	</head>
+	<body>
+		<Header />
+		<Hero title="Genel Gerekçe" subtitle={`${NO} sayılı ${k.ad}`} crumbs={[{ href: `${k.yol}/`, ad: serhAdi }, { ad: 'Genel gerekçe' }]} />
+		<main class="gerekce">
+			<section class="kart" aria-labelledby="genel-gerekce">
+				<h2 id="genel-gerekce">Kanunun genel gerekçesi</h2>
+				{Metin ? (
+					<div class="prose"><Metin /></div>
+				) : (
+					<p class="bos">Genel gerekçenin metni henüz eklenmedi.</p>
+				)}
+				{kaynak && <p class="kaynak">Kaynak: {kaynak}</p>}
+			</section>
+			<nav class="gezinti" aria-label="Gezinme">
+				<a href={`${k.yol}/`}>Tüm maddeler</a>
+			</nav>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.gerekce {
+		max-width: 52rem;
+		margin: 0 auto;
+		padding: 2.5rem 1.25rem 3rem;
+	}
+	.kart {
+		padding: 1.75rem 2rem;
+		border: 1px solid var(--separator);
+		border-radius: 16px;
+		background: var(--bg-2);
+	}
+	.kart h2 {
+		margin: 0 0 1rem;
+		font-size: 0.95rem;
+		font-weight: 400;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+		color: var(--label-2);
+	}
+	.bos,
+	.kaynak {
+		margin: 0;
+		font-size: 1.1rem;
+		color: var(--label-2);
+	}
+	.kaynak {
+		margin-top: 1.25rem;
+		font-size: 0.95rem;
+	}
+	.gezinti {
+		display: flex;
+		justify-content: center;
+		margin-top: 2rem;
+	}
+	.gezinti a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		padding: 0 1.1rem;
+		border-radius: 10px;
+		background: var(--label);
+		color: var(--bg);
+		font-weight: 600;
+		text-decoration: none;
+	}
+	@media (max-width: 640px) {
+		.kart {
+			padding: 1.25rem 1.1rem;
+		}
+	}
+</style>
