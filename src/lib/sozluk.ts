@@ -13,22 +13,36 @@ export interface Madde {
 const kucuk = (s: string) => s.toLocaleLowerCase('tr');
 const harfi = (terim: string) => terim.charAt(0).toLocaleUpperCase('tr');
 
+// Gerçek kısaltmalar büyük harf kalır; diğer her kelime "İlk harfi büyük, kalanı küçük" yazılır.
+const KISALTMALAR = new Set(['BAM', 'DYS', 'HAGB', 'KHK', 'NDA']);
+// Kelime başı: metnin başı, boşluk, "(", "/" ya da "." sonrası. Tire ve kesmeden sonrası kelimenin devamıdır ("Adem-i İfâ", "Def'i").
+export const basHarfleriBuyut = (terim: string) =>
+	terim
+		.replace(/\s+/g, ' ')
+		.trim()
+		.replace(/(^|[\s(/.])([\p{L}][^\s(/.]*)/gu, (_, once: string, kelime: string) =>
+			KISALTMALAR.has(kelime) ? once + kelime : once + kelime.charAt(0).toLocaleUpperCase('tr') + kelime.slice(1).toLocaleLowerCase('tr'),
+		);
+
 // Hazır sözlükler + panelden eklenenler. Panelden eklenen terim aynı adlı hazır tanımların yerine geçer;
 // hazır sözlüklerde birebir aynı terim-tanım çifti bir kez görünür, aynı terimin farklı tanımları ayrı kalır.
 export async function sozlukTerimleri() {
 	const kayitlar = await getCollection('sozluk');
-	const bizim = new Set(kayitlar.map((k) => kucuk(k.data.terim)));
+	const bizim = new Set(kayitlar.map((k) => kucuk(basHarfleriBuyut(k.data.terim))));
 	const gorulen = new Set<string>();
 	const maddeler: Madde[] = [];
 	for (const { terim: t, anlam: a } of [...adalet, ...aco, ...basalan]) {
-		const terim = t.trim();
+		const terim = basHarfleriBuyut(t);
 		const anlam = a.trim();
 		const anahtar = kucuk(terim) + '\u0000' + kucuk(anlam).replace(/\.$/, '').replace(/\s+/g, ' ');
 		if (!terim || !anlam || bizim.has(kucuk(terim)) || gorulen.has(anahtar)) continue;
 		gorulen.add(anahtar);
 		maddeler.push({ terim, anlam, harf: harfi(terim) });
 	}
-	for (const kayit of kayitlar) maddeler.push({ terim: kayit.data.terim, harf: harfi(kayit.data.terim), kayit });
+	for (const kayit of kayitlar) {
+		const terim = basHarfleriBuyut(kayit.data.terim);
+		maddeler.push({ terim, harf: harfi(terim), kayit });
+	}
 	maddeler.sort((x, y) => x.terim.localeCompare(y.terim, 'tr'));
 
 	// Her adres (slug) bir sayfa: aynı terimin farklı tanımları ve yazımları ("Âdet", "Adet") tek sayfada toplanır.
@@ -69,5 +83,7 @@ export const terimSlug = (terim: string) =>
 		.replace(/^-+|-+$/g, '');
 
 // Kendi kendini sınar: adres kuralı değişirse yazılardaki bağlantılar kırılır.
+if (basHarfleriBuyut('ADEM-İ iFA  def\'i (iik) c.SAVCISI HAGB') !== "Adem-i İfa Def'i (İik) C.Savcısı HAGB")
+	throw new Error('basHarfleriBuyut beklenen yazımı üretmiyor');
 if (terimSlug('Hassas terazi') !== 'hassas-terazi' || terimSlug('Âdet-i  Şüpheli (İİK 143)') !== 'adet-i-supheli-iik-143')
 	throw new Error('terimSlug beklenen adresi üretmiyor');
