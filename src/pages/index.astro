@@ -39,7 +39,7 @@ const alanlar = KATEGORILER.map((k) => ({
 									<p class="meta">
 										{y.data.kategori ? kategoriAdi(y.data.kategori) : 'Genel'} · <FormattedDate date={y.data.pubDate} />
 									</p>
-									<h3>{y.data.title}</h3>
+									<h3>{y.data.baslik ?? y.data.title}</h3>
 									<p class="ozet">{y.data.description}</p>
 									<span class="devam">Okumaya devam et<span aria-hidden="true">→</span></span>
 								</a>
