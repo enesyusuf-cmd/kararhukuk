@@ -10,7 +10,7 @@ import { KATEGORILER, SITE_DESCRIPTION, SITE_TITLE, kategoriAdi } from '../const
 const posts = (await getCollection('blog', ({ data }) => !data.taslak)).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
-const son = posts[0];
+const sonYazilar = posts.slice(0, 4);
 const alanlar = KATEGORILER.map((k) => ({
 	...k,
 	sayi: posts.filter((p) => p.data.kategori === k.slug).length,
@@ -29,17 +29,23 @@ const alanlar = KATEGORILER.map((k) => ({
 			subtitle={SITE_DESCRIPTION}
 		/>
 		<main class="wide">
-			{son && (
-				<section class="blok" aria-labelledby="son-yazi" data-reveal>
-					<h2 id="son-yazi">Son yazı</h2>
-					<article class="one-cikan">
-						<p class="meta">
-							{son.data.kategori ? kategoriAdi(son.data.kategori) : 'Genel'} · <FormattedDate date={son.data.pubDate} />
-						</p>
-						<h3>{son.data.title}</h3>
-						<p class="ozet">{son.data.description}</p>
-						<a class="devam" href={`/blog/${son.id}/`}>Okumaya devam et<span aria-hidden="true">→</span></a>
-					</article>
+			{sonYazilar.length > 0 && (
+				<section class="blok" aria-labelledby="son-yazilar" data-reveal>
+					<h2 id="son-yazilar">Son yazılar</h2>
+					<ul class="son-liste">
+						{sonYazilar.map((y) => (
+							<li>
+								<a class="kart" href={`/blog/${y.id}/`}>
+									<p class="meta">
+										{y.data.kategori ? kategoriAdi(y.data.kategori) : 'Genel'} · <FormattedDate date={y.data.pubDate} />
+									</p>
+									<h3>{y.data.title}</h3>
+									<p class="ozet">{y.data.description}</p>
+									<span class="devam">Okumaya devam et<span aria-hidden="true">→</span></span>
+								</a>
+							</li>
+						))}
+					</ul>
 				</section>
 			)}
 			<section class="blok" aria-labelledby="alanlar" data-reveal>
@@ -88,27 +94,47 @@ const alanlar = KATEGORILER.map((k) => ({
 		height: 1px;
 		background: currentColor;
 	}
-	.one-cikan {
-		padding: 2.25rem 2.5rem;
+	.son-liste {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.kart {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		height: 100%;
+		padding: 1.75rem 2rem;
 		border: 1px solid var(--separator);
 		border-radius: 20px;
 		background: var(--bg-2);
+		color: var(--label);
+		text-decoration: none;
+		transition:
+			border-color 0.2s ease,
+			transform 0.2s ease;
+	}
+	.kart:hover {
+		border-color: var(--label-2);
+		transform: translateY(-2px);
 	}
 	.meta {
-		margin: 0 0 0.75rem;
+		margin: 0 0 0.6rem;
 		font-size: 1.05rem;
 		color: var(--label-2);
 	}
-	.one-cikan h3 {
-		max-width: 60rem;
-		margin: 0 0 1rem;
-		font-size: clamp(1.6rem, 3vw, 2.25rem);
-		line-height: 1.2;
+	.kart h3 {
+		margin: 0 0 0.75rem;
+		font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+		line-height: 1.25;
 	}
 	.ozet {
-		max-width: 46rem;
-		margin: 0 0 1.5rem;
-		font-size: 1.3rem;
+		flex: 1;
+		margin: 0 0 1.25rem;
+		font-size: 1.15rem;
 		color: var(--label-2);
 	}
 	.devam {
@@ -116,12 +142,9 @@ const alanlar = KATEGORILER.map((k) => ({
 		align-items: center;
 		gap: 0.5rem;
 		min-height: 44px;
-		padding: 0 1.25rem;
-		border-radius: 10px;
-		background: var(--label);
-		color: var(--bg);
 		font-weight: 600;
-		text-decoration: none;
+		text-decoration: underline 1px;
+		text-underline-offset: 0.2em;
 	}
 	.alanlar {
 		display: grid;
@@ -180,12 +203,14 @@ const alanlar = KATEGORILER.map((k) => ({
 		color: var(--label);
 		text-underline-offset: 0.2em;
 	}
-	@media (max-width: 640px) {
-		.one-cikan {
-			padding: 1.5rem 1.25rem;
+	@media (max-width: 720px) {
+		.son-liste {
+			grid-template-columns: 1fr;
 		}
-		.ozet {
-			font-size: 1.15rem;
+	}
+	@media (max-width: 640px) {
+		.kart {
+			padding: 1.5rem 1.25rem;
 		}
 	}
 </style>
