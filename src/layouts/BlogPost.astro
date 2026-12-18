@@ -28,7 +28,11 @@ const crumbs = ust
 
 <html lang="tr">
 	<head>
-		<BaseHead title={title} description={description} />
+		<BaseHead
+			title={title}
+			description={description}
+			makale={pubDate ? { yayin: pubDate, guncelleme: updatedDate, bolum: kategori ? kategoriAdi(kategori) : undefined } : undefined}
+		/>
 	</head>
 	<body>
 		<Header />
