@@ -1,6 +1,5 @@
 ---
 import BaseHead from '../BaseHead.astro';
-import Footer from '../Footer.astro';
 import Header from '../Header.astro';
 import Hero from '../Hero.astro';
 import { KANUNLAR, maddeSlug } from '../../lib/serh';
@@ -55,7 +54,6 @@ const baslik = `${k.kisa} Şerhi`;
 				),
 			)}
 		</main>
-		<Footer />
 		<script>
 			const btn = document.querySelector<HTMLButtonElement>('.hepsi')!;
 			btn.addEventListener('click', () => {

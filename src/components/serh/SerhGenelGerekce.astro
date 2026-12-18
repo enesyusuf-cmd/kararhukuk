@@ -1,7 +1,6 @@
 ---
 import { getEntry, render } from 'astro:content';
 import BaseHead from '../BaseHead.astro';
-import Footer from '../Footer.astro';
 import Header from '../Header.astro';
 import Hero from '../Hero.astro';
 import { KANUNLAR } from '../../lib/serh';
@@ -41,7 +40,6 @@ const kaynak = kayit?.data.kaynak;
 				<a href={`${k.yol}/`}>Tüm maddeler</a>
 			</nav>
 		</main>
-		<Footer />
 	</body>
 </html>
 

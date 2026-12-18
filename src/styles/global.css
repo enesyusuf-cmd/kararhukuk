@@ -209,3 +209,10 @@ img {
 		transform: none;
 	}
 }
+
+/* Alt bilgi kaldırıldı; sayfaların sonunda boşluk kalsın */
+body::after {
+	content: "";
+	display: block;
+	height: 4rem;
+}

@@ -1,6 +1,5 @@
 ---
 import BaseHead from '../BaseHead.astro';
-import Footer from '../Footer.astro';
 import Header from '../Header.astro';
 import Hero from '../Hero.astro';
 import { render } from 'astro:content';
@@ -97,7 +96,6 @@ const kararlar = kayit?.data.kararlar ?? [];
 				{sonraki ? <a href={href(sonraki)}>{sonraki.n}&nbsp;<span aria-hidden="true">→</span></a> : <span />}
 			</nav>
 		</main>
-		<Footer />
 	</body>
 </html>
 
