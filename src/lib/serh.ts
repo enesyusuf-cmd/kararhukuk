@@ -56,3 +56,45 @@ export async function serhKayitlari(kod: 'tck' | 'cmk') {
 	}
 	return harita;
 }
+
+// Madde metnindeki değişiklik notları: "(Değişik: 21/2/2014-6526/4 md.)", "(Ek fıkra: ...)", "(Mülga: ...)"
+// ve "¶" ile başlayan dipnotlar. Notlar metinden aynen alınır; tarih içermeyen parantezler not sayılmaz.
+const NOT = /\(((?:Başlığı ile Birlikte |Yeniden )?(?:Değişik|Ek|Mülga|İptal|Düzenleme|Anayasa Mahkemesinin)[^()]*(?:\([^()]*\)[^()]*)*)\)/g;
+const TARIHLI = /\d{1,2}\/\d{1,2}\/\d{4}/;
+
+export function degisiklikNotlari(m: Madde) {
+	const notlar: { yer: string; metin: string }[] = [];
+	let fikra = '';
+	for (const p of m.p) {
+		if (p.startsWith('¶')) {
+			notlar.push({ yer: 'Dipnot', metin: p.slice(1).trim() });
+			continue;
+		}
+		const govde = p.replace(/^\s*(?:Geçici |Ek )?Madde [^-–]+[-–]\s*/, '');
+		const f = govde.match(/^\((\d+)\)/);
+		if (f) fikra = f[1];
+		const bent = govde.match(/^([a-zçğıöşü]{1,2})\)\s/);
+		const yer = bent ? `${fikra ? `${fikra}. fıkra ` : ''}(${bent[1]}) bendi` : fikra ? `${fikra}. fıkra` : 'Madde';
+		for (const n of p.matchAll(NOT)) if (TARIHLI.test(n[1])) notlar.push({ yer, metin: n[1].replace(/\s+/g, ' ').trim() });
+	}
+	return notlar;
+}
+
+// Metin durumu: bütün fıkralar "(Mülga ...)" / "(İptal ...)" notundan ibaretse mülga; not varsa değiştirilmiş.
+export function metinDurumu(m: Madde): 'Mülga' | 'Yürürlükte, değiştirilmiş' | 'Yürürlükte' {
+	const govdeler = m.p.filter((p) => !p.startsWith('¶'));
+	const bos = govdeler.every((p) =>
+		!p
+			.replace(NOT, '')
+			.replace(/^\s*(?:Geçici |Ek )?Madde [^-–]+[-–]\s*/, '')
+			.replace(/\(\d+\)|[\s.,;:]/g, ''),
+	);
+	if (bos && govdeler.some((p) => /\((?:Mülga|İptal)/.test(p))) return 'Mülga';
+	return degisiklikNotlari(m).length ? 'Yürürlükte, değiştirilmiş' : 'Yürürlükte';
+}
+
+export const KARAR_TURLERI = { yargitay: 'Yargıtay', aym: 'Anayasa Mahkemesi', aihm: 'AİHM', bam: 'Bölge Adliye Mahkemesi', diger: 'Diğer' } as const;
+
+// "Yargıtay CGK, 25.02.2020, 2016/544 E., 2020/127 K." — panelde tek satır yazılmışsa o kullanılır.
+export const kararAdi = (k: { ad?: string; mahkeme?: string; tarih?: string; esas?: string; karar?: string }) =>
+	k.ad ?? [k.mahkeme, k.tarih, k.esas && `${k.esas} E.`, k.karar && `${k.karar} K.`].filter(Boolean).join(', ');

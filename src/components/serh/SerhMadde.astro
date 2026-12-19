@@ -1,9 +1,19 @@
 ---
 import BaseHead from '../BaseHead.astro';
+import FormattedDate from '../FormattedDate.astro';
 import Header from '../Header.astro';
 import Hero from '../Hero.astro';
 import { render } from 'astro:content';
-import { KANUNLAR, maddeAnahtar, maddeSlug, serhKayitlari } from '../../lib/serh';
+import {
+	KANUNLAR,
+	KARAR_TURLERI,
+	degisiklikNotlari,
+	kararAdi,
+	maddeAnahtar,
+	maddeSlug,
+	metinDurumu,
+	serhKayitlari,
+} from '../../lib/serh';
 
 interface Props {
 	kod: 'tck' | 'cmk';
@@ -25,8 +35,32 @@ const href = (x: { n: string }) => `${k.yol}/${maddeSlug(x.n)}/`;
 // Panelden (Pages CMS) girilen gerekçe, şerh ve kararlar; yoksa kutularda "henüz eklenmedi" yazar.
 const kayit = (await serhKayitlari(Astro.props.kod)).get(maddeAnahtar(m.n));
 const gerekce = (kayit?.data.gerekce ?? '').split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean);
-const Serh = kayit?.body?.trim() ? (await render(kayit)).Content : undefined;
-const kararlar = kayit?.data.kararlar ?? [];
+const islenmis = kayit?.body?.trim() ? await render(kayit) : undefined;
+const Serh = islenmis?.Content;
+const guncelleme = kayit?.data.guncelleme;
+const durum = metinDurumu(m);
+const notlar = degisiklikNotlari(m);
+const degisiklikler = kayit?.data.degisiklikler ?? [];
+
+// Şerhin içindekiler listesi: "##" bölüm, "###" alt bölüm; numaralar metindeki başlıklarla aynı (CSS sayacı).
+let n1 = 0;
+let n2 = 0;
+const basliklar = (islenmis?.headings ?? [])
+	.filter((h) => (h.depth === 2 || h.depth === 3) && !h.slug.endsWith('footnote-label'))
+	.map((h) => {
+		if (h.depth === 2) (n1++, (n2 = 0));
+		else n2++;
+		return { ...h, no: h.depth === 2 ? `${n1}.` : `${n1}.${n2}` };
+	});
+
+const kararlar = (kayit?.data.kararlar ?? []).map((x) => ({ ...x, ad: kararAdi(x) }));
+const kararTurleri = [...new Set(kararlar.map((x) => x.tur))];
+
+// "Alıntı yap" metni; erişim tarihi ziyaretçinin tarayıcısında eklenir.
+const kisaMadde = m.n.replace(/^Geçici Madde /, 'geç. m. ').replace(/^Ek Madde /, 'ek m. ').replace(/^Madde /, 'm. ');
+const adres = new URL(Astro.url.pathname, Astro.site).href;
+const tarihYaz = (d: Date) => d.toLocaleDateString('tr-TR', { year: 'numeric', month: 'long', day: 'numeric' });
+const alinti = `KararHukuk, ${serhAdi}, ${kisaMadde} (${m.t})${guncelleme ? `, son güncelleme ${tarihYaz(guncelleme)}` : ''}, ${adres}`;
 ---
 
 <!doctype html>
@@ -43,14 +77,60 @@ const kararlar = kayit?.data.kararlar ?? [];
 					{yol.map((y) => <li>{y}</li>)}
 				</ol>
 			)}
+			<dl class="kunye">
+				<div><dt>Metin durumu</dt><dd>{durum}</dd></div>
+				{guncelleme && <div><dt>Şerhin son güncellemesi</dt><dd><FormattedDate date={guncelleme} /></dd></div>}
+				{kararlar.length > 0 && <div><dt>İlgili karar</dt><dd>{kararlar.length}</dd></div>}
+			</dl>
 		</Hero>
 		<main class="madde">
+			<details class="alinti">
+				<summary>Alıntı yap</summary>
+				<p id="alinti-metni" data-metin={alinti}>{alinti}<span data-erisim></span>.</p>
+				<button type="button" class="dugme" data-kopyala="alinti-metni">Kopyala</button>
+				<span class="durum" role="status"></span>
+			</details>
 			<section class="kart metin" aria-labelledby="madde-metni">
 				<h2 id="madde-metni">Madde metni</h2>
 				<div class="paragraflar">
 					{paragraflar.map((p) => <p class={p.tur}>{p.metin}</p>)}
 				</div>
 				<p class="kaynak">Kaynak: Mevzuat Bilgi Sistemi, güncel metin (14.12.2026 itibarıyla).</p>
+			</section>
+			<section class="kart" aria-labelledby="degisiklik-gecmisi">
+				<h2 id="degisiklik-gecmisi">Değişiklik geçmişi</h2>
+				{notlar.length || degisiklikler.length ? (
+					<>
+						{degisiklikler.length > 0 && (
+							<ul class="degisiklikler">
+								{degisiklikler.map((d) => (
+									<li>
+										<p class="baslik">{d.kanun}{d.tarih && <span class="ikincil"> · {d.tarih}</span>}</p>
+										{d.aciklama && <p>{d.aciklama}</p>}
+										{d.eskiMetin && (
+											<details>
+												<summary>Eski metin</summary>
+												<p class="eski">{d.eskiMetin}</p>
+											</details>
+										)}
+									</li>
+								))}
+							</ul>
+						)}
+						{notlar.length > 0 && (
+							<>
+								<p class="ara-baslik">Madde metnindeki değişiklik notları</p>
+								<ul class="notlar">
+									{notlar.map((x) => (
+										<li><span class="ikincil">{x.yer}:</span> {x.metin}</li>
+									))}
+								</ul>
+							</>
+						)}
+					</>
+				) : (
+					<p class="bos">Madde metninde değişiklik notu yok.</p>
+				)}
 			</section>
 			<section class="kart" aria-labelledby="gerekce">
 				<h2 id="gerekce">Gerekçesi</h2>
@@ -63,7 +143,21 @@ const kararlar = kayit?.data.kararlar ?? [];
 			<section class="kart" aria-labelledby="serh">
 				<h2 id="serh">Şerh</h2>
 				{Serh ? (
-					<div class="prose"><Serh /></div>
+					<>
+						{basliklar.length > 1 && (
+							<nav class="icindekiler" aria-label="Şerhin bölümleri">
+								<p class="ara-baslik">Bu şerhte</p>
+								<ol>
+									{basliklar.map((h) => (
+										<li class={`d${h.depth}`}>
+											<a href={`#${h.slug}`}><span class="no">{h.no}</span> {h.text}</a>
+										</li>
+									))}
+								</ol>
+							</nav>
+						)}
+						<div class="prose serh-govde"><Serh /></div>
+					</>
 				) : (
 					<p class="bos">Bu madde için henüz şerh eklenmedi.</p>
 				)}
@@ -71,21 +165,34 @@ const kararlar = kayit?.data.kararlar ?? [];
 			<section class="kart" aria-labelledby="ilgili-kararlar">
 				<h2 id="ilgili-kararlar">İlgili Kararlar</h2>
 				{kararlar.length ? (
-					<ul class="kararlar">
-						{kararlar.map((x) => (
-							<li>
-								{x.url ? (
-									<a href={x.url} target="_blank" rel="noopener">
-										{x.ad}
-										<span class="gizli"> (yeni sekmede açılır)</span>
-									</a>
-								) : (
-									<span>{x.ad}</span>
-								)}
-								{x.not && <p>{x.not}</p>}
-							</li>
-						))}
-					</ul>
+					<>
+						{kararTurleri.length > 1 && (
+							<div class="suzgec" role="group" aria-label="Kararları merciiye göre süz">
+								<button type="button" data-tur="" aria-pressed="true">Tümü ({kararlar.length})</button>
+								{kararTurleri.map((t) => (
+									<button type="button" data-tur={t} aria-pressed="false">
+										{KARAR_TURLERI[t]} ({kararlar.filter((x) => x.tur === t).length})
+									</button>
+								))}
+							</div>
+						)}
+						<ul class="kararlar">
+							{kararlar.map((x) => (
+								<li data-tur={x.tur}>
+									{x.url ? (
+										<a href={x.url} target="_blank" rel="noopener">
+											{x.ad}
+											<span class="gizli"> (yeni sekmede açılır)</span>
+										</a>
+									) : (
+										<span>{x.ad}</span>
+									)}
+									{x.mesele && <p class="mesele">{x.mesele}</p>}
+									{x.not && <p>{x.not}</p>}
+								</li>
+							))}
+						</ul>
+					</>
 				) : (
 					<p class="bos">Bu madde ile ilgili karar henüz eklenmedi.</p>
 				)}
@@ -96,6 +203,57 @@ const kararlar = kayit?.data.kararlar ?? [];
 				{sonraki ? <a href={href(sonraki)}>{sonraki.n}&nbsp;<span aria-hidden="true">→</span></a> : <span />}
 			</nav>
 		</main>
+		<script>
+			const yaz = async (metin: string, durum: Element | null) => {
+				try {
+					await navigator.clipboard.writeText(metin);
+					if (durum) durum.textContent = 'Kopyalandı';
+				} catch {
+					if (durum) durum.textContent = 'Kopyalanamadı; metni seçip kopyalayın.';
+				}
+				setTimeout(() => durum && (durum.textContent = ''), 2500);
+			};
+
+			// Alıntı metnine bugünün tarihini erişim tarihi olarak ekle
+			const bugun = new Date().toLocaleDateString('tr-TR', { year: 'numeric', month: 'long', day: 'numeric' });
+			const alinti = document.getElementById('alinti-metni');
+			alinti?.querySelector('[data-erisim]')?.replaceChildren(` (erişim: ${bugun})`);
+			document.querySelector('[data-kopyala]')?.addEventListener('click', (e) => {
+				const d = (e.currentTarget as HTMLElement).parentElement?.querySelector('.durum') ?? null;
+				yaz(`${alinti?.dataset.metin} (erişim: ${bugun}).`, d);
+			});
+
+			// Her bölüm başlığına "§": bölümün bağlantısını kopyalar
+			const canli = document.createElement('span');
+			canli.className = 'gizli';
+			canli.setAttribute('role', 'status');
+			document.body.append(canli);
+			document.querySelectorAll<HTMLElement>('.kart > h2[id], .serh-govde > :is(h2, h3)[id]').forEach((h) => {
+				const b = document.createElement('button');
+				b.type = 'button';
+				b.className = 'bag';
+				b.textContent = '§';
+				b.setAttribute('aria-label', `"${h.textContent?.trim()}" bölümünün bağlantısını kopyala`);
+				b.addEventListener('click', () => {
+					history.replaceState(null, '', `#${h.id}`);
+					b.dataset.ok = '';
+					setTimeout(() => delete b.dataset.ok, 2000);
+					yaz(location.href, canli);
+				});
+				h.append(b);
+			});
+
+			// Karar süzgeci
+			const dugmeler = [...document.querySelectorAll<HTMLButtonElement>('.suzgec button')];
+			dugmeler.forEach((b) =>
+				b.addEventListener('click', () => {
+					dugmeler.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+					document.querySelectorAll<HTMLElement>('.kararlar li').forEach((li) => {
+						li.hidden = !!b.dataset.tur && li.dataset.tur !== b.dataset.tur;
+					});
+				}),
+			);
+		</script>
 	</body>
 </html>
 
@@ -224,5 +382,215 @@ const kararlar = kayit?.data.kararlar ?? [];
 		.paragraflar p {
 			font-size: 1.1rem;
 		}
+	}
+	.kunye {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 2rem;
+		margin: 1.25rem 0 0;
+		font-size: 1rem;
+	}
+	.kunye dt {
+		color: var(--band-label-2);
+	}
+	.kunye dd {
+		margin: 0;
+		color: var(--band-label);
+	}
+	.alinti {
+		margin-bottom: 1.25rem;
+		font-size: 1.05rem;
+	}
+	.alinti summary {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		padding: 0 1.1rem;
+		border: 1px solid var(--separator);
+		border-radius: 10px;
+		font-weight: 600;
+		cursor: pointer;
+	}
+	.alinti p {
+		margin: 0.75rem 0;
+		padding: 1rem 1.25rem;
+		border: 1px solid var(--separator);
+		border-radius: 10px;
+		background: var(--bg-2);
+		line-height: 1.5;
+		user-select: all;
+	}
+	.dugme,
+	.suzgec button {
+		min-height: 44px;
+		padding: 0 1rem;
+		border: 1px solid var(--separator);
+		border-radius: 10px;
+		background: var(--bg-2);
+		color: var(--label);
+		font: inherit;
+		font-size: 1rem;
+		cursor: pointer;
+	}
+	.durum {
+		margin-left: 0.75rem;
+		color: var(--label-2);
+	}
+	.ara-baslik {
+		margin: 1.25rem 0 0.5rem;
+		font-size: 0.95rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--label-2);
+	}
+	.ara-baslik:first-child {
+		margin-top: 0;
+	}
+	.ikincil {
+		color: var(--label-2);
+	}
+	.degisiklikler,
+	.notlar {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		font-size: 1.05rem;
+		line-height: 1.5;
+	}
+	.degisiklikler li,
+	.notlar li {
+		padding: 0.5rem 0;
+		border-top: 1px solid var(--separator);
+	}
+	.degisiklikler li:first-child,
+	.notlar li:first-child {
+		border-top: 0;
+	}
+	.degisiklikler p {
+		margin: 0.2rem 0 0;
+	}
+	.degisiklikler .baslik {
+		font-weight: 600;
+	}
+	.degisiklikler summary {
+		margin-top: 0.3rem;
+		cursor: pointer;
+		color: var(--label-2);
+	}
+	.eski {
+		white-space: pre-line;
+		padding-left: 1rem;
+		border-left: 3px solid var(--separator);
+	}
+	/* Şerh: bölüm numaraları ve içindekiler */
+	.icindekiler {
+		margin: 0 0 1.5rem;
+		padding-bottom: 1.25rem;
+		border-bottom: 1px solid var(--separator);
+	}
+	.icindekiler ol {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		font-size: 1.1rem;
+		line-height: 1.5;
+	}
+	.icindekiler li.d3 {
+		padding-left: 1.5rem;
+	}
+	.icindekiler a {
+		display: inline-block;
+		padding: 0.2rem 0;
+		color: var(--label);
+	}
+	.icindekiler .no {
+		display: inline-block;
+		min-width: 2.25rem;
+		color: var(--label-2);
+		font-variant-numeric: tabular-nums;
+	}
+	.serh-govde {
+		counter-reset: b1;
+	}
+	.serh-govde > :global(h2) {
+		counter-increment: b1;
+		counter-reset: b2;
+	}
+	.serh-govde > :global(h3) {
+		counter-increment: b2;
+	}
+	.serh-govde > :global(h2)::before {
+		content: counter(b1) '. ';
+	}
+	.serh-govde > :global(h3)::before {
+		content: counter(b1) '.' counter(b2) ' ';
+	}
+	.serh-govde > :global(:is(h2, h3)),
+	.kart > h2 {
+		scroll-margin-top: 8rem;
+	}
+	/* § bağlantı düğmesi */
+	.madde :global(.bag) {
+		margin-left: 0.4rem;
+		padding: 0 0.4rem;
+		min-width: 32px;
+		min-height: 32px;
+		border: 0;
+		border-radius: 6px;
+		background: none;
+		color: var(--label-2);
+		font: inherit;
+		cursor: pointer;
+		opacity: 0.55;
+	}
+	.madde :global(:is(h2, h3):hover > .bag),
+	.madde :global(.bag:focus-visible) {
+		opacity: 1;
+	}
+	.madde :global(.bag[data-ok])::after {
+		content: ' Kopyalandı';
+		font-size: 0.85rem;
+		letter-spacing: 0;
+		text-transform: none;
+	}
+	/* Dipnotlar */
+	.serh-govde :global(sup a) {
+		padding: 0 0.15em;
+		text-decoration: none;
+	}
+	.serh-govde :global(.footnotes) {
+		margin-top: 2.5rem;
+		padding-top: 1rem;
+		border-top: 1px solid var(--separator);
+		font-size: 1.05rem;
+		line-height: 1.55;
+	}
+	.serh-govde :global(.footnotes > h2) {
+		margin: 0 0 0.75rem;
+		font-size: 0.95rem;
+		font-weight: 400;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--label-2);
+	}
+	.serh-govde :global(.footnotes p) {
+		margin: 0 0 0.5rem;
+	}
+	.serh-govde :global(.footnotes li:target) {
+		background: var(--bg);
+	}
+	.suzgec {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin-bottom: 1rem;
+	}
+	.suzgec button[aria-pressed='true'] {
+		background: var(--label);
+		color: var(--bg);
+		border-color: var(--label);
+	}
+	.mesele {
+		font-style: italic;
 	}
 </style>

@@ -76,9 +76,34 @@ const serh = defineCollection({
 	schema: z.object({
 		madde: z.coerce.string(),
 		gerekce: metin,
+		// Şerhin son güncellenme tarihi; madde sayfasının üstünde görünür.
+		guncelleme: z.preprocess(bos, z.coerce.date().optional()),
+		// Madde metnindeki değişiklik notları sitede kendiliğinden listelenir; burada eski metinler eklenir.
+		degisiklikler: z.preprocess(
+			(v) => (Array.isArray(v) ? v.filter((d) => d && typeof d === 'object' && (d as { kanun?: unknown }).kanun) : undefined),
+			z.array(z.object({ kanun: z.coerce.string(), tarih: metin, aciklama: metin, eskiMetin: metin })).optional(),
+		),
+		// Karar: künye "ad" alanına yazılabilir ya da mahkeme/tarih/esas/karar alanlarından kurulur (src/lib/serh.ts → kararAdi).
 		kararlar: z.preprocess(
-			(v) => (Array.isArray(v) ? v.filter((k) => k && typeof k === 'object' && (k as { ad?: unknown }).ad) : undefined),
-			z.array(z.object({ ad: z.string(), url: metin, not: metin })).optional(),
+			(v) =>
+				Array.isArray(v)
+					? v.filter((k) => k && typeof k === 'object' && ((k as { ad?: unknown }).ad || (k as { mahkeme?: unknown }).mahkeme))
+					: undefined,
+			z
+				.array(
+					z.object({
+						ad: metin,
+						tur: z.preprocess(bos, z.enum(['yargitay', 'aym', 'aihm', 'bam', 'diger']).default('diger')),
+						mahkeme: metin,
+						tarih: metin,
+						esas: metin,
+						karar: metin,
+						mesele: metin,
+						url: metin,
+						not: metin,
+					}),
+				)
+				.optional(),
 		),
 	}),
 });

@@ -18,7 +18,7 @@ const { Content, headings } = await render(k);
 	pubDate={k.data.pubDate}
 	updatedDate={k.data.updatedDate}
 	ust={{ href: '/istatistikler/', ad: 'İstatistikler' }}
-	basliklar={headings.filter((h) => h.depth <= 3)}
+	basliklar={headings.filter((h) => h.depth <= 3 && !h.slug.endsWith('footnote-label'))}
 >
 	<Content />
 </BlogPost>

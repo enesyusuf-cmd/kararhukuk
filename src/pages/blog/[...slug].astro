@@ -18,6 +18,6 @@ const elle = (post.data.kararlar ?? [])
 const kararlar = elle.length ? elle : kararlariBul(post.body);
 ---
 
-<BlogPost {...post.data} basliklar={headings.filter((h) => h.depth <= 3)} kararlar={kararlar}>
+<BlogPost {...post.data} basliklar={headings.filter((h) => h.depth <= 3 && !h.slug.endsWith('footnote-label'))} kararlar={kararlar}>
 	<Content />
 </BlogPost>

@@ -137,24 +137,88 @@ content:
         type: string
         required: true
         description: Madde numarası, ör. *27*, *217/A* veya *Geçici 1*. Sitedeki madde sayfasıyla bu numaradan eşleşir; olmayan bir numara yazılırsa site yayına çıkmaz.
+      - name: guncelleme
+        label: Son güncelleme
+        type: date
+        default: ""
+        description: Şerhi en son değiştirdiğin tarih. Madde sayfasının üstünde ve "Alıntı yap" metninde görünür.
+        options:
+          format: yyyy-MM-dd
       - name: gerekce
         label: Gerekçe
         type: text
         description: Maddenin gerekçesi. Paragrafları boş bir satırla ayır.
-      - name: kararlar
-        label: İlgili kararlar
+      - name: degisiklikler
+        label: Değişiklik geçmişi
         type: object
-        description: Sürükleyerek sıralayabilir, ekleyip silebilirsin.
+        description: Madde metnindeki değişiklik notları (Değişik, Ek, Mülga) sitede kendiliğinden listelenir. Buraya değişikliğin eski metnini ve açıklamasını ekle.
         list:
           collapsible:
             collapsed: true
-            summary: '{index}. {fields.ad}'
+            summary: '{index}. {fields.kanun}'
         fields:
-          - name: ad
-            label: Karar künyesi
+          - name: kanun
+            label: Değiştiren kanun
             type: string
             required: true
-            description: Ör. *Yargıtay CGK, 25.02.2020, 2016/544 E., 2020/127 K.* Karar metninden aynen al.
+            description: Ör. *6526 sayılı Kanun m. 4*
+          - name: tarih
+            label: Tarih
+            type: string
+            description: gg.aa.yyyy biçiminde, ör. 21.02.2014
+          - name: aciklama
+            label: Ne değişti
+            type: text
+            description: Ör. *Birinci fıkradaki cezanın alt sınırı bir yıldan iki yıla çıkarıldı.*
+          - name: eskiMetin
+            label: Eski metin
+            type: text
+            description: Değişiklikten önceki metin; sitede açılır kutuda görünür. Resmî Gazeteden aynen al.
+      - name: kararlar
+        label: İlgili kararlar
+        type: object
+        description: Sürükleyerek sıralayabilir, ekleyip silebilirsin. Künyeyi ya "Karar künyesi" alanına tek satır yaz ya da mahkeme, tarih, esas ve karar alanlarını doldur.
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {fields.ad} {fields.mahkeme} {fields.esas}'
+        fields:
+          - name: tur
+            label: Mercii
+            type: select
+            default: yargitay
+            description: Sayfadaki karar süzgeci bu alana göre çalışır.
+            options:
+              values:
+                - { value: yargitay, label: Yargıtay }
+                - { value: aym, label: Anayasa Mahkemesi }
+                - { value: aihm, label: AİHM }
+                - { value: bam, label: Bölge Adliye Mahkemesi }
+                - { value: diger, label: Diğer }
+          - name: mahkeme
+            label: Mahkeme / Daire
+            type: string
+            description: Ör. *Yargıtay CGK* veya *Yargıtay 12. CD*
+          - name: tarih
+            label: Karar tarihi
+            type: string
+            description: gg.aa.yyyy biçiminde
+          - name: esas
+            label: Esas No
+            type: string
+            description: Ör. *2016/544*
+          - name: karar
+            label: Karar No
+            type: string
+            description: Ör. *2020/127*
+          - name: ad
+            label: Karar künyesi (tek satır)
+            type: string
+            description: İsteğe bağlı. Doluysa yukarıdaki alanların yerine bu görünür, ör. *Yargıtay CGK, 25.02.2020, 2016/544 E., 2020/127 K.* Karar metninden aynen al.
+          - name: mesele
+            label: Hukuki mesele
+            type: string
+            description: İsteğe bağlı; kararın çözdüğü sorun, tek satır.
           - name: url
             label: Bağlantı
             type: string
@@ -166,7 +230,7 @@ content:
       - name: body
         label: Şerh
         type: rich-text
-        description: Word gibi düzenlenir; başlık, kalın, italik, liste, tablo ve bağlantı ekleyebilirsin.
+        description: 'Word gibi düzenlenir. "Başlık 2" ile açtığın bölümler sitede numaralanır ve içindekiler listesine girer. Dipnot için metne [^1] yaz, açıklamayı ayrı bir paragrafta [^1]: açıklama biçiminde ekle; site numaralayıp şerhin sonunda listeler.'
   - name: cmk-serhi
     label: CMK Şerhi
     type: collection
