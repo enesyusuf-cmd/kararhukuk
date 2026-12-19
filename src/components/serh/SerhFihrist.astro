@@ -1,0 +1,222 @@
+---
+// Madde sayfasının sol sütunu: yakındaki maddeler (iki önceki, iki sonraki) ve kanunun fihristi.
+// Fihristte kitap, kısım ve bölüm adları hep görünür; maddeleri olan başlık tıklanınca açılır.
+import { KANUNLAR, maddeSlug } from '../../lib/serh';
+
+interface Props {
+	kod: 'tck' | 'cmk';
+	i: number;
+}
+const k = KANUNLAR[Astro.props.kod];
+const i = Astro.props.i;
+const href = (x: { n: string }) => `${k.yol}/${maddeSlug(x.n)}/`;
+const kisa = (n: string) => n.replace(/^Madde /, 'm. ').replace(/^Geçici Madde /, 'geç. m. ').replace(/^Ek Madde /, 'ek m. ');
+const yakin = k.a.map((m, j) => ({ ...m, j })).slice(Math.max(0, i - 2), i + 3);
+// "BİRİNCİ KİTAP - Genel Hükümler" → etiket "Birinci Kitap", ad "Genel Hükümler"
+const ayir = (t: string) => {
+	const [etiket, ...ad] = t.split(' - ');
+	return ad.length ? { etiket: etiket.toLocaleLowerCase('tr').replace(/(^|\s)\S/g, (c) => c.toLocaleUpperCase('tr')), ad: ad.join(' - ') } : { etiket: '', ad: t };
+};
+---
+
+<aside class="fihrist" aria-label={`${k.kisa} fihristi`}>
+	<p class="baslik">Yakındaki maddeler</p>
+	<ol class="yakin">
+		{yakin.map((m) => (
+			<li>
+				<a href={href(m)} aria-current={m.j === i ? 'page' : undefined}>
+					<span class="no">{kisa(m.n)}</span> {m.t}
+				</a>
+			</li>
+		))}
+	</ol>
+	<details class="agac" open>
+		<summary class="baslik">{k.kisa} fihristi</summary>
+		<ul>
+			{k.g.map((g) => {
+				const { etiket, ad } = ayir(g.t);
+				const icinde = g.m.includes(i);
+				const yazi = (
+					<>
+						{etiket && <span class="etiket">{etiket}</span>}
+						<span class="ad">{ad}</span>
+					</>
+				);
+				return (
+					<li class={`l${g.l}`}>
+						{g.m.length ? (
+							<details open={icinde}>
+								<summary class={icinde ? 'burada' : undefined}>{yazi}<span class="sayi">{g.m.length}</span></summary>
+								<ol>
+									{g.m.map((j) => (
+										<li>
+											<a href={href(k.a[j])} aria-current={j === i ? 'page' : undefined}>
+												<span class="no">{kisa(k.a[j].n)}</span> {k.a[j].t}
+											</a>
+										</li>
+									))}
+								</ol>
+							</details>
+						) : (
+							<p>{yazi}</p>
+						)}
+					</li>
+				);
+			})}
+		</ul>
+	</details>
+</aside>
+
+<script>
+	// Dar ekranda fihrist kapalı başlar; genişte bulunulan madde görünür olacak şekilde kaydırılır.
+	const agac = document.querySelector<HTMLDetailsElement>('.fihrist .agac');
+	if (agac && matchMedia('(max-width: 1199px)').matches) agac.open = false;
+	else {
+		const liste = agac?.querySelector<HTMLElement>(':scope > ul');
+		const su = agac?.querySelector<HTMLElement>('[aria-current]');
+		if (liste && su) liste.scrollTop = su.offsetTop - liste.offsetTop - liste.clientHeight / 2;
+	}
+</script>
+
+<style>
+	.fihrist {
+		position: sticky;
+		top: 6.5rem;
+		font-family: var(--font-ui);
+		font-size: 0.95rem;
+		line-height: 1.35;
+	}
+	.baslik {
+		margin: 0 0 0.6rem;
+		font-size: 0.8rem;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+		color: var(--label-2);
+	}
+	ol,
+	ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	a {
+		display: block;
+		padding: 0.35rem 0 0.35rem 0.75rem;
+		border-left: 2px solid var(--separator);
+		color: var(--label-2);
+		text-decoration: none;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	a:hover {
+		color: var(--label);
+	}
+	a[aria-current] {
+		border-left-color: var(--label);
+		color: var(--label);
+		font-weight: 600;
+	}
+	.no {
+		font-variant-numeric: tabular-nums;
+		color: var(--label);
+	}
+	.yakin {
+		margin-bottom: 2rem;
+	}
+	/* Yakındaki maddeler hep görünsün diye yalnızca fihrist listesi kayar */
+	.agac > ul {
+		max-height: calc(100vh - 25rem);
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		padding-right: 0.5rem;
+	}
+	.agac > summary {
+		cursor: pointer;
+		list-style: none;
+	}
+	.agac > summary::-webkit-details-marker,
+	.agac li summary::-webkit-details-marker {
+		display: none;
+	}
+	.agac > ul > li > p,
+	.agac li summary {
+		display: block;
+		margin: 0;
+		padding: 0.45rem 0;
+	}
+	.agac li summary {
+		position: relative;
+		padding-right: 2.25rem;
+		cursor: pointer;
+		list-style: none;
+		color: var(--label-2);
+	}
+	.agac li summary:hover,
+	.agac li summary.burada {
+		color: var(--label);
+	}
+	.agac .sayi {
+		position: absolute;
+		top: 0.5rem;
+		right: 0;
+		font-size: 0.8rem;
+		font-variant-numeric: tabular-nums;
+		color: var(--label-2);
+	}
+	.agac .sayi::before {
+		content: '▸ ';
+	}
+	.agac details[open] > summary .sayi::before {
+		content: '▾ ';
+	}
+	.etiket {
+		display: block;
+		font-size: 0.72rem;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--label-2);
+	}
+	.l1 {
+		margin-top: 1.25rem;
+		padding-top: 0.75rem;
+		border-top: 1px solid var(--separator);
+	}
+	.l1 .ad {
+		font-weight: 600;
+		color: var(--label);
+	}
+	.l2 {
+		padding-left: 0.6rem;
+	}
+	.l2 .ad {
+		font-weight: 600;
+	}
+	.l3 {
+		padding-left: 1.2rem;
+	}
+	.agac li ol {
+		margin: 0.15rem 0 0.5rem;
+	}
+	/* Dar ekran: madde kartlarının üstünde kutu */
+	@media (max-width: 1199px) {
+		.fihrist {
+			position: static;
+			margin-bottom: 1.25rem;
+			padding: 1.25rem 1.5rem;
+			border: 1px solid var(--separator);
+			border-radius: 16px;
+			background: var(--bg-2);
+		}
+		.agac > summary::after {
+			content: ' ▸';
+		}
+		.agac[open] > summary::after {
+			content: ' ▾';
+		}
+		.agac[open] > ul {
+			max-height: 60vh;
+			overflow-y: auto;
+		}
+	}
+</style>

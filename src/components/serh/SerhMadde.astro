@@ -3,6 +3,7 @@ import BaseHead from '../BaseHead.astro';
 import FormattedDate from '../FormattedDate.astro';
 import Header from '../Header.astro';
 import Hero from '../Hero.astro';
+import SerhFihrist from './SerhFihrist.astro';
 import { render } from 'astro:content';
 import {
 	KANUNLAR,
@@ -83,6 +84,8 @@ const alinti = `KararHukuk, ${serhAdi}, ${kisaMadde} (${m.t})${guncelleme ? `, s
 				{kararlar.length > 0 && <div><dt>İlgili karar</dt><dd>{kararlar.length}</dd></div>}
 			</dl>
 		</Hero>
+		<div class="duzen">
+		<SerhFihrist kod={Astro.props.kod} i={i} />
 		<main class="madde">
 			<details class="alinti">
 				<summary>Alıntı yap</summary>
@@ -203,6 +206,7 @@ const alinti = `KararHukuk, ${serhAdi}, ${kisaMadde} (${m.t})${guncelleme ? `, s
 				{sonraki ? <a href={href(sonraki)}>{sonraki.n}&nbsp;<span aria-hidden="true">→</span></a> : <span />}
 			</nav>
 		</main>
+		</div>
 		<script>
 			const yaz = async (metin: string, durum: Element | null) => {
 				try {
@@ -273,10 +277,24 @@ const alinti = `KararHukuk, ${serhAdi}, ${kisaMadde} (${m.t})${guncelleme ? `, s
 		line-height: 1.45;
 		color: var(--band-label-2);
 	}
-	.madde {
-		max-width: 52rem;
-		margin: 0 auto;
+	/* Geniş ekran: solda fihrist, ortada madde; dar ekranda fihrist maddenin üstünde kutu */
+	.duzen {
+		display: grid;
+		grid-template-columns: 17rem minmax(0, 52rem);
+		justify-content: center;
+		align-items: start;
+		column-gap: 3rem;
 		padding: 2.5rem 1.25rem 3rem;
+	}
+	.madde {
+		min-width: 0;
+	}
+	@media (max-width: 1199px) {
+		.duzen {
+			display: block;
+			max-width: 52rem;
+			margin: 0 auto;
+		}
 	}
 	.kart {
 		margin-bottom: 1.25rem;
