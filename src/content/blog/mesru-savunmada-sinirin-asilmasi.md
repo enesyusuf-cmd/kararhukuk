@@ -1,41 +1,44 @@
 ---
-baslik: "Meşru Savunmada Sınırın Aşılması"
-altBaslik: "Yargıtay Ceza Genel Kurulu ve Ceza Dairelerinin Kararları Işığında TCK m. 27/2'nin Uygulama Ölçütleri"
-ekBaslik: ""
-description: "Yargıtay kararları ışığında meşru savunmada sınırın mazur görülebilecek heyecan, korku veya telaşla aşılmasının (TCK m. 27/2) uygulama ölçütleri."
-pubDate: "2026-09-01"
-kategori: "ceza-hukuku"
+baslik: Meşru Savunmada Sınırın Aşılması
+altBaslik: >-
+  Yargıtay Ceza Genel Kurulu ve Ceza Dairelerinin TCK m. 27/2'nin Uygulama
+  Ölçütleri
+description: >-
+  Yargıtay kararları ışığında meşru savunmada sınırın mazur görülebilecek
+  heyecan, korku veya telaşla aşılmasının (TCK m. 27/2) uygulama ölçütleri.
+pubDate: 2026-09-01
 taslak: false
+kategori: ceza-hukuku
 kararlar:
-  - ad: "Yargıtay 3. CD, 04.03.2019, 2018/9605 E., 2019/4434 K."
-    url: "https://mevzuat.adalet.gov.tr/ictihat/494392100"
+  - ad: Yargıtay 3. CD, 04.03.2019, 2018/9605 E., 2019/4434 K.
+    url: https://mevzuat.adalet.gov.tr/ictihat/494392100
     tur: incelenen
-  - ad: "Yargıtay 12. CD, 22.01.2020, 2019/13688 E., 2020/810 K."
-    url: "https://mevzuat.adalet.gov.tr/ictihat/578038300"
+  - ad: Yargıtay 12. CD, 22.01.2020, 2019/13688 E., 2020/810 K.
+    url: https://mevzuat.adalet.gov.tr/ictihat/578038300
     tur: incelenen
-  - ad: "Yargıtay 1. CD, 12.01.2023, 2022/9591 E., 2023/109 K."
-    url: "https://mevzuat.adalet.gov.tr/ictihat/865690600"
+  - ad: Yargıtay 1. CD, 12.01.2023, 2022/9591 E., 2023/109 K.
+    url: https://mevzuat.adalet.gov.tr/ictihat/865690600
     tur: incelenen
-  - ad: "Yargıtay 1. CD, 20.05.2025, 2024/951 E., 2025/4045 K."
-    url: "https://mevzuat.adalet.gov.tr/ictihat/1157531000"
+  - ad: Yargıtay 1. CD, 20.05.2025, 2024/951 E., 2025/4045 K.
+    url: https://mevzuat.adalet.gov.tr/ictihat/1157531000
     tur: incelenen
-  - ad: "Yargıtay CGK, 28.05.2025, 2022/174 E., 2025/241 K."
-    url: "https://mevzuat.adalet.gov.tr/ictihat/1174576700"
+  - ad: Yargıtay CGK, 28.05.2025, 2022/174 E., 2025/241 K.
+    url: https://mevzuat.adalet.gov.tr/ictihat/1174576700
     tur: incelenen
-  - ad: "Yargıtay 1. CD, 08.07.2025, 2024/7383 E., 2025/5625 K."
-    url: "https://mevzuat.adalet.gov.tr/ictihat/1166416100"
+  - ad: Yargıtay 1. CD, 08.07.2025, 2024/7383 E., 2025/5625 K.
+    url: https://mevzuat.adalet.gov.tr/ictihat/1166416100
     tur: incelenen
-  - ad: "Yargıtay CGK, 30.10.2025, 2022/583 E., 2025/436 K."
-    url: "https://mevzuat.adalet.gov.tr/ictihat/1180159000"
+  - ad: Yargıtay CGK, 30.10.2025, 2022/583 E., 2025/436 K.
+    url: https://mevzuat.adalet.gov.tr/ictihat/1180159000
     tur: incelenen
-  - ad: "Yargıtay 1. CD, 01.12.2025, 2025/7175 E., 2025/8435 K."
-    url: "https://mevzuat.adalet.gov.tr/ictihat/1188234000"
+  - ad: Yargıtay 1. CD, 01.12.2025, 2025/7175 E., 2025/8435 K.
+    url: https://mevzuat.adalet.gov.tr/ictihat/1188234000
     tur: incelenen
-  - ad: "Yargıtay 1. CD, 19.02.2026, 2024/5989 E., 2026/1097 K."
-    url: "https://mevzuat.adalet.gov.tr/ictihat/1207001000"
+  - ad: Yargıtay 1. CD, 19.02.2026, 2024/5989 E., 2026/1097 K.
+    url: https://mevzuat.adalet.gov.tr/ictihat/1207001000
     tur: incelenen
-  - ad: "Yargıtay 1. CD, 19.02.2026, 2024/6268 E., 2026/1148 K."
-    url: "https://mevzuat.adalet.gov.tr/ictihat/1207075400"
+  - ad: Yargıtay 1. CD, 19.02.2026, 2024/6268 E., 2026/1148 K.
+    url: https://mevzuat.adalet.gov.tr/ictihat/1207075400
     tur: incelenen
 ---
 ## Giriş
