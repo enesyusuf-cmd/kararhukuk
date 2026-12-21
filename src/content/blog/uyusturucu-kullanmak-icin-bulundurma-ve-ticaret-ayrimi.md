@@ -1,8 +1,6 @@
 ---
 baslik: Uyuşturucu Madde Suçlarında Kullanmak İçin Bulundurma ile Ticaret Ayrımı
-ekBaslik: >-
-  Yargıtay 8. ve 10. Ceza Dairelerinin 2024-2026 Kararları Işığında Bir
-  Değerlendirme
+ekBaslik: "Yargıtay 8. ve 10. Ceza Dairelerinin 2024-2026 Kararları "
 description: >-
   Yargıtay 8. ve 10. Ceza Dairelerinin on kararı üzerinden, hassas terazi,
   miktar ve ihbar gibi olguların kullanmak için bulundurma ile ticaret ayrımında
