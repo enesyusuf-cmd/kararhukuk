@@ -140,10 +140,10 @@ const ilkHarf = harfler[0];
 		box-sizing: border-box;
 		min-height: 52px;
 		padding: 0 1.1rem;
-		border: 1px solid rgb(247 247 245 / 0.3);
+		border: 1px solid rgb(var(--band-ink) / 0.3);
 		border-radius: 12px;
-		background: rgb(247 247 245 / 0.08);
-		color: var(--band-label);
+		background: var(--bg-2);
+		color: var(--label);
 		font: inherit;
 		font-size: 1.15rem;
 	}
@@ -172,9 +172,9 @@ const ilkHarf = harfler[0];
 		cursor: pointer;
 	}
 	.harfler button[aria-pressed='true'] {
-		border-color: var(--label);
-		background: var(--label);
-		color: var(--bg);
+		border-color: var(--accent);
+		background: var(--secili-zemin);
+		color: var(--accent);
 		font-weight: 600;
 	}
 	.durum {
