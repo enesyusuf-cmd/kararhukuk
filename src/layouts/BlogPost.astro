@@ -19,6 +19,7 @@ type Props = Omit<CollectionEntry<'blog'>['data'], 'pubDate' | 'taslak'> & {
 const { title, description, pubDate, updatedDate, kunye, kategori, basliklar = [], kararlar = [], ust } = Astro.props;
 const incelenen = kararlar.filter((k) => k.incelenen);
 const atif = kararlar.filter((k) => !k.incelenen);
+const yanVar = basliklar.length > 1 || kararlar.length > 0;
 const crumbs = ust
 	? [ust, { ad: title }]
 	: kategori
@@ -43,6 +44,13 @@ const crumbs = ust
 					{updatedDate && <> · Güncellendi: <FormattedDate date={updatedDate} /></>}
 				</p>
 			)}
+			{pubDate && (
+				<div class="okuma-araclari">
+					{yanVar && <button type="button" class="okuma-dugme" aria-pressed="false">Okuma modu</button>}
+					<button type="button" class="yazdir-dugme">Yazdır</button>
+				</div>
+			)}
+			<p class="adres-baski">kararhukuk.org{Astro.url.pathname}</p>
 		</Hero>
 		<main id="icerik" class="yazi-duzeni">
 			{basliklar.length > 1 && (
@@ -108,6 +116,34 @@ const crumbs = ust
 				addEventListener('scroll', () => { if (!kare) kare = requestAnimationFrame(guncelle); }, { passive: true });
 				guncelle();
 			}
+			// Okuma modu: yan sütunlar gizlenir; seçim hatırlanır (BaseHead boyamadan önce uygular)
+			const okuma = document.querySelector<HTMLButtonElement>('.okuma-dugme');
+			const kok = document.documentElement;
+			okuma?.setAttribute('aria-pressed', String(kok.classList.contains('okuma')));
+			okuma?.addEventListener('click', () => {
+				const acik = kok.classList.toggle('okuma');
+				okuma.setAttribute('aria-pressed', String(acik));
+				localStorage.setItem('okuma', acik ? '1' : '0');
+			});
+			document.querySelector('.yazdir-dugme')?.addEventListener('click', () => print());
+			// Baskıda bağlantı adresleri kaybolmasın: dış bağlantılara numara ver, sona "Kaynaklar" listesi ekle
+			const adresler: string[] = [];
+			document.querySelectorAll<HTMLAnchorElement>('.prose a[href^="http"]').forEach((a) => {
+				let no = adresler.indexOf(a.href) + 1;
+				if (!no) no = adresler.push(a.href);
+				a.insertAdjacentHTML('afterend', `<sup class="kaynak-no">${no}</sup>`);
+			});
+			if (adresler.length) {
+				const bolum = document.createElement('section');
+				bolum.className = 'kaynaklar-baski';
+				bolum.innerHTML = '<h2>Kaynaklar</h2><ol></ol>';
+				adresler.forEach((u) => {
+					const li = document.createElement('li');
+					li.textContent = u;
+					bolum.querySelector('ol')!.append(li);
+				});
+				document.querySelector('.prose')!.after(bolum);
+			}
 			// Metindeki dış bağlantılar (kararlar, mevzuat) yeni sekmede açılır
 			document.querySelectorAll<HTMLAnchorElement>('.prose a[href^="http"]').forEach((a) => {
 				if (a.origin === location.origin) return;
@@ -126,6 +162,37 @@ const crumbs = ust
 		margin: 0;
 		font-size: 1.05rem;
 		color: var(--band-label-2);
+	}
+	.okuma-araclari {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin-top: 1rem;
+	}
+	.okuma-araclari button {
+		min-height: 44px;
+		padding: 0 1rem;
+		border-radius: 10px;
+		border: 1px solid rgb(var(--band-ink) / 0.25);
+		background: rgb(var(--band-ink) / 0.06);
+		color: var(--band-label);
+		font: inherit;
+		font-size: 1rem;
+		cursor: pointer;
+	}
+	.okuma-araclari button[aria-pressed='true'] {
+		background: var(--band-label);
+		border-color: var(--band-label);
+		color: var(--band);
+		font-weight: 600;
+	}
+	/* Okuma modu: yan sütunlar gizli, metin ortada */
+	:global(html.okuma) .yazi-duzeni {
+		display: block;
+		max-width: 52rem;
+	}
+	:global(html.okuma) .yan {
+		display: none;
 	}
 	/* Geniş ekran: solda içindekiler, ortada metin, sağda incelenen kararlar */
 	.yazi-duzeni {

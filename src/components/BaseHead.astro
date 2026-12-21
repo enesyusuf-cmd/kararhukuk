@@ -70,6 +70,7 @@ const fullTitle = title === SITE_TITLE ? title : `${title} · ${SITE_TITLE}`;
 	(() => {
 		const d = document.documentElement;
 		d.classList.add('js');
+		if (localStorage.getItem('okuma') === '1') d.classList.add('okuma');
 		// Önce kayıtlı seçim, yoksa cihaz ayarı. Boyamadan önce çalışır, beyaz parlama olmaz.
 		const mq = matchMedia('(prefers-color-scheme: dark)');
 		const kayitli = localStorage.getItem('tema');

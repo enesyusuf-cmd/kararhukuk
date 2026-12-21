@@ -237,3 +237,119 @@ body::after {
 	display: block;
 	height: 4rem;
 }
+
+/* Yazdırma görünümü: yalnız künye, metin ve kaynaklar; beyaz kâğıt, siyah mürekkep */
+.kaynak-no,
+.kaynaklar-baski,
+.adres-baski {
+	display: none;
+}
+@media print {
+	@page {
+		margin: 18mm 16mm 20mm;
+		@top-left {
+			content: 'Karar Hukuk · Av. Enes Yusuf Şahin';
+			font: 9pt var(--font-ui);
+			color: #444;
+		}
+		@bottom-left {
+			content: 'Bu içerik hukuki danışmanlık yerine geçmez.';
+			font: 9pt var(--font-ui);
+			color: #444;
+		}
+		@bottom-right {
+			content: counter(page) ' / ' counter(pages);
+			font: 9pt var(--font-ui);
+			color: #444;
+		}
+	}
+	html,
+	html[data-tema] {
+		color-scheme: light;
+		--bg: #fff;
+		--bg-2: #fff;
+		--label: #000;
+		--label-2: #333;
+		--accent: #000;
+		--separator: #bbb;
+		--band: #fff;
+		--band-label: #000;
+		--band-label-2: #333;
+		--band-ink: 0 0 0;
+	}
+	body {
+		font-size: 11.5pt;
+		line-height: 1.5;
+	}
+	.site-header,
+	.icerige-atla,
+	.okuma-araclari,
+	.yan,
+	.hero .crumbs {
+		display: none !important;
+	}
+	.hero {
+		padding: 0 0 6mm !important;
+		background: none !important;
+		animation: none !important;
+	}
+	.hero h1 {
+		font-size: 20pt;
+	}
+	main {
+		padding-top: 0;
+	}
+	.yazi-duzeni {
+		display: block !important;
+		max-width: none !important;
+	}
+	.js [data-reveal] {
+		opacity: 1 !important;
+		transform: none !important;
+	}
+	a {
+		color: inherit;
+	}
+	h1,
+	h2,
+	h3,
+	h4 {
+		break-after: avoid;
+	}
+	p,
+	li {
+		orphans: 3;
+		widows: 3;
+	}
+	table,
+	blockquote,
+	figure,
+	pre,
+	tr {
+		break-inside: avoid;
+	}
+	.kaynak-no {
+		display: inline;
+		font-size: 0.7em;
+		vertical-align: super;
+		line-height: 0;
+	}
+	.adres-baski {
+		display: block;
+		margin: 0.25rem 0 0;
+		font-size: 9pt;
+		color: #333;
+	}
+	.kaynaklar-baski {
+		display: block;
+		margin-top: 2rem;
+		border-top: 1px solid #bbb;
+		font-size: 9pt;
+		line-height: 1.4;
+		word-break: break-all;
+	}
+	.kaynaklar-baski h2 {
+		font-size: 12pt;
+		margin-top: 1rem;
+	}
+}
