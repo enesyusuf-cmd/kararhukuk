@@ -26,7 +26,7 @@ const kaynak = kayit?.data.kaynak;
 	<body>
 		<Header />
 		<Hero title="Genel Gerekçe" subtitle={`${NO} sayılı ${k.ad}`} crumbs={[{ href: `${k.yol}/`, ad: serhAdi }, { ad: 'Genel gerekçe' }]} />
-		<main class="gerekce">
+		<main id="icerik" class="gerekce">
 			<section class="kart" aria-labelledby="genel-gerekce">
 				<h2 id="genel-gerekce">Kanunun genel gerekçesi</h2>
 				{Metin ? (

@@ -31,7 +31,7 @@ const ozet = (t.maddeler.find((m) => m.anlam)?.anlam ?? `${t.terim}: Karar Hukuk
 	<body>
 		<Header />
 		<Hero title={t.terim} crumbs={[{ href: '/sozluk/', ad: 'Hukuk Sözlüğü' }, { ad: t.terim }]} />
-		<main>
+		<main id="icerik">
 			{tanimlar.map(({ terim, anlam, Govde }) => (
 				<section class="tanim">
 					{yazimlar && <h2>{terim}</h2>}

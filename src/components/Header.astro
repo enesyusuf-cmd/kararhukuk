@@ -5,6 +5,7 @@ const path = Astro.url.pathname;
 const yazilarAktif = path.startsWith('/yazilar') || path.startsWith('/blog') || path.startsWith('/kategori');
 ---
 
+<a class="icerige-atla" href="#icerik">İçeriğe atla</a>
 <header class="site-header">
 	<nav aria-label="Ana menü">
 		<div class="brand">
@@ -28,9 +29,11 @@ const yazilarAktif = path.startsWith('/yazilar') || path.startsWith('/blog') || 
 
 <script>
 	const header = document.querySelector('.site-header')!;
-	const onScroll = () => header.classList.toggle('scrolled', scrollY > 24);
+	const genis = matchMedia('(min-width: 641px)');
+	const onScroll = () => header.classList.toggle('scrolled', genis.matches && scrollY > 24);
 	onScroll();
 	addEventListener('scroll', onScroll, { passive: true });
+	genis.addEventListener('change', onScroll);
 
 	// Koyu mod düğmesi
 	const temaBtn = document.querySelector<HTMLButtonElement>('.tema')!;
@@ -81,9 +84,7 @@ const yazilarAktif = path.startsWith('/yazilar') || path.startsWith('/blog') || 
 		--nav-fg-2: var(--band-label-2);
 	}
 	.site-header.scrolled {
-		background: color-mix(in srgb, var(--bg) 75%, transparent);
-		backdrop-filter: blur(12px);
-		-webkit-backdrop-filter: blur(12px);
+		background: var(--bg);
 		box-shadow: 0 6px 24px rgb(0 0 0 / 0.08);
 		--nav-fg: var(--label);
 		--nav-fg-2: var(--label-2);
@@ -201,16 +202,25 @@ const yazilarAktif = path.startsWith('/yazilar') || path.startsWith('/blog') || 
 	}
 	/* Dar ekranda menü düğmeleri ikinci satıra iner */
 	@media (max-width: 640px) {
+		.site-header {
+			position: absolute;
+		}
 		nav {
 			flex-wrap: wrap;
 			row-gap: 0.25rem;
 		}
 		.links {
 			width: 100%;
-			justify-content: stretch;
+			flex-wrap: nowrap;
+			justify-content: flex-start;
+			overflow-x: auto;
+			scrollbar-width: none;
+			/* Odak çerçevesi kırpılmasın */
+			padding: 3px;
+			margin: -3px;
 		}
-		.links a.item {
-			flex: 1 1 auto;
+		.links > .item {
+			flex: none; /* .item overflow:hidden olduğundan aksi halde daralıp yazısı kesilir */
 		}
 	}
 	@media (max-width: 480px) {

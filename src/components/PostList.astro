@@ -27,7 +27,7 @@ const { posts } = Astro.props;
 					</svg>
 					{post.data.kategori ? kategoriAdi(post.data.kategori) : 'Genel'}
 				</span>
-				<h3>{post.data.title}</h3>
+				<h2>{post.data.title}</h2>
 				<p class="desc">{post.data.description}</p>
 				<p class="meta">
 					<FormattedDate date={post.data.pubDate} />
@@ -137,7 +137,7 @@ const { posts } = Astro.props;
 		position: relative;
 		z-index: 1;
 	}
-	h3 {
+	h2 {
 		position: relative;
 		z-index: 1;
 		margin: 0 0 0.5rem;
@@ -147,7 +147,7 @@ const { posts } = Astro.props;
 		text-underline-offset: 0.18em;
 		transition: text-decoration-color 0.3s ease;
 	}
-	.card:hover h3 {
+	.card:hover h2 {
 		text-decoration-color: currentColor;
 	}
 	.desc {

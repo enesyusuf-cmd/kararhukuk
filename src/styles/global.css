@@ -102,6 +102,25 @@ a {
 	outline: 2px solid var(--accent);
 	outline-offset: 2px;
 }
+/* Siyah bantta mürekkep rengi çerçeve görünmez */
+.hero :focus-visible,
+.site-header:not(.scrolled) :focus-visible {
+	outline-color: var(--band-label);
+}
+/* İçeriğe atla: yalnız klavye odağında görünür */
+.icerige-atla {
+	position: absolute;
+	left: 1rem;
+	top: -4rem;
+	z-index: 100;
+	padding: 0.6rem 1rem;
+	border-radius: 10px;
+	background: var(--bg-2);
+	color: var(--label);
+}
+.icerige-atla:focus {
+	top: 1rem;
+}
 
 /* Bölüm başlığı: çizgili üst etiket + ortalanmış başlık */
 .eyebrow {

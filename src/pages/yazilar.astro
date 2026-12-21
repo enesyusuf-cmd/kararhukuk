@@ -20,7 +20,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.taslak)).sort(
 	<body>
 		<Header />
 		<Hero title="Tüm Yazılar" crumbs={[{ ad: 'Tüm Yazılar' }]} />
-		<main class="wide">
+		<main id="icerik" class="wide">
 			<AlanKutulari secili="tum" />
 			<PostList posts={posts} />
 		</main>

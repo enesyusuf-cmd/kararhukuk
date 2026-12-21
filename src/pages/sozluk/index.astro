@@ -33,7 +33,7 @@ const ilkHarf = harfler[0];
 				<input id="sozluk-ara" type="search" autocomplete="off" placeholder="Örneğin: muaccel, temerrüt, ihtiyati haciz" />
 			</div>
 		</Hero>
-		<main class="wide">
+		<main id="icerik" class="wide">
 			<div class="harfler" role="group" aria-label="Harfe göre göz at">
 				{harfler.map((h) => (
 					<button type="button" data-harf={h} aria-pressed={h === ilkHarf ? 'true' : 'false'}>{h}</button>
@@ -61,7 +61,10 @@ const ilkHarf = harfler[0];
 		</main>
 		<script>
 			const SINIR = 300; // arama en çok bu kadar satır gösterir
-			const kucuk = (s: string) => s.toLocaleLowerCase('tr');
+			// "temerrut" da "temerrüt"ü bulsun: küçük harf, Türkçe harfler ve şapkalar sadeleşir
+			const HARF: Record<string, string> = { ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u' };
+			const kucuk = (s: string) =>
+				s.toLocaleLowerCase('tr').replace(/[çğıöşü]/g, (h) => HARF[h]).normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
 			const kutu = document.querySelector<HTMLInputElement>('#sozluk-ara')!;
 			const dugmeler = [...document.querySelectorAll<HTMLButtonElement>('.harfler button')];
 			const satirlar = [...document.querySelectorAll<HTMLElement>('.madde')].map((el) => ({

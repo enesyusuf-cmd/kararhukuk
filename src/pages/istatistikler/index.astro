@@ -24,7 +24,7 @@ const secenekler = [
 			subtitle="Adalet Bakanlığı adli istatistikleri ve değerlendirme yazıları."
 			crumbs={[{ ad: 'İstatistikler' }]}
 		/>
-		<main class="wide">
+		<main id="icerik" class="wide">
 			<div class="suzgec" role="group" aria-label="Türe göre süz">
 				{secenekler.map((s, i) => (
 					<button type="button" data-tur={s.slug} aria-pressed={i === 0 ? 'true' : 'false'}>
