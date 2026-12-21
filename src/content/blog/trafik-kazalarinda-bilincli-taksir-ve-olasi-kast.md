@@ -1,41 +1,41 @@
 ---
-baslik: "Trafik Kazalarında Bilinçli Taksir ile Olası Kast Ayrımı"
-altBaslik: ""
-ekBaslik: "Yargıtay Ceza Genel Kurulu ve Ceza Dairelerinin Kararları Işığında Bir Değerlendirme"
-description: "Yargıtay kararları ışığında ölümlü ve yaralamalı trafik kazalarında bilinçli taksir ile olası kastın hangi olgulara göre ayrıldığının incelenmesi."
-pubDate: "2026-05-15"
-kategori: "ceza-hukuku"
+baslik: Trafik Kazalarında Bilinçli Taksir ile Olası Kast Ayrımı
+description: >-
+  Yargıtay kararları ışığında ölümlü ve yaralamalı trafik kazalarında bilinçli
+  taksir ile olası kastın hangi olgulara göre ayrıldığının incelenmesi.
+pubDate: 2026-05-15
 taslak: false
+kategori: ceza-hukuku
 kararlar:
-  - ad: "Yargıtay CGK, 10.05.2016, 2014/200 E., 2016/250 K."
-    url: "https://mevzuat.adalet.gov.tr/ictihat/245340800"
+  - ad: Yargıtay CGK, 10.05.2016, 2014/200 E., 2016/250 K.
+    url: https://mevzuat.adalet.gov.tr/ictihat/245340800
     tur: incelenen
-  - ad: "Yargıtay 12. CD, 06.04.2017, 2017/172 E., 2017/2866 K."
-    url: "https://mevzuat.adalet.gov.tr/ictihat/357981900"
+  - ad: Yargıtay 12. CD, 06.04.2017, 2017/172 E., 2017/2866 K.
+    url: https://mevzuat.adalet.gov.tr/ictihat/357981900
     tur: incelenen
-  - ad: "Yargıtay 3. CD, 03.05.2017, 2016/12439 E., 2017/5737 K."
-    url: "https://mevzuat.adalet.gov.tr/ictihat/338765100"
+  - ad: Yargıtay 3. CD, 03.05.2017, 2016/12439 E., 2017/5737 K.
+    url: https://mevzuat.adalet.gov.tr/ictihat/338765100
     tur: incelenen
-  - ad: "Yargıtay CGK, 06.06.2017, 2017/108 E., 2017/311 K."
-    url: "https://mevzuat.adalet.gov.tr/ictihat/344040800"
+  - ad: Yargıtay CGK, 06.06.2017, 2017/108 E., 2017/311 K.
+    url: https://mevzuat.adalet.gov.tr/ictihat/344040800
     tur: incelenen
-  - ad: "Yargıtay 12. CD, 24.04.2018, 2018/2224 E., 2018/4709 K."
-    url: "https://mevzuat.adalet.gov.tr/ictihat/416648400"
+  - ad: Yargıtay 12. CD, 24.04.2018, 2018/2224 E., 2018/4709 K.
+    url: https://mevzuat.adalet.gov.tr/ictihat/416648400
     tur: incelenen
-  - ad: "Yargıtay 12. CD, 13.06.2018, 2018/3564 E., 2018/6753 K."
-    url: "https://mevzuat.adalet.gov.tr/ictihat/436647500"
+  - ad: Yargıtay 12. CD, 13.06.2018, 2018/3564 E., 2018/6753 K.
+    url: https://mevzuat.adalet.gov.tr/ictihat/436647500
     tur: incelenen
-  - ad: "Yargıtay CGK, 21.05.2020, 2018/473 E., 2020/225 K."
-    url: "https://mevzuat.adalet.gov.tr/ictihat/579462800"
+  - ad: Yargıtay CGK, 21.05.2020, 2018/473 E., 2020/225 K.
+    url: https://mevzuat.adalet.gov.tr/ictihat/579462800
     tur: incelenen
-  - ad: "Yargıtay 12. CD, 27.02.2025, 2020/10511 E., 2025/2131 K."
-    url: "https://mevzuat.adalet.gov.tr/ictihat/1130169600"
+  - ad: Yargıtay 12. CD, 27.02.2025, 2020/10511 E., 2025/2131 K.
+    url: https://mevzuat.adalet.gov.tr/ictihat/1130169600
     tur: incelenen
-  - ad: "Yargıtay CGK, 12.03.2025, 2024/565 E., 2025/123 K."
-    url: "https://mevzuat.adalet.gov.tr/ictihat/1162954300"
+  - ad: Yargıtay CGK, 12.03.2025, 2024/565 E., 2025/123 K.
+    url: https://mevzuat.adalet.gov.tr/ictihat/1162954300
     tur: incelenen
-  - ad: "Yargıtay 1. CD, 19.01.2026, 2024/6385 E., 2026/284 K."
-    url: "https://mevzuat.adalet.gov.tr/ictihat/1204818600"
+  - ad: Yargıtay 1. CD, 19.01.2026, 2024/6385 E., 2026/284 K.
+    url: https://mevzuat.adalet.gov.tr/ictihat/1204818600
     tur: incelenen
 ---
 ## Giriş
