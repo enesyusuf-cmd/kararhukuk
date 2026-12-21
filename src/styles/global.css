@@ -1,5 +1,5 @@
-/* Pastel bordo palet. Kontrastlar (hepsi ≥4.5:1): gövde 14.2, ikincil 5.6 / 6.7, bağlantı 6.8 / 10.0,
-   bant başlık 10.8 / 11.0, bant soluk 5.5 / 6.6, seçili düğme 6.0 / 7.8 (açık / koyu). Bağlantılar altı çizili kalır. */
+/* Lacivert ve fildişi palet. Kontrastlar (hepsi ≥4.5:1, açık / koyu): gövde 14.7 / 15.0, ikincil 5.8 / 6.8,
+   bağlantı 8.2 / 7.8, bant başlık 12.6 / 15.1, bant soluk 7.8 / 9.3, seçili düğme 7.5 / 6.5. Bağlantılar altı çizili kalır. */
 :root {
 	color-scheme: light;
 	--font-ui: 'EB Garamond Variable', Garamond, 'Times New Roman', serif;
@@ -8,53 +8,47 @@
 	--wide: 84rem;
 	--post-wide: 96rem;
 
-	--bg: #faf6f5;
+	--bg: #f8f6f1; /* fildişi */
 	--bg-2: #ffffff; /* kart */
-	--label: #2b2426;
-	--label-2: #6b6163;
-	--accent: #8a3f4d; /* bordo: bağlantılar ve seçili durumlar */
-	--secili-zemin: #f3e6e8;
-	--separator: #e3dadb;
-	--shadow: 0 12px 40px rgb(43 36 38 / 0.1);
+	--label: #1c2230;
+	--label-2: #5a6070;
+	--accent: #2b4a7a; /* lacivert: bağlantılar ve seçili durumlar */
+	--secili-zemin: #e6ecf5;
+	--separator: #e2e0d9;
+	--shadow: 0 12px 40px rgb(28 34 48 / 0.1);
 
-	/* Üst bant: açık modda açık bordo, koyu modda koyu bordo; düz renk */
-	--band: #ead7da;
+	/* Üst bant her iki modda da lacivert; düz renk */
+	--band: #1f2a44;
 	--band-2: var(--band);
-	--band-label: #3b1f25;
-	--band-label-2: #6e4a51;
-	--band-ink: 59 31 37; /* bant üstü çizgi ve zeminler: rgb(var(--band-ink) / x) */
+	--band-label: #f4f1ea;
+	--band-label-2: #b9c0cf;
+	--band-ink: 247 247 245; /* bant üstü çizgi ve zeminler: rgb(var(--band-ink) / x) */
 }
 /* Koyu mod: düğmeyle seçilir; seçilmemişse cihaz ayarına uyar. */
 html[data-tema='koyu'] {
 	color-scheme: dark;
-	--bg: #1e1a1b;
-	--bg-2: #262123;
-	--label: #efe7e8;
-	--label-2: #a89fa1;
-	--accent: #e8b9c1;
-	--secili-zemin: #3a2a2e;
-	--separator: #3a3335;
+	--bg: #161a22;
+	--bg-2: #1e232d;
+	--label: #eceef2;
+	--label-2: #a3aab8;
+	--accent: #9db8e3;
+	--secili-zemin: #24304a;
+	--separator: #2c3340;
 	--shadow: 0 12px 40px rgb(0 0 0 / 0.45);
-	--band: #3a2a2e;
-	--band-label: #f1e4e6;
-	--band-label-2: #c9aeb3;
-	--band-ink: 247 247 245;
+	--band: #141c2e;
 }
 /* JS kapalıysa cihaz ayarı */
 @media (prefers-color-scheme: dark) {
 	html:not([data-tema]) {
-		--bg: #1e1a1b;
-		--bg-2: #262123;
-		--label: #efe7e8;
-		--label-2: #a89fa1;
-		--accent: #e8b9c1;
-		--secili-zemin: #3a2a2e;
-		--separator: #3a3335;
+		--bg: #161a22;
+		--bg-2: #1e232d;
+		--label: #eceef2;
+		--label-2: #a3aab8;
+		--accent: #9db8e3;
+		--secili-zemin: #24304a;
+		--separator: #2c3340;
 		--shadow: 0 12px 40px rgb(0 0 0 / 0.45);
-		--band: #3a2a2e;
-		--band-label: #f1e4e6;
-		--band-label-2: #c9aeb3;
-		--band-ink: 247 247 245;
+		--band: #141c2e;
 	}
 }
 
