@@ -1,0 +1,135 @@
+---
+import AramaKutusu from '../components/AramaKutusu.astro';
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+---
+
+<!doctype html>
+<html lang="tr">
+	<head>
+		<BaseHead title="Ara" description="Karar Hukuk yazılarında, TCK ve CMK maddelerinde ve hukuk sözlüğünde arama." />
+	</head>
+	<body>
+		<Header />
+		<Hero title="Ara" crumbs={[{ ad: 'Ara' }]}>
+			<AramaKutusu />
+		</Hero>
+		<main id="icerik" class="wide">
+			<p class="durum" role="status">Yazı başlıkları ve özetleri, TCK ve CMK madde başlıkları ile sözlük terimleri içinde arar.</p>
+			<noscript><p>Arama için JavaScript gerekir. <a href="/yazilar/">Yazılara</a>, <a href="/tck-serhi/">TCK</a> ve <a href="/cmk-serhi/">CMK</a> maddelerine ya da <a href="/sozluk/">sözlüğe</a> göz atabilirsiniz.</p></noscript>
+			<div id="sonuclar"></div>
+		</main>
+		<script>
+			import { type Kayit, ara } from '../lib/arama';
+
+			const SINIR = 40; // her grupta en çok bu kadar sonuç
+			const GRUPLAR = [['yazi', 'Yazılar'], ['madde', 'TCK ve CMK maddeleri'], ['terim', 'Sözlük terimleri']] as const;
+			const kutu = document.querySelector<HTMLInputElement>('#ara')!;
+			const durum = document.querySelector<HTMLElement>('.durum')!;
+			const alan = document.querySelector<HTMLElement>('#sonuclar')!;
+			const aciklama = durum.textContent!;
+			let dizin: Promise<Kayit[]> | undefined;
+
+			const oge = (ad: string, metin?: string) => {
+				const e = document.createElement(ad);
+				if (metin) e.textContent = metin;
+				return e;
+			};
+			const goster = async () => {
+				const soru = kutu.value.trim();
+				// Adres aramayı taşır: sonuçtan geri dönünce arama yerinde durur
+				history.replaceState(null, '', soru ? `?q=${encodeURIComponent(soru)}` : location.pathname);
+				if (!soru) {
+					alan.replaceChildren();
+					durum.textContent = aciklama;
+					return;
+				}
+				let kayitlar: Kayit[];
+				try {
+					dizin ??= fetch('/ara.json').then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+					kayitlar = await dizin;
+				} catch {
+					dizin = undefined;
+					alan.replaceChildren();
+					durum.textContent = 'Arama dizini yüklenemedi. Bağlantınızı denetleyip yeniden deneyin.';
+					return;
+				}
+				if (soru !== kutu.value.trim()) return; // bu arada yazılan yeni aramanın sonucu gösterilecek
+				const sonuc = ara(kayitlar, soru);
+				durum.textContent = sonuc.length ? `“${soru}” için ${sonuc.length} sonuç.` : `“${soru}” için sonuç yok. Daha kısa bir sözcük ya da yalnız madde numarası deneyin.`;
+				alan.replaceChildren(
+					...GRUPLAR.flatMap(([tur, baslik]) => {
+						const grup = sonuc.filter((k) => k[0] === tur);
+						if (!grup.length) return [];
+						const bolum = oge('section');
+						const liste = oge('ul');
+						for (const [, adres, ad, ek] of grup.slice(0, SINIR)) {
+							const li = oge('li');
+							const a = oge('a', ad) as HTMLAnchorElement;
+							a.href = adres;
+							li.append(a);
+							if (ek) li.append(oge('p', ek));
+							liste.append(li);
+						}
+						bolum.append(oge('h2', `${baslik} (${grup.length})`), liste);
+						if (grup.length > SINIR) bolum.append(oge('p', `İlk ${SINIR} sonuç gösteriliyor.`));
+						return [bolum];
+					}),
+				);
+			};
+			let bekle: number | undefined;
+			kutu.addEventListener('input', () => {
+				clearTimeout(bekle);
+				bekle = window.setTimeout(goster, 150);
+			});
+			kutu.form!.addEventListener('submit', (e) => {
+				e.preventDefault();
+				clearTimeout(bekle);
+				goster();
+			});
+			kutu.value = new URLSearchParams(location.search).get('q') ?? '';
+			if (kutu.value) goster();
+			else kutu.focus();
+		</script>
+	</body>
+</html>
+
+<style>
+	main {
+		padding-top: 2rem;
+	}
+	.durum {
+		margin: 0 0 1rem;
+		color: var(--label-2);
+	}
+	#sonuclar {
+		max-width: 48rem;
+	}
+	#sonuclar :global(h2) {
+		margin: 2rem 0 0.5rem;
+		font-size: 1.4rem;
+	}
+	#sonuclar :global(ul) {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	#sonuclar :global(li) {
+		padding: 0.6rem 0;
+		border-top: 1px solid var(--separator);
+	}
+	#sonuclar :global(a) {
+		display: inline-block;
+		padding: 0.25rem 0;
+		font-size: 1.2rem;
+		font-weight: 600;
+		line-height: 1.35;
+	}
+	#sonuclar :global(p) {
+		margin: 0;
+		font-size: 1.05rem;
+		line-height: 1.5;
+		color: var(--label-2);
+	}
+</style>

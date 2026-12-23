@@ -1,5 +1,5 @@
 export const SITE_TITLE = 'Karar Hukuk';
-export const SITE_DESCRIPTION = 'Yargı kararları ve hukuki değerlendirmeler.';
+export const SITE_DESCRIPTION = 'Yargı kararları üzerine değerlendirmeler, TCK ve CMK maddeleri, hukuk sözlüğü.';
 
 // Menüdeki sıra bu sıradır. Yeni kategori eklemek için buraya bir satır ekle.
 export const KATEGORILER = [

@@ -5,7 +5,6 @@ import Header from '../components/Header.astro';
 import AlanKutulari from '../components/AlanKutulari.astro';
 import Hero from '../components/Hero.astro';
 import PostList from '../components/PostList.astro';
-import { SITE_DESCRIPTION } from '../consts';
 
 const posts = (await getCollection('blog', ({ data }) => !data.taslak)).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
@@ -15,7 +14,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.taslak)).sort(
 <!doctype html>
 <html lang="tr">
 	<head>
-		<BaseHead title="Tüm Yazılar" description={SITE_DESCRIPTION} />
+		<BaseHead title="Tüm Yazılar" description="Ceza hukuku ve ceza muhakemesi hukuku alanındaki bütün yazılar." />
 	</head>
 	<body>
 		<Header />

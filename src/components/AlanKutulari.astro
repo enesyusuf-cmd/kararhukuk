@@ -14,7 +14,7 @@ const kutular = [
 		ad: k.ad,
 		sayi: posts.filter((p) => p.data.kategori === k.slug).length,
 		aktif: secili === k.slug,
-	})),
+	})).filter((k) => k.sayi > 0 || k.aktif), // yazısı olmayan alan ilk yazıya kadar listede görünmez
 ];
 ---
 
@@ -61,8 +61,8 @@ const kutular = [
 		color: var(--accent);
 		font-weight: 600;
 	}
-	.sayi {
-		opacity: 0.7;
+	a:not([aria-current]) .sayi {
+		color: var(--label-2);
 	}
 	@media (max-width: 640px) {
 		a {

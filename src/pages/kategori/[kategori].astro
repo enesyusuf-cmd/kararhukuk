@@ -25,7 +25,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.taslak && data.ka
 	</head>
 	<body>
 		<Header />
-		<Hero title={ad} subtitle={`${ad} alanındaki karar ve değerlendirme yazıları.`} crumbs={[{ href: '/', ad: 'Yazılar' }, { ad }]} />
+		<Hero title={ad} subtitle={`${ad} alanındaki karar ve değerlendirme yazıları.`} crumbs={[{ href: '/yazilar/', ad: 'Yazılar' }, { ad }]} />
 		<main id="icerik" class="wide">
 			<AlanKutulari secili={kategori} />
 			<PostList posts={posts} />

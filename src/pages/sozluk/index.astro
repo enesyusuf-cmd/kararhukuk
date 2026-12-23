@@ -60,11 +60,9 @@ const ilkHarf = harfler[0];
 			</p>
 		</main>
 		<script>
+			import { sade as kucuk } from '../../lib/arama';
+
 			const SINIR = 300; // arama en çok bu kadar satır gösterir
-			// "temerrut" da "temerrüt"ü bulsun: küçük harf, Türkçe harfler ve şapkalar sadeleşir
-			const HARF: Record<string, string> = { ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u' };
-			const kucuk = (s: string) =>
-				s.toLocaleLowerCase('tr').replace(/[çğıöşü]/g, (h) => HARF[h]).normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
 			const kutu = document.querySelector<HTMLInputElement>('#sozluk-ara')!;
 			const dugmeler = [...document.querySelectorAll<HTMLButtonElement>('.harfler button')];
 			const satirlar = [...document.querySelectorAll<HTMLElement>('.madde')].map((el) => ({

@@ -1,0 +1,54 @@
+---
+// Ana sayfa ve /ara/ sayfasının arama kutusu; sonuçları /ara/ sayfası gösterir.
+---
+
+<form class="ara-kutusu" action="/ara/" role="search">
+	<label for="ara">Madde, yazı ya da terim ara</label>
+	<div class="satir">
+		<input id="ara" name="q" type="search" autocomplete="off" placeholder="TCK 188, tutuklama" />
+		<button type="submit">Ara</button>
+	</div>
+</form>
+
+<style>
+	.ara-kutusu {
+		margin-top: 1.75rem;
+		max-width: 40rem;
+	}
+	label {
+		display: block;
+		margin-bottom: 0.5rem;
+		font-size: 1rem;
+		color: var(--band-label-2);
+	}
+	.satir {
+		display: flex;
+		gap: 0.5rem;
+	}
+	input {
+		flex: 1;
+		min-width: 0;
+		min-height: 52px;
+		padding: 0 1.1rem;
+		border: 1px solid rgb(var(--band-ink) / 0.3);
+		border-radius: 12px;
+		background: var(--bg-2);
+		color: var(--label);
+		font: inherit;
+		font-size: 1.15rem;
+	}
+	input::placeholder {
+		color: var(--label-2);
+	}
+	button {
+		min-height: 52px;
+		padding: 0 1.4rem;
+		border: 0;
+		border-radius: 12px;
+		background: var(--band-label);
+		color: var(--band);
+		font: inherit;
+		font-weight: 600;
+		cursor: pointer;
+	}
+</style>

@@ -1,5 +1,6 @@
 ---
 import { SITE_TITLE } from '../consts';
+import { istatistikVar } from '../lib/istatistik';
 
 const path = Astro.url.pathname;
 const yazilarAktif = path.startsWith('/yazilar') || path.startsWith('/blog') || path.startsWith('/kategori');
@@ -13,13 +14,16 @@ const yazilarAktif = path.startsWith('/yazilar') || path.startsWith('/blog') || 
 			<a class="yazar" href="/hakkimda/" aria-current={path.startsWith('/hakkimda') ? 'page' : undefined}>Av. Enes Yusuf Şahin</a>
 		</div>
 		<div class="links">
+			<a class="item simge" href="/ara/" aria-label="Ara" aria-current={path.startsWith('/ara/') ? 'page' : undefined}>
+				<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0zM15.2 15.2 21 21" /></svg>
+			</a>
 			<a class="item serh" href="/tck-serhi/" aria-current={path.startsWith('/tck-serhi') ? 'page' : undefined}>TCK Şerhi</a>
 			<a class="item serh" href="/cmk-serhi/" aria-current={path.startsWith('/cmk-serhi') ? 'page' : undefined}>CMK Şerhi</a>
 			<a class="item" href="/yazilar/" aria-current={yazilarAktif ? 'page' : undefined}>Yazılar</a>
-			<a class="item" href="/istatistikler/" aria-current={path.startsWith('/istatistikler') ? 'page' : undefined}>İstatistikler</a>
+			{istatistikVar && <a class="item" href="/istatistikler/" aria-current={path.startsWith('/istatistikler') ? 'page' : undefined}>İstatistikler</a>}
 			<a class="item" href="/sozluk/" aria-current={path.startsWith('/sozluk') ? 'page' : undefined}>Hukuk Sözlüğü</a>
 			<a class="item" href="/hakkinda/" aria-current={path.startsWith('/hakkinda') ? 'page' : undefined}>Site Hakkında</a>
-			<button class="item tema" type="button" aria-label="Koyu mod" aria-pressed="false">
+			<button class="item simge tema" type="button" aria-label="Koyu mod" aria-pressed="false">
 				<svg class="ay" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></svg>
 				<svg class="gunes" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" /></g></svg>
 			</button>
@@ -186,7 +190,7 @@ const yazilarAktif = path.startsWith('/yazilar') || path.startsWith('/blog') || 
 	.item[aria-current='page'] {
 		font-weight: 600;
 	}
-	.tema {
+	.item.simge {
 		flex: none;
 		justify-content: center;
 		width: 44px;

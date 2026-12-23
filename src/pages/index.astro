@@ -1,19 +1,31 @@
 ---
 import { getCollection } from 'astro:content';
+import AramaKutusu from '../components/AramaKutusu.astro';
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import { KATEGORILER, SITE_DESCRIPTION, SITE_TITLE, kategoriAdi } from '../consts';
+import { KANUNLAR } from '../lib/serh';
+import { sozlukTerimleri } from '../lib/sozluk';
 
 const posts = (await getCollection('blog', ({ data }) => !data.taslak)).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
-const sonYazilar = posts.slice(0, 4);
+const sonYazilar = posts.slice(0, 5);
+// Yazısı olmayan alan ilk yazıya kadar görünmez.
 const alanlar = KATEGORILER.map((k) => ({
 	...k,
 	sayi: posts.filter((p) => p.data.kategori === k.slug).length,
-}));
+})).filter((k) => k.sayi > 0);
+const kaynaklar = [
+	...Object.values(KANUNLAR).map((k) => ({
+		href: `${k.yol}/`,
+		ad: `${k.kisa} Şerhi`,
+		aciklama: `${k.a.filter((m) => m.n.startsWith('Madde ')).length} madde, değişiklik notları ve genel gerekçe`,
+	})),
+	{ href: '/sozluk/', ad: 'Hukuk Sözlüğü', aciklama: `${(await sozlukTerimleri()).terimler.length.toLocaleString('tr')} terim ve anlamı` },
+];
 ---
 
 <!doctype html>
@@ -23,192 +35,144 @@ const alanlar = KATEGORILER.map((k) => ({
 	</head>
 	<body>
 		<Header />
-		<Hero
-			title={SITE_TITLE}
-			subtitle={SITE_DESCRIPTION}
-		/>
+		<Hero title="Ceza hukuku yazıları ve başvuru kaynağı" subtitle={SITE_DESCRIPTION}>
+			<AramaKutusu />
+		</Hero>
 		<main id="icerik" class="wide">
-			{sonYazilar.length > 0 && (
-				<section class="blok" aria-labelledby="son-yazilar" data-reveal>
-					<h2 id="son-yazilar">Son yazılar</h2>
-					<ul class="son-liste">
-						{sonYazilar.map((y) => (
+			<section aria-labelledby="son-yazilar">
+				<h2 id="son-yazilar">Son yazılar</h2>
+				<ul class="yazilar">
+					{sonYazilar.map((y) => (
+						<li>
+							<p class="meta">
+								{y.data.kategori ? kategoriAdi(y.data.kategori) : 'Genel'}, <FormattedDate date={y.data.pubDate} />
+							</p>
+							<h3><a href={`/blog/${y.id}/`}>{y.data.anaBaslik}</a></h3>
+							<p class="ozet">{y.data.description}</p>
+						</li>
+					))}
+				</ul>
+				<a class="tumu" href="/yazilar/">Tüm yazılar ({posts.length})</a>
+			</section>
+			<div>
+				<section aria-labelledby="kaynaklar">
+					<h2 id="kaynaklar">Başvuru kaynakları</h2>
+					<ul class="kaynaklar">
+						{kaynaklar.map((k) => (
 							<li>
-								<a class="kart" href={`/blog/${y.id}/`}>
-									<p class="meta">
-										{y.data.kategori ? kategoriAdi(y.data.kategori) : 'Genel'} · <FormattedDate date={y.data.pubDate} />
-									</p>
-									<h3>{y.data.baslik ?? y.data.title}</h3>
-									<p class="ozet">{y.data.description}</p>
-									<span class="devam">Okumaya devam et<span aria-hidden="true">→</span></span>
-								</a>
+								<a href={k.href}>{k.ad}</a>
+								<p>{k.aciklama}</p>
 							</li>
 						))}
 					</ul>
 				</section>
-			)}
-			<section class="blok" aria-labelledby="alanlar" data-reveal>
-				<h2 id="alanlar">Hukuk alanları</h2>
-				<ul class="alanlar">
-					{alanlar.map((k) => (
-						<li>
-							{k.sayi > 0 ? (
-								<a class="alan" href={`/kategori/${k.slug}/`}>
-									<span class="ad">{k.ad}</span>
-									<span class="sayi">{k.sayi} yazı</span>
-								</a>
-							) : (
-								<div class="alan bos">
-									<span class="ad">{k.ad}</span>
-									<span class="sayi">Henüz yazı yok</span>
-								</div>
-							)}
-						</li>
-					))}
-				</ul>
-			</section>
-			<a class="tumu" href="/yazilar/">Tüm yazılar<span aria-hidden="true">→</span></a>
+				<section aria-labelledby="alanlar">
+					<h2 id="alanlar">Yazı alanları</h2>
+					<ul class="alanlar">
+						{alanlar.map((k) => (
+							<li><a href={`/kategori/${k.slug}/`}>{k.ad}</a><span>{k.sayi} yazı</span></li>
+						))}
+					</ul>
+				</section>
+			</div>
 		</main>
 	</body>
 </html>
 <style>
-	.blok {
-		margin-bottom: 3.5rem;
-	}
-	.blok h2 {
-		display: flex;
-		align-items: center;
-		gap: 0.9rem;
-		margin: 0 0 1rem;
-		font-size: 0.95rem;
-		font-weight: 400;
-		letter-spacing: 0.18em;
-		text-transform: uppercase;
-		color: var(--label-2);
-	}
-	.blok h2::after {
-		content: '';
-		width: 3.5rem;
-		height: 1px;
-		background: currentColor;
-	}
-	.son-liste {
+	main {
 		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 1rem;
+		grid-template-columns: minmax(0, 1fr) 22rem;
+		column-gap: 4.5rem;
+		align-items: start;
+	}
+	h2 {
+		margin: 0 0 1rem;
+		font-size: 1.6rem;
+	}
+	ul {
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
-	.kart {
-		display: flex;
-		flex-direction: column;
-		box-sizing: border-box;
-		height: 100%;
-		padding: 1.75rem 2rem;
-		border: 1px solid var(--separator);
-		border-radius: 20px;
-		background: var(--bg-2);
-		color: var(--label);
-		text-decoration: none;
-		transition:
-			border-color 0.2s ease,
-			transform 0.2s ease;
+	p {
+		margin: 0;
 	}
-	.kart:hover {
-		border-color: var(--label-2);
-		transform: translateY(-2px);
+	.yazilar li {
+		padding: 1.4rem 0;
+		border-top: 1px solid var(--separator);
 	}
 	.meta {
-		margin: 0 0 0.6rem;
 		font-size: 1.05rem;
 		color: var(--label-2);
 	}
-	.kart h3 {
-		margin: 0 0 0.75rem;
-		font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+	h3 {
+		margin: 0.2rem 0 0.4rem;
+		font-size: clamp(1.4rem, 2.2vw, 1.65rem);
 		line-height: 1.25;
 	}
-	.ozet {
-		flex: 1;
-		margin: 0 0 1.25rem;
-		font-size: 1.15rem;
-		color: var(--label-2);
-	}
-	.devam {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.5rem;
-		min-height: 44px;
-		font-weight: 600;
-		text-decoration: underline 1px;
-		text-underline-offset: 0.2em;
-	}
-	.alanlar {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
-		gap: 0.75rem;
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-	.alan {
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		gap: 0.1rem;
-		box-sizing: border-box;
-		height: 100%;
-		min-height: 5.5rem;
-		padding: 0.75rem 1.25rem;
-		border: 1px solid var(--separator);
-		border-radius: 14px;
-		background: var(--bg-2);
+	h3 a {
 		color: var(--label);
 		text-decoration: none;
-		transition:
-			border-color 0.2s ease,
-			transform 0.2s ease;
 	}
-	a.alan:hover {
-		border-color: var(--label-2);
-		transform: translateY(-2px);
+	h3 a:hover {
+		text-decoration: underline 1px;
 	}
-	.alan .ad {
-		font-size: 1.25rem;
-		font-weight: 600;
-	}
-	.alan .sayi {
-		font-size: 1rem;
+	.ozet {
+		max-width: 40rem;
+		font-size: 1.15rem;
+		line-height: 1.5;
 		color: var(--label-2);
-	}
-	.alan.bos {
-		border-style: dashed;
-		background: transparent;
-		color: var(--label-2);
-	}
-	.alan.bos .ad {
-		font-weight: 400;
 	}
 	.tumu {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.5rem;
 		min-height: 44px;
-		margin-bottom: 3rem;
-		font-size: 1.25rem;
+		font-size: 1.2rem;
 		font-weight: 600;
-		color: var(--label);
-		text-underline-offset: 0.2em;
 	}
-	@media (max-width: 720px) {
-		.son-liste {
-			grid-template-columns: 1fr;
+	.kaynaklar {
+		margin-bottom: 2.5rem;
+		padding: 0.5rem 1.5rem;
+		border: 1px solid var(--separator);
+		border-radius: 14px;
+		background: var(--bg-2);
+	}
+	.kaynaklar li {
+		padding: 1rem 0;
+	}
+	.kaynaklar li + li,
+	.alanlar li {
+		border-top: 1px solid var(--separator);
+	}
+	.kaynaklar a {
+		font-size: 1.3rem;
+		font-weight: 600;
+	}
+	.kaynaklar p {
+		font-size: 1.05rem;
+		line-height: 1.4;
+		color: var(--label-2);
+	}
+	.alanlar li {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+	.alanlar a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+	}
+	.alanlar span {
+		color: var(--label-2);
+	}
+	@media (max-width: 960px) {
+		main {
+			display: block;
 		}
-	}
-	@media (max-width: 640px) {
-		.kart {
-			padding: 1.5rem 1.25rem;
+		main > div {
+			margin-top: 3rem;
 		}
 	}
 </style>

@@ -1,0 +1,41 @@
+---
+import AramaKutusu from '../components/AramaKutusu.astro';
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+---
+
+<!doctype html>
+<html lang="tr">
+	<head>
+		<BaseHead title="Sayfa bulunamadı" description="Aradığınız sayfa bulunamadı." />
+	</head>
+	<body>
+		<Header />
+		<Hero title="Sayfa bulunamadı" subtitle="Bu adreste bir sayfa yok. Adres değişmiş ya da yanlış yazılmış olabilir.">
+			<AramaKutusu />
+		</Hero>
+		<main id="icerik" class="wide">
+			<ul>
+				<li><a href="/yazilar/">Tüm yazılar</a></li>
+				<li><a href="/tck-serhi/">TCK Şerhi</a></li>
+				<li><a href="/cmk-serhi/">CMK Şerhi</a></li>
+				<li><a href="/sozluk/">Hukuk Sözlüğü</a></li>
+			</ul>
+		</main>
+	</body>
+</html>
+
+<style>
+	ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		font-size: 1.2rem;
+	}
+</style>

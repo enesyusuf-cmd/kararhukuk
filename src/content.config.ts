@@ -65,7 +65,16 @@ const blog = defineCollection({
 				ctx.addIssue({ code: 'custom', message: 'Başlık boş olamaz (panelde "Başlık" alanını doldur).' });
 				return z.NEVER;
 			}
-			return { ...d, title, baslik, altBaslik, ekBaslik };
+			return {
+				...d,
+				title,
+				// Yazı sayfasında başlık iki parça görünür: büyük ana başlık, altında alt ve ek başlık
+				anaBaslik: tek(baslik) ?? title,
+				altlik: baslik ? basligiBirlestir(undefined, altBaslik, ekBaslik) : undefined,
+				baslik,
+				altBaslik,
+				ekBaslik,
+			};
 		}),
 });
 

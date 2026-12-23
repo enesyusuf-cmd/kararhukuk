@@ -6,7 +6,6 @@
 	--font-text: var(--font-ui);
 	--measure: 42rem;
 	--wide: 84rem;
-	--post-wide: 96rem;
 
 	--bg: #f8f6f1; /* fildişi */
 	--bg-2: #ffffff; /* kart */
@@ -163,6 +162,10 @@ a {
 	font-size: 1.3125rem; /* 21px: uzun metin için */
 	line-height: 1.7;
 }
+/* Bağlantıyla gelinen başlık ve dipnotlar sabit menünün altında kalmasın */
+.prose [id] {
+	scroll-margin-top: 6rem;
+}
 .prose p,
 .prose ul,
 .prose ol {
@@ -285,8 +288,17 @@ body::after {
 	.icerige-atla,
 	.okuma-araclari,
 	.yan,
+	.fihrist,
+	.alinti,
+	.gezinti,
+	.bag,
+	.gecen-maddeler,
 	.hero .crumbs {
 		display: none !important;
+	}
+	.prose {
+		font-size: 11.5pt;
+		line-height: 1.5;
 	}
 	.hero {
 		padding: 0 0 6mm !important;

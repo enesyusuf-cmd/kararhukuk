@@ -9,21 +9,26 @@ import Kunye from '../components/Kunye.astro';
 import { kategoriAdi } from '../consts';
 import type { Karar } from '../lib/kararlar';
 
-type Props = Omit<CollectionEntry<'blog'>['data'], 'pubDate' | 'taslak'> & {
+type Props = Omit<CollectionEntry<'blog'>['data'], 'pubDate' | 'taslak' | 'anaBaslik' | 'altlik'> & {
+	anaBaslik?: string;
+	altlik?: string;
+	maddeler?: { href: string; ad: string; baslik: string }[]; // yazıda geçen TCK ve CMK maddeleri
 	pubDate?: Date;
 	basliklar?: MarkdownHeading[];
 	kararlar?: Karar[];
 	ust?: { href: string; ad: string }; // kategori yerine konum satırında görünecek üst sayfa
 };
 
-const { title, description, pubDate, updatedDate, kunye, kategori, basliklar = [], kararlar = [], ust } = Astro.props;
+const { title, anaBaslik = title, altlik, maddeler = [], description, pubDate, updatedDate, kunye, kategori, basliklar = [], kararlar = [], ust } = Astro.props;
 const incelenen = kararlar.filter((k) => k.incelenen);
 const atif = kararlar.filter((k) => !k.incelenen);
 const yanVar = basliklar.length > 1 || kararlar.length > 0;
 const crumbs = ust
-	? [ust, { ad: title }]
+	? [ust]
 	: kategori
-	? [{ href: `/kategori/${kategori}/`, ad: kategoriAdi(kategori) }, { ad: title }]
+	? [{ href: `/kategori/${kategori}/`, ad: kategoriAdi(kategori) }]
+	: pubDate
+	? [{ href: '/yazilar/', ad: 'Yazılar' }]
 	: [{ ad: title }];
 ---
 
@@ -37,7 +42,7 @@ const crumbs = ust
 	</head>
 	<body>
 		<Header />
-		<Hero title={title} crumbs={crumbs} genis yazi={!!pubDate}>
+		<Hero title={anaBaslik} subtitle={altlik} crumbs={crumbs} yazi={!!pubDate}>
 			{pubDate && (
 				<p class="date">
 					<FormattedDate date={pubDate} />
@@ -68,6 +73,14 @@ const crumbs = ust
 			<article data-reveal>
 				{kunye && <Kunye {...kunye} />}
 				<div class="prose"><slot /></div>
+				{maddeler.length > 0 && (
+					<section class="gecen-maddeler" aria-labelledby="gecen-maddeler">
+						<h2 id="gecen-maddeler">Yazıda geçen maddeler</h2>
+						<ul>
+							{maddeler.map((m) => <li><a href={m.href} title={m.baslik}>{m.ad}</a></li>)}
+						</ul>
+					</section>
+				)}
 			</article>
 			{kararlar.length > 0 && (
 				<aside class="kararlar yan" aria-labelledby="incelenen-kararlar">
@@ -159,7 +172,7 @@ const crumbs = ust
 </html>
 <style>
 	.date {
-		margin: 0;
+		margin: 0.75rem 0 0;
 		font-size: 1.05rem;
 		color: var(--band-label-2);
 	}
@@ -189,28 +202,27 @@ const crumbs = ust
 	/* Okuma modu: yan sütunlar gizli, metin ortada */
 	:global(html.okuma) .yazi-duzeni {
 		display: block;
-		max-width: 52rem;
+		max-width: var(--measure);
 	}
 	:global(html.okuma) .yan {
 		display: none;
 	}
 	/* Geniş ekran: solda içindekiler, ortada metin, sağda incelenen kararlar */
 	.yazi-duzeni {
-		max-width: var(--post-wide);
+		max-width: var(--wide);
 		display: grid;
-		grid-template-columns: 15rem minmax(0, 1fr) 17rem;
+		grid-template-columns: 15rem minmax(0, 40rem) 17rem; /* 40rem: satırda yaklaşık 70 karakter */
+		justify-content: space-between;
 		grid-template-areas: 'sol metin sag';
 		align-items: start;
-		column-gap: 3.5rem;
+		column-gap: 2.5rem;
 	}
 	.icindekiler {
 		grid-area: sol;
 	}
 	article {
 		grid-area: metin;
-		width: 100%;
-		max-width: 52rem;
-		justify-self: center;
+		min-width: 0;
 	}
 	.kararlar {
 		grid-area: sag;
@@ -301,6 +313,28 @@ const crumbs = ust
 		clip-path: inset(50%);
 		white-space: nowrap;
 	}
+	.gecen-maddeler {
+		margin-top: 3rem;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--separator);
+	}
+	.gecen-maddeler h2 {
+		margin: 0 0 0.5rem;
+		font-size: 1.3rem;
+	}
+	.gecen-maddeler ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 1.25rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.gecen-maddeler a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+	}
 	article > :global(.kunye) {
 		margin: 0 0 2rem;
 	}
@@ -308,7 +342,7 @@ const crumbs = ust
 	@media (max-width: 1199px) {
 		.yazi-duzeni {
 			display: block;
-			max-width: 52rem;
+			max-width: var(--measure);
 		}
 		.yan {
 			position: static;
@@ -329,6 +363,13 @@ const crumbs = ust
 			margin: 0;
 			pointer-events: auto;
 			cursor: pointer;
+		}
+		summary::after {
+			content: '▸';
+			margin-left: auto;
+		}
+		details[open] > summary::after {
+			content: '▾';
 		}
 		.kararlar {
 			margin-top: 3rem;

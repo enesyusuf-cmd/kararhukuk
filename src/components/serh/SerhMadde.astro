@@ -5,6 +5,7 @@ import Header from '../Header.astro';
 import Hero from '../Hero.astro';
 import SerhFihrist from './SerhFihrist.astro';
 import { render } from 'astro:content';
+import { maddeninYazilari } from '../../lib/maddeler';
 import {
 	KANUNLAR,
 	KARAR_TURLERI,
@@ -33,7 +34,7 @@ const paragraflar = m.p.map((p) =>
 		: { tur: /^\s*[a-zçğıöşü]{1,2}\)\s/.test(p) ? 'bent' : 'p', metin: p },
 );
 const href = (x: { n: string }) => `${k.yol}/${maddeSlug(x.n)}/`;
-// Panelden (Pages CMS) girilen gerekçe, şerh ve kararlar; yoksa kutularda "henüz eklenmedi" yazar.
+// Panelden (Pages CMS) girilen gerekçe, şerh ve kararlar; yoksa kutu çıkmaz, sondaki tek satırlık not söyler.
 const kayit = (await serhKayitlari(Astro.props.kod)).get(maddeAnahtar(m.n));
 const gerekce = (kayit?.data.gerekce ?? '').split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean);
 const islenmis = kayit?.body?.trim() ? await render(kayit) : undefined;
@@ -55,6 +56,11 @@ const basliklar = (islenmis?.headings ?? [])
 	});
 
 const kararlar = (kayit?.data.kararlar ?? []).map((x) => ({ ...x, ad: kararAdi(x) }));
+const eksikler = [!gerekce.length && 'gerekçe', !Serh && 'şerh', !kararlar.length && 'ilgili karar'].filter(Boolean) as string[];
+const eksikNotu = eksikler.length
+	? `Bu maddeye henüz ${new Intl.ListFormat('tr').format(eksikler)} eklenmedi.`
+	: '';
+const yazilar = await maddeninYazilari(Astro.props.kod, maddeAnahtar(m.n));
 const kararTurleri = [...new Set(kararlar.map((x) => x.tur))];
 
 // "Alıntı yap" metni; erişim tarihi ziyaretçinin tarayıcısında eklenir.
@@ -85,7 +91,6 @@ const alinti = `KararHukuk, ${serhAdi}, ${kisaMadde} (${m.t})${guncelleme ? `, s
 			</dl>
 		</Hero>
 		<div class="duzen">
-		<SerhFihrist kod={Astro.props.kod} i={i} />
 		<main id="icerik" class="madde">
 			<details class="alinti">
 				<summary>Alıntı yap</summary>
@@ -100,9 +105,17 @@ const alinti = `KararHukuk, ${serhAdi}, ${kisaMadde} (${m.t})${guncelleme ? `, s
 				</div>
 				<p class="kaynak">Kaynak: Mevzuat Bilgi Sistemi, güncel metin (14.12.2026 itibarıyla).</p>
 			</section>
-			<section class="kart" aria-labelledby="degisiklik-gecmisi">
-				<h2 id="degisiklik-gecmisi">Değişiklik geçmişi</h2>
-				{notlar.length || degisiklikler.length ? (
+			{yazilar.length > 0 && (
+				<section class="kart" aria-labelledby="yazilar">
+					<h2 id="yazilar">Bu maddenin geçtiği yazılar</h2>
+					<ul class="kararlar">
+						{yazilar.map((y) => <li><a href={`/blog/${y.id}/`}>{y.data.anaBaslik}</a></li>)}
+					</ul>
+				</section>
+			)}
+			{(notlar.length > 0 || degisiklikler.length > 0) && (
+				<section class="kart" aria-labelledby="degisiklik-gecmisi">
+					<h2 id="degisiklik-gecmisi">Değişiklik geçmişi</h2>
 					<>
 						{degisiklikler.length > 0 && (
 							<ul class="degisiklikler">
@@ -131,21 +144,17 @@ const alinti = `KararHukuk, ${serhAdi}, ${kisaMadde} (${m.t})${guncelleme ? `, s
 							</>
 						)}
 					</>
-				) : (
-					<p class="bos">Madde metninde değişiklik notu yok.</p>
-				)}
-			</section>
-			<section class="kart" aria-labelledby="gerekce">
-				<h2 id="gerekce">Gerekçesi</h2>
-				{gerekce.length ? (
+				</section>
+			)}
+			{gerekce.length > 0 && (
+				<section class="kart" aria-labelledby="gerekce">
+					<h2 id="gerekce">Gerekçesi</h2>
 					<div class="gerekce">{gerekce.map((p) => <p>{p}</p>)}</div>
-				) : (
-					<p class="bos">Bu maddenin gerekçesi henüz eklenmedi.</p>
-				)}
-			</section>
-			<section class="kart" aria-labelledby="serh">
-				<h2 id="serh">Şerh</h2>
-				{Serh ? (
+				</section>
+			)}
+			{Serh && (
+				<section class="kart" aria-labelledby="serh">
+					<h2 id="serh">Şerh</h2>
 					<>
 						{basliklar.length > 1 && (
 							<nav class="icindekiler" aria-label="Şerhin bölümleri">
@@ -161,13 +170,11 @@ const alinti = `KararHukuk, ${serhAdi}, ${kisaMadde} (${m.t})${guncelleme ? `, s
 						)}
 						<div class="prose serh-govde"><Serh /></div>
 					</>
-				) : (
-					<p class="bos">Bu madde için henüz şerh eklenmedi.</p>
-				)}
-			</section>
-			<section class="kart" aria-labelledby="ilgili-kararlar">
-				<h2 id="ilgili-kararlar">İlgili Kararlar</h2>
-				{kararlar.length ? (
+				</section>
+			)}
+			{kararlar.length > 0 && (
+				<section class="kart" aria-labelledby="ilgili-kararlar">
+					<h2 id="ilgili-kararlar">İlgili Kararlar</h2>
 					<>
 						{kararTurleri.length > 1 && (
 							<div class="suzgec" role="group" aria-label="Kararları merciiye göre süz">
@@ -196,16 +203,16 @@ const alinti = `KararHukuk, ${serhAdi}, ${kisaMadde} (${m.t})${guncelleme ? `, s
 							))}
 						</ul>
 					</>
-				) : (
-					<p class="bos">Bu madde ile ilgili karar henüz eklenmedi.</p>
-				)}
-			</section>
+				</section>
+			)}
+			{eksikNotu && <p class="bos">{eksikNotu}</p>}
 			<nav class="gezinti" aria-label="Maddeler arasında gezinti">
 				{onceki ? <a href={href(onceki)}><span aria-hidden="true">←</span>&nbsp;{onceki.n}</a> : <span />}
 				<a class="tum" href={`${k.yol}/`}>Tüm maddeler</a>
 				{sonraki ? <a href={href(sonraki)}>{sonraki.n}&nbsp;<span aria-hidden="true">→</span></a> : <span />}
 			</nav>
 		</main>
+		<SerhFihrist kod={Astro.props.kod} i={i} />
 		</div>
 		<script>
 			const yaz = async (metin: string, durum: Element | null) => {
@@ -277,7 +284,7 @@ const alinti = `KararHukuk, ${serhAdi}, ${kisaMadde} (${m.t})${guncelleme ? `, s
 		line-height: 1.45;
 		color: var(--band-label-2);
 	}
-	/* Geniş ekran: solda fihrist, ortada madde; dar ekranda fihrist maddenin üstünde kutu */
+	/* Geniş ekran: solda fihrist, ortada madde; dar ekranda fihrist maddenin altında kutu */
 	.duzen {
 		display: grid;
 		grid-template-columns: 17rem minmax(0, 52rem);
@@ -286,12 +293,16 @@ const alinti = `KararHukuk, ${serhAdi}, ${kisaMadde} (${m.t})${guncelleme ? `, s
 		column-gap: 3rem;
 		padding: 2.5rem 1.25rem 3rem;
 	}
+	/* Kaynakta madde metni önce gelir: telefonda da ilk o okunur */
 	.madde {
 		min-width: 0;
+		padding: 0; /* boşluğu .duzen verir */
+		grid-area: 1 / 2;
 	}
 	@media (max-width: 1199px) {
 		.duzen {
 			display: block;
+			width: 100%; /* body esnek sütun: genişlik verilmezse kırılmayan fihrist satırı kadar açılır */
 			max-width: 52rem;
 			margin: 0 auto;
 		}
@@ -559,11 +570,6 @@ const alinti = `KararHukuk, ${serhAdi}, ${kisaMadde} (${m.t})${guncelleme ? `, s
 		color: var(--label-2);
 		font: inherit;
 		cursor: pointer;
-		opacity: 0.55;
-	}
-	.madde :global(:is(h2, h3):hover > .bag),
-	.madde :global(.bag:focus-visible) {
-		opacity: 1;
 	}
 	.madde :global(.bag[data-ok])::after {
 		content: ' Kopyalandı';
