@@ -1,13 +1,12 @@
 ---
 import { SITE_TITLE } from '../consts';
-import { istatistikVar } from '../lib/istatistik';
 
 const path = Astro.url.pathname;
 const menu = [
 	{ href: '/yazilar/', ad: 'Yazılar', aktif: /^\/(yazilar|blog|kategori)\//.test(path) },
 	{ href: '/tck-serhi/', ad: 'TCK', ek: 'Şerhi', aktif: path.startsWith('/tck-serhi/') },
 	{ href: '/cmk-serhi/', ad: 'CMK', ek: 'Şerhi', aktif: path.startsWith('/cmk-serhi/') },
-	...(istatistikVar ? [{ href: '/istatistikler/', ad: 'İstatistikler', aktif: path.startsWith('/istatistikler/') }] : []),
+	{ href: '/istatistikler/', ad: 'İstatistikler', aktif: path.startsWith('/istatistikler/') },
 	{ href: '/sozluk/', ad: 'Sözlük', aktif: path.startsWith('/sozluk/') },
 	{ href: '/hakkinda/', ad: 'Hakkında', aktif: /^\/hakk(inda|imda)\//.test(path) },
 ];
@@ -158,7 +157,13 @@ const menu = [
 	:global(html[data-tema='koyu']) .tema .gunes {
 		display: block;
 	}
-	/* Dar ekranda bağlantılar ikinci satıra iner ve hepsi sığar: "TCK Şerhi" yerine "TCK" */
+	/* Hepsi tek satıra sığsın diye "TCK Şerhi" yerine "TCK" */
+	@media (max-width: 860px) {
+		.ek {
+			display: none;
+		}
+	}
+	/* Dar ekranda bağlantılar ikinci satıra iner */
 	@media (max-width: 767px) {
 		.site-header {
 			position: absolute;
@@ -172,14 +177,17 @@ const menu = [
 			justify-content: space-between;
 			gap: 0 0.75rem;
 		}
-		.ek {
-			display: none;
-		}
 	}
-	@media (max-width: 360px) {
+	@media (max-width: 440px) {
 		nav {
 			column-gap: 0.4rem;
 			font-size: 1rem;
+		}
+	}
+	@media (max-width: 350px) {
+		nav {
+			column-gap: 0.3rem;
+			font-size: 0.9rem;
 		}
 	}
 </style>

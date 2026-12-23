@@ -12,6 +12,3 @@ export async function istatistikler() {
 		(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 	);
 }
-
-// Menü bağlantısı ilk kayda kadar görünmez; her sayfada yeniden sorulmasın diye bir kez hesaplanır.
-export const istatistikVar = (await istatistikler()).length > 0;
