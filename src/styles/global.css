@@ -1,5 +1,5 @@
-/* Lacivert ve fildişi palet. Kontrastlar (hepsi ≥4.5:1, açık / koyu): gövde 14.7 / 15.0, ikincil 5.8 / 6.8,
-   bağlantı 8.2 / 7.8, bant başlık 12.6 / 15.1, bant soluk 7.8 / 9.3, seçili düğme 7.5 / 6.5. Bağlantılar altı çizili kalır. */
+/* Kâğıt ve Mürekkep (Hukuk Masası paleti): gri kâğıt zemin, siyah mürekkep, renk yok.
+   Kontrastlar (açık / koyu): gövde 16.2 / 15.7, ikincil 6.0 / 7.8, bant soluk 8.7 / 8.5. Bağlantılar metinle aynı renkte: altı çizili kalır. */
 :root {
 	color-scheme: light;
 	--font-ui: 'EB Garamond Variable', Garamond, 'Times New Roman', serif;
@@ -7,47 +7,47 @@
 	--measure: 42rem;
 	--wide: 84rem;
 
-	--bg: #f8f6f1; /* fildişi */
+	--bg: #f7f7f5; /* kâğıt */
 	--bg-2: #ffffff; /* kart */
-	--label: #1c2230;
-	--label-2: #5a6070;
-	--accent: #2b4a7a; /* lacivert: bağlantılar ve seçili durumlar */
-	--secili-zemin: #e6ecf5;
-	--separator: #e2e0d9;
-	--shadow: 0 12px 40px rgb(28 34 48 / 0.1);
+	--label: #1a1a1a; /* mürekkep */
+	--label-2: #5f5f5c;
+	--accent: #1a1a1a; /* bağlantılar ve seçili durumlar */
+	--secili-zemin: #efefec;
+	--separator: #dcdcd8;
+	--shadow: 0 12px 40px rgb(26 26 26 / 0.1);
 
-	/* Üst bant her iki modda da lacivert; düz renk */
-	--band: #1f2a44;
+	/* Üst bant mürekkep rengi; düz renk */
+	--band: #1a1a1a;
 	--band-2: var(--band);
-	--band-label: #f4f1ea;
-	--band-label-2: #b9c0cf;
+	--band-label: #f7f7f5;
+	--band-label-2: #b8b8b3;
 	--band-ink: 247 247 245; /* bant üstü çizgi ve zeminler: rgb(var(--band-ink) / x) */
 }
 /* Koyu mod: düğmeyle seçilir; seçilmemişse cihaz ayarına uyar. */
 html[data-tema='koyu'] {
 	color-scheme: dark;
-	--bg: #161a22;
-	--bg-2: #1e232d;
-	--label: #eceef2;
-	--label-2: #a3aab8;
-	--accent: #9db8e3;
-	--secili-zemin: #24304a;
-	--separator: #2c3340;
+	--bg: #141414;
+	--bg-2: #1c1c1c;
+	--label: #ededea;
+	--label-2: #a9a9a4;
+	--accent: #ededea;
+	--secili-zemin: #2a2a28;
+	--separator: #2e2e2c;
 	--shadow: 0 12px 40px rgb(0 0 0 / 0.45);
-	--band: #141c2e;
+	--band: #1c1c1c;
 }
 /* JS kapalıysa cihaz ayarı */
 @media (prefers-color-scheme: dark) {
 	html:not([data-tema]) {
-		--bg: #161a22;
-		--bg-2: #1e232d;
-		--label: #eceef2;
-		--label-2: #a3aab8;
-		--accent: #9db8e3;
-		--secili-zemin: #24304a;
-		--separator: #2c3340;
+		--bg: #141414;
+		--bg-2: #1c1c1c;
+		--label: #ededea;
+		--label-2: #a9a9a4;
+		--accent: #ededea;
+		--secili-zemin: #2a2a28;
+		--separator: #2e2e2c;
 		--shadow: 0 12px 40px rgb(0 0 0 / 0.45);
-		--band: #141c2e;
+		--band: #1c1c1c;
 	}
 }
 
