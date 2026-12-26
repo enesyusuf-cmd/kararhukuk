@@ -1,8 +1,17 @@
 # Pages CMS yönetim paneli ayarı (https://app.pagescms.org).
 # Kategori listesi src/consts.ts ile aynı olmalı; orada kategori eklenirse buraya da ekle.
+# İlk kitaplık yazı içi görseller içindir. Kapaklar src/assets/kapak'a gider ki site derlenirken küçültülsün.
 media:
-  input: public/uploads
-  output: /uploads
+  - name: yazi-gorselleri
+    label: Yazı görselleri
+    input: public/uploads
+    output: /uploads
+  - name: kapaklar
+    label: Kapak fotoğrafları
+    input: src/assets/kapak
+    output: /kapak
+    extensions: [jpg, jpeg, png, webp, avif]
+    rename: safe
 
 content:
   - name: yazilar
@@ -41,6 +50,20 @@ content:
         type: text
         required: true
         description: Ana sayfada başlığın altında görünen tek cümle.
+      - name: kapak
+        label: Kapak fotoğrafı
+        type: image
+        description: İsteğe bağlı; yatay ve en az 1600 piksel geniş olsun. Yalnız kendi çektiğin, telifi dolmuş ya da lisansı uygun fotoğrafı yükle. Boşsa kapakta yazıda en çok anılan madde numarası görünür.
+        options:
+          media: kapaklar
+      - name: kapakAlt
+        label: Fotoğraf açıklaması
+        type: string
+        description: Fotoğrafta ne göründüğünü bir cümleyle yaz; görme engelliler için ekran okuyucu okur.
+      - name: kapakKaynak
+        label: Fotoğraf kaynağı
+        type: string
+        description: Yazı sayfasında fotoğrafın altında "Fotoğraf - ..." olarak görünür, ör. *Ad Soyad, CC BY 4.0*. Lisans istiyorsa doldur.
       - name: pubDate
         label: Yayın tarihi
         type: date

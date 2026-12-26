@@ -1,0 +1,53 @@
+---
+// Yazının kapağı. Fotoğraf yoksa siyah zeminde, yazıda en çok anılan madde numarası görünür.
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import { kapakGorseli } from '../lib/kapak';
+import { enCokAnilanMadde } from '../lib/maddeler';
+
+interface Props {
+	yazi: CollectionEntry<'blog'>;
+	sizes: string;
+	oncelikli?: boolean; // ilk ekranda görünen kapak: hemen yüklenir
+}
+const { yazi, sizes, oncelikli = false } = Astro.props;
+const gorsel = kapakGorseli(yazi.data.kapak);
+---
+
+<div class="kapak">
+	{gorsel ? (
+		<Image src={gorsel} alt={yazi.data.kapakAlt ?? ''} widths={[480, 800, 1200, 1600]} sizes={sizes} loading={oncelikli ? 'eager' : 'lazy'} fetchpriority={oncelikli ? 'high' : 'auto'} />
+	) : (
+		<span class="madde" aria-hidden="true">{enCokAnilanMadde(yazi.body) ?? 'Karar Hukuk'}</span>
+	)}
+</div>
+
+<style>
+	.kapak {
+		position: relative;
+		overflow: hidden;
+		aspect-ratio: 16 / 9;
+		background: var(--kapak-zemin);
+		container-type: inline-size;
+	}
+	.kapak :global(img) {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		border-radius: 0;
+	}
+	.madde {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		align-items: flex-end;
+		padding: 5cqw 6cqw;
+		border-left: 1.4cqw solid var(--yaka);
+		color: #fff;
+		font-size: 13cqw;
+		font-weight: 700;
+		line-height: 1;
+		letter-spacing: -0.01em;
+	}
+</style>

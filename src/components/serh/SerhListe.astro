@@ -1,5 +1,6 @@
 ---
 import BaseHead from '../BaseHead.astro';
+import Footer from '../Footer.astro';
 import Header from '../Header.astro';
 import Hero from '../Hero.astro';
 import { KANUNLAR, maddeSlug } from '../../lib/serh';
@@ -63,6 +64,7 @@ const baslik = `${k.kisa} Şerhi`;
 				btn.textContent = ac ? 'Tümünü kapat' : 'Tümünü aç';
 			});
 		</script>
+		<Footer />
 	</body>
 </html>
 

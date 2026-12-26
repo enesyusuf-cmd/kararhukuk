@@ -50,6 +50,12 @@ const MADDELER = new Map(
 export const yazininMaddeleri = (govde?: string) =>
 	[...maddeleriBul(govde).keys()].flatMap((a) => MADDELER.get(a) ?? []).sort((a, b) => a.sira - b.sira);
 
+// Yazıda en çok anılan madde, ör. "TCK 191"; fotoğrafı olmayan yazının kapağında görünür.
+export function enCokAnilanMadde(govde?: string) {
+	const [ilk] = [...maddeleriBul(govde)].sort((a, b) => b[1] - a[1]);
+	return ilk && MADDELER.get(ilk[0])?.ad.replace(' m. ', ' ');
+}
+
 // Maddenin geçtiği yazılar, en çok geçenden başlayarak. Yazılar bir kez taranır.
 let tarama: Promise<{ yazi: CollectionEntry<'blog'>; maddeler: Map<string, number> }[]> | undefined;
 export async function maddeninYazilari(kod: Kod, anahtar: string) {

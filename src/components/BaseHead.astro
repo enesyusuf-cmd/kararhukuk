@@ -8,13 +8,14 @@ interface Props {
 	title: string;
 	description: string;
 	// Yazı sayfalarında verilir: arama motorlarına "makale" olarak tanıtılır (yazar, tarih).
+	gorsel?: string; // paylaşım görseli; verilmezse sitenin genel görseli
 	makale?: { yayin: Date; guncelleme?: Date; bolum?: string };
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const { title, description, makale } = Astro.props;
+const { title, description, makale, gorsel: ozelGorsel = '/og.png' } = Astro.props;
 const YAZAR = { '@type': 'Person', name: 'Av. Enes Yusuf Şahin', url: new URL('/hakkimda/', Astro.site).href };
-const gorsel = new URL('/og.png', Astro.site).href;
+const gorsel = new URL(ozelGorsel, Astro.site).href;
 const yapisal = makale
 	? {
 			'@context': 'https://schema.org',

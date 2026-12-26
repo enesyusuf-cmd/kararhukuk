@@ -2,29 +2,25 @@
 import { getCollection } from 'astro:content';
 import AramaKutusu from '../components/AramaKutusu.astro';
 import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
-import Hero from '../components/Hero.astro';
-import FormattedDate from '../components/FormattedDate.astro';
-import { KATEGORILER, SITE_DESCRIPTION, SITE_TITLE, kategoriAdi } from '../consts';
+import Kapak from '../components/Kapak.astro';
+import PostList from '../components/PostList.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import { KANUNLAR } from '../lib/serh';
 import { sozlukTerimleri } from '../lib/sozluk';
 
 const posts = (await getCollection('blog', ({ data }) => !data.taslak)).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
-const sonYazilar = posts.slice(0, 5);
-// Yazısı olmayan alan ilk yazıya kadar görünmez.
-const alanlar = KATEGORILER.map((k) => ({
-	...k,
-	sayi: posts.filter((p) => p.data.kategori === k.slug).length,
-})).filter((k) => k.sayi > 0);
+const [ilk, ...digerleri] = posts;
 const kaynaklar = [
 	...Object.values(KANUNLAR).map((k) => ({
 		href: `${k.yol}/`,
 		ad: `${k.kisa} Şerhi`,
-		aciklama: `${k.a.filter((m) => m.n.startsWith('Madde ')).length} madde, değişiklik notları ve genel gerekçe`,
+		aciklama: `${k.a.filter((m) => m.n.startsWith('Madde ')).length} madde`,
 	})),
-	{ href: '/sozluk/', ad: 'Hukuk Sözlüğü', aciklama: `${(await sozlukTerimleri()).terimler.length.toLocaleString('tr')} terim ve anlamı` },
+	{ href: '/sozluk/', ad: 'Hukuk Sözlüğü', aciklama: `${(await sozlukTerimleri()).terimler.length.toLocaleString('tr')} terim` },
 ];
 ---
 
@@ -35,144 +31,156 @@ const kaynaklar = [
 	</head>
 	<body>
 		<Header />
-		<Hero title="Ceza hukuku yazıları" subtitle={SITE_DESCRIPTION}>
-			<AramaKutusu />
-		</Hero>
 		<main id="icerik" class="wide">
+			<h1 class="gizli">{SITE_TITLE}: ceza hukuku yazıları</h1>
+			{ilk && (
+				<a class="one-cikan" href={`/blog/${ilk.id}/`}>
+					<Kapak yazi={ilk} sizes="(max-width: 1344px) 100vw, 1304px" oncelikli />
+					<div class="yazi">
+						<h2>{ilk.data.anaBaslik}</h2>
+						<p>{ilk.data.description}</p>
+					</div>
+				</a>
+			)}
+			<section class="basvuru acik-zemin" aria-label="Arama ve başvuru kaynakları">
+				<AramaKutusu />
+				<ul>
+					{kaynaklar.map((k) => <li><a href={k.href}>{k.ad}</a><span>{k.aciklama}</span></li>)}
+				</ul>
+			</section>
 			<section aria-labelledby="son-yazilar">
 				<h2 id="son-yazilar">Son yazılar</h2>
-				<ul class="yazilar">
-					{sonYazilar.map((y) => (
-						<li>
-							<p class="meta">
-								{y.data.kategori ? kategoriAdi(y.data.kategori) : 'Genel'}, <FormattedDate date={y.data.pubDate} />
-							</p>
-							<h3><a href={`/blog/${y.id}/`}>{y.data.anaBaslik}</a></h3>
-							<p class="ozet">{y.data.description}</p>
-						</li>
-					))}
-				</ul>
+				<PostList posts={digerleri.slice(0, 6)} baslik="h3" />
 				<a class="tumu" href="/yazilar/">Tüm yazılar ({posts.length})</a>
 			</section>
-			<div>
-				<section aria-labelledby="kaynaklar">
-					<h2 id="kaynaklar">Başvuru kaynakları</h2>
-					<ul class="kaynaklar">
-						{kaynaklar.map((k) => (
-							<li>
-								<a href={k.href}>{k.ad}</a>
-								<p>{k.aciklama}</p>
-							</li>
-						))}
-					</ul>
-				</section>
-				<section aria-labelledby="alanlar">
-					<h2 id="alanlar">Yazı alanları</h2>
-					<ul class="alanlar">
-						{alanlar.map((k) => (
-							<li><a href={`/kategori/${k.slug}/`}>{k.ad}</a><span>{k.sayi} yazı</span></li>
-						))}
-					</ul>
-				</section>
-			</div>
 		</main>
+		<Footer />
 	</body>
 </html>
 <style>
 	main {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) 22rem;
-		column-gap: 4.5rem;
-		align-items: start;
+		padding-top: 7rem;
 	}
-	h2 {
+	.gizli {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: 0;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+	.one-cikan {
+		position: relative;
+		display: block;
+		background: var(--kapak-zemin);
+		color: #fff;
+		text-decoration: none;
+	}
+	.one-cikan :global(.kapak) {
+		aspect-ratio: 21 / 10;
+	}
+	/* Fotoğrafsız kapakta madde numarası sağ altta durur, başlıkla çakışmaz */
+	.one-cikan :global(.madde) {
+		justify-content: flex-end;
+		border-left-width: 0.6cqw;
+		font-size: 8.5cqw;
+		color: var(--yaka);
+	}
+	/* Koyu perde: beyaz yazı açık renkli fotoğrafta da okunur */
+	.one-cikan .yazi {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		padding: 2rem 40% 2rem 4.5%;
+		background: linear-gradient(90deg, rgb(10 10 10 / 0.86) 0 48%, rgb(10 10 10 / 0.6) 62%, transparent 88%);
+	}
+	.one-cikan:has(:global(.madde)) .yazi {
+		background: none;
+	}
+	.one-cikan h2 {
 		margin: 0 0 1rem;
-		font-size: 1.6rem;
+		font-size: clamp(1.9rem, 4vw, 3.4rem);
+		line-height: 1.08;
+		font-weight: 700;
+		text-wrap: balance;
 	}
-	ul {
+	.one-cikan p {
+		margin: 0;
+		font-size: 1.25rem;
+		line-height: 1.5;
+	}
+	.one-cikan:hover h2 {
+		text-decoration: underline 2px;
+		text-underline-offset: 0.12em;
+	}
+	.basvuru {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 1.5rem 3rem;
+		margin: 2.5rem 0 4rem;
+		padding-bottom: 2.5rem;
+		border-bottom: 1px solid var(--separator);
+	}
+	.basvuru :global(.ara-kutusu) {
+		flex: 1 1 24rem;
+		margin-top: 0;
+		max-width: 36rem;
+	}
+	.basvuru ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 2.25rem;
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
-	p {
-		margin: 0;
+	.basvuru li {
+		line-height: 1.3;
 	}
-	.yazilar li {
-		padding: 1.4rem 0;
-		border-top: 1px solid var(--separator);
+	.basvuru a {
+		display: flex;
+		align-items: center;
+		min-height: 32px;
+		font-size: 1.25rem;
+		font-weight: 600;
 	}
-	.meta {
-		font-size: 1.05rem;
+	.basvuru span {
+		font-size: 1rem;
 		color: var(--label-2);
 	}
-	h3 {
-		margin: 0.2rem 0 0.4rem;
-		font-size: clamp(1.4rem, 2.2vw, 1.65rem);
-		line-height: 1.25;
-	}
-	h3 a {
-		color: var(--label);
-		text-decoration: none;
-	}
-	h3 a:hover {
-		text-decoration: underline 1px;
-	}
-	.ozet {
-		max-width: 40rem;
-		font-size: 1.15rem;
-		line-height: 1.5;
-		color: var(--label-2);
+	#son-yazilar {
+		margin: 0 0 1.75rem;
+		font-size: clamp(2.25rem, 4.5vw, 3rem);
+		font-weight: 700;
+		color: var(--accent);
 	}
 	.tumu {
 		display: inline-flex;
 		align-items: center;
 		min-height: 44px;
-		font-size: 1.2rem;
+		margin-top: 2.5rem;
+		font-size: 1.25rem;
 		font-weight: 600;
 	}
-	.kaynaklar {
-		margin-bottom: 2.5rem;
-		padding: 0.5rem 1.5rem;
-		border: 1px solid var(--separator);
-		border-radius: 14px;
-		background: var(--bg-2);
-	}
-	.kaynaklar li {
-		padding: 1rem 0;
-	}
-	.kaynaklar li + li,
-	.alanlar li {
-		border-top: 1px solid var(--separator);
-	}
-	.kaynaklar a {
-		font-size: 1.3rem;
-		font-weight: 600;
-	}
-	.kaynaklar p {
-		font-size: 1.05rem;
-		line-height: 1.4;
-		color: var(--label-2);
-	}
-	.alanlar li {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 1rem;
-	}
-	.alanlar a {
-		display: inline-flex;
-		align-items: center;
-		min-height: 44px;
-	}
-	.alanlar span {
-		color: var(--label-2);
-	}
-	@media (max-width: 960px) {
+	@media (max-width: 767px) {
 		main {
-			display: block;
+			padding-top: 9rem;
 		}
-		main > div {
-			margin-top: 3rem;
+		.one-cikan :global(.kapak) {
+			aspect-ratio: 16 / 9;
+		}
+		.one-cikan .yazi {
+			position: static;
+			padding: 1.25rem 1.25rem 1.5rem;
+			background: none;
+		}
+		.one-cikan p {
+			font-size: 1.15rem;
 		}
 	}
 </style>

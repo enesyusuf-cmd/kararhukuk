@@ -2,15 +2,17 @@
 import type { CollectionEntry } from 'astro:content';
 import { kategoriAdi } from '../consts';
 import FormattedDate from './FormattedDate.astro';
+import Kapak from './Kapak.astro';
 
 interface Props {
 	posts: CollectionEntry<'blog'>[];
+	baslik?: 'h2' | 'h3'; // liste bir h2 bölümünün içindeyse h3
 }
-const { posts } = Astro.props;
+const { posts, baslik: Baslik = 'h2' } = Astro.props;
 ---
 
 {posts.length === 0 && (
-	<div class="bos" data-reveal>
+	<div class="bos">
 		<svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M6 2.5h8l4 4v15H6zM14 2.5v4h4M9 12h6M9 15.5h6" /></svg>
 		<p class="bos-baslik">Burada henüz yazı yok.</p>
 		<p>Bu alandaki yazılar yayımlandıkça burada listelenecek.</p>
@@ -18,20 +20,14 @@ const { posts } = Astro.props;
 	</div>
 )}
 <ul class="grid">
-	{posts.map((post, i) => (
-		<li data-reveal style={`transition-delay:${(i % 3) * 80}ms`}>
-			<a class="card" href={`/blog/${post.id}/`}>
-				<span class="pill">
-					<svg viewBox="0 0 16 16" aria-hidden="true" width="13" height="13">
-						<path fill="none" stroke="currentColor" stroke-width="1.3" d="M4 1.5h5l3 3v10H4zM9 1.5v3h3M6 8h4M6 10.5h4" />
-					</svg>
-					{post.data.kategori ? kategoriAdi(post.data.kategori) : 'Genel'}
-				</span>
-				<h2>{post.data.title}</h2>
+	{posts.map((post) => (
+		<li>
+			<a class="yazi" href={`/blog/${post.id}/`}>
+				<Kapak yazi={post} sizes="(max-width: 700px) 100vw, 640px" />
+				<Baslik class="baslik">{post.data.anaBaslik}</Baslik>
 				<p class="desc">{post.data.description}</p>
 				<p class="meta">
-					<FormattedDate date={post.data.pubDate} />
-					{post.data.kunye && <> · {post.data.kunye.mahkeme}</>}
+					{post.data.kategori ? kategoriAdi(post.data.kategori) : 'Genel'}, <FormattedDate date={post.data.pubDate} />
 				</p>
 			</a>
 		</li>
@@ -46,7 +42,6 @@ const { posts } = Astro.props;
 		gap: 0.75rem;
 		padding: 4.5rem 1.5rem;
 		border: 1px dashed var(--separator);
-		border-radius: 16px;
 		text-align: center;
 		color: var(--label-2);
 	}
@@ -71,94 +66,43 @@ const { posts } = Astro.props;
 		font-weight: 600;
 		text-decoration: none;
 	}
-	/* Yazılar alt alta, tek sütun */
 	.grid {
-		display: flex;
-		flex-direction: column;
-		gap: 1.25rem;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 3.5rem 2.5rem;
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
-	.card {
-		position: relative;
-		overflow: hidden;
-		display: flex;
-		flex-direction: column;
-		height: 100%;
-		padding: 1.6rem 1.6rem 1.4rem;
+	.yazi {
+		display: block;
 		color: inherit;
 		text-decoration: none;
-		background: var(--bg-2);
-		border: 1px solid var(--separator);
-		border-radius: 16px;
-		transition:
-			transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
-			box-shadow 0.3s ease,
-			border-color 0.3s ease;
 	}
-	/* Köşede beliren daire */
-	.card::after {
-		content: '';
-		position: absolute;
-		top: -40px;
-		right: -40px;
-		width: 110px;
-		height: 110px;
-		border-radius: 50%;
-		background: var(--bg);
-		transform: scale(0.4);
-		opacity: 0;
-		transition:
-			transform 0.4s ease,
-			opacity 0.4s ease;
+	.baslik {
+		margin: 1.1rem 0 0.4rem;
+		font-size: clamp(1.45rem, 2.2vw, 1.75rem);
+		line-height: 1.2;
+		font-weight: 700;
+		text-wrap: balance;
 	}
-	.card:hover {
-		transform: translateY(-6px) scale(1.01);
-		box-shadow: var(--shadow);
-		border-color: transparent;
-	}
-	.card:hover::after {
-		transform: scale(1);
-		opacity: 1;
-	}
-	.pill {
-		align-self: flex-start;
-		display: inline-flex;
-		align-items: center;
-		gap: 0.35rem;
-		margin-bottom: 1rem;
-		padding: 0.2rem 0.75rem;
-		font-size: 0.95rem;
-		color: var(--label-2);
-		border: 1px solid var(--separator);
-		border-radius: 999px;
-		background: var(--bg);
-		position: relative;
-		z-index: 1;
-	}
-	h2 {
-		position: relative;
-		z-index: 1;
-		margin: 0 0 0.5rem;
-		font-size: 1.45rem;
-		line-height: 1.25;
-		text-decoration: underline 1px transparent;
+	.yazi:hover .baslik {
+		text-decoration: underline 2px var(--accent);
 		text-underline-offset: 0.18em;
-		transition: text-decoration-color 0.3s ease;
-	}
-	.card:hover h2 {
-		text-decoration-color: currentColor;
 	}
 	.desc {
-		max-width: 48rem;
-		margin: 0 0 1rem;
-		color: var(--label-2);
-		flex: 1;
+		margin: 0 0 0.6rem;
+		line-height: 1.5;
 	}
 	.meta {
 		margin: 0;
 		font-size: 1rem;
 		color: var(--label-2);
+	}
+	@media (max-width: 700px) {
+		.grid {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 2.75rem;
+		}
 	}
 </style>

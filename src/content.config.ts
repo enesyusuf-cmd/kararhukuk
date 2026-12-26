@@ -29,6 +29,10 @@ const blog = defineCollection({
 		description: z.string(),
 		pubDate: z.coerce.date(),
 		updatedDate: z.preprocess(bos, z.coerce.date().optional()),
+		// Kapak fotoğrafı ("/kapak/dosya.jpg"); dosya src/assets/kapak/ içindedir (src/lib/kapak.ts).
+		kapak: metin,
+		kapakAlt: metin,
+		kapakKaynak: metin,
 		taslak: z.preprocess(bos, z.boolean().default(false)),
 		// src/consts.ts içindeki kategorilerden biri; yanlış yazılırsa site derlenmez.
 		kategori: z.preprocess(bos, z.enum(slugs).optional()),

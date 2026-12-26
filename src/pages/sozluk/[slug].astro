@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
 import Header from '../../components/Header.astro';
 import Hero from '../../components/Hero.astro';
 import { sozlukTerimleri, type Terim } from '../../lib/sozluk';
@@ -50,6 +51,7 @@ const ozet = (t.maddeler.find((m) => m.anlam)?.anlam ?? `${t.terim}: Karar Hukuk
 				{sonraki ? <a href={`/sozluk/${sonraki.slug}/`} rel="next">{sonraki.terim} ›</a> : <span></span>}
 			</nav>
 		</main>
+		<Footer />
 	</body>
 </html>
 

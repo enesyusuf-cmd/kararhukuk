@@ -1,5 +1,6 @@
-/* Kâğıt ve Mürekkep (Hukuk Masası paleti): gri kâğıt zemin, siyah mürekkep, renk yok.
-   Kontrastlar (açık / koyu): gövde 16.2 / 15.7, ikincil 6.0 / 7.8, bant soluk 8.7 / 8.5. Bağlantılar metinle aynı renkte: altı çizili kalır. */
+/* Cübbe kırmızısı: ceza hâkiminin cübbesi gibi siyah gövde, kırmızı yaka. Kırmızı yalnız vurgudur
+   (başlık, bağlantı çizgisi, seçili durum); üst menü ve alt bilgi hep siyahtır.
+   Kontrastlar (açık / koyu): gövde 16.9 / 15.9, ikincil 6.2 / 7.8, vurgu 5.8 / 7.6, seçili zeminde vurgu 5.0 / 6.2. */
 :root {
 	color-scheme: light;
 	--font-ui: 'EB Garamond Variable', Garamond, 'Times New Roman', serif;
@@ -7,47 +8,62 @@
 	--measure: 42rem;
 	--wide: 84rem;
 
-	--bg: #f7f7f5; /* kâğıt */
+	--bg: #f7f7f7;
 	--bg-2: #ffffff; /* kart */
-	--label: #1a1a1a; /* mürekkep */
-	--label-2: #5f5f5c;
-	--accent: #1a1a1a; /* bağlantılar ve seçili durumlar */
-	--secili-zemin: #efefec;
-	--separator: #dcdcd8;
-	--shadow: 0 12px 40px rgb(26 26 26 / 0.1);
+	--label: #161616;
+	--label-2: #5c5c5c;
+	--accent: #c1121f; /* başlıklar, bağlantılar ve seçili durumlar */
+	--secili-zemin: #e6e6e6;
+	--separator: #dadada;
+	--shadow: 0 12px 40px rgb(22 22 22 / 0.1);
+	--yaka: #c1121f; /* siyah üstündeki süs çizgileri; iki görünümde de aynı */
+	--kapak-zemin: #161616; /* fotoğrafsız kapak; üstündeki yazı hep beyaz */
+	--ink: 22 22 22; /* --label, saydam çizgi ve zeminler için */
 
-	/* Üst bant mürekkep rengi; düz renk */
-	--band: #1a1a1a;
-	--band-2: var(--band);
-	--band-label: #f7f7f5;
-	--band-label-2: #b8b8b3;
-	--band-ink: 247 247 245; /* bant üstü çizgi ve zeminler: rgb(var(--band-ink) / x) */
+	/* Üst menü ve alt bilgi */
+	--band: #161616;
+	--band-label: #ffffff;
+	--band-label-2: #c4c4c4;
+	--band-ink: 255 255 255; /* bant üstü çizgi ve zeminler: rgb(var(--band-ink) / x) */
+}
+/* Sayfa başlığı açık zemindedir: içindeki öğeler bant renkleri yerine sayfa renklerini kullanır. */
+.hero,
+.acik-zemin {
+	--band: var(--bg);
+	--band-label: var(--label);
+	--band-label-2: var(--label-2);
+	--band-ink: var(--ink);
 }
 /* Koyu mod: düğmeyle seçilir; seçilmemişse cihaz ayarına uyar. */
 html[data-tema='koyu'] {
 	color-scheme: dark;
-	--bg: #141414;
+	--bg: #131313;
 	--bg-2: #1c1c1c;
-	--label: #ededea;
-	--label-2: #a9a9a4;
-	--accent: #ededea;
-	--secili-zemin: #2a2a28;
-	--separator: #2e2e2c;
+	--label: #ededed;
+	--label-2: #a8a8a8;
+	--accent: #ff8078;
+	--secili-zemin: #262626;
+	--separator: #2e2e2e;
 	--shadow: 0 12px 40px rgb(0 0 0 / 0.45);
-	--band: #1c1c1c;
+	--band: #0a0a0a;
+	--kapak-zemin: #242424;
+	--ink: 237 237 237;
 }
 /* JS kapalıysa cihaz ayarı */
 @media (prefers-color-scheme: dark) {
 	html:not([data-tema]) {
-		--bg: #141414;
+		color-scheme: dark;
+		--bg: #131313;
 		--bg-2: #1c1c1c;
-		--label: #ededea;
-		--label-2: #a9a9a4;
-		--accent: #ededea;
-		--secili-zemin: #2a2a28;
-		--separator: #2e2e2c;
+		--label: #ededed;
+		--label-2: #a8a8a8;
+		--accent: #ff8078;
+		--secili-zemin: #262626;
+		--separator: #2e2e2e;
 		--shadow: 0 12px 40px rgb(0 0 0 / 0.45);
-		--band: #1c1c1c;
+		--band: #0a0a0a;
+		--kapak-zemin: #242424;
+		--ink: 237 237 237;
 	}
 }
 
@@ -103,9 +119,9 @@ a {
 	outline: 2px solid var(--accent);
 	outline-offset: 2px;
 }
-/* Siyah bantta mürekkep rengi çerçeve görünmez */
-.hero :focus-visible,
-.site-header:not(.scrolled) :focus-visible {
+/* Siyah zeminde beyaz çerçeve */
+.site-header :focus-visible,
+.site-footer :focus-visible {
 	outline-color: var(--band-label);
 }
 /* İçeriğe atla: yalnız klavye odağında görünür */
@@ -171,10 +187,15 @@ a {
 .prose ol {
 	margin: 0 0 1.25em;
 }
+/* Uzun metinde yalnız alt çizgi kırmızıdır; karar bağlantıları çok olduğundan metin siyah kalır */
+.prose a {
+	color: var(--label);
+	text-decoration-color: var(--accent);
+}
 .prose blockquote {
 	margin: 1.5em 0;
 	padding: 0.25em 0 0.25em 1.25em;
-	border-left: 3px solid var(--label);
+	border-left: 3px solid var(--accent);
 	color: var(--label-2);
 }
 .prose hr {
@@ -234,13 +255,6 @@ img {
 	}
 }
 
-/* Alt bilgi kaldırıldı; sayfaların sonunda boşluk kalsın */
-body::after {
-	content: "";
-	display: block;
-	height: 4rem;
-}
-
 /* Yazdırma görünümü: yalnız künye, metin ve kaynaklar; beyaz kâğıt, siyah mürekkep */
 .kaynak-no,
 .kaynaklar-baski,
@@ -285,6 +299,8 @@ body::after {
 		line-height: 1.5;
 	}
 	.site-header,
+	.site-footer,
+	.kapak,
 	.icerige-atla,
 	.okuma-araclari,
 	.yan,

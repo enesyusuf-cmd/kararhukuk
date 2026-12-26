@@ -14,6 +14,7 @@ const { title, subtitle, crumbs = [], stats = [], yazi = false } = Astro.props;
 ---
 
 <section class:list={["hero", { yazi }]}>
+	<slot name="kapak" />
 	<div class="inner">
 		<div class="text">
 			{crumbs.length > 0 && (
@@ -52,21 +53,7 @@ const { title, subtitle, crumbs = [], stats = [], yazi = false } = Astro.props;
 <style>
 	.hero {
 		position: relative;
-		overflow: hidden;
-		color: var(--band-label);
-		background: linear-gradient(120deg, var(--band), var(--band-2), var(--band));
-		background-size: 220% 220%;
-		animation: band 18s ease-in-out infinite;
-		padding: 8.5rem 1.25rem 3.5rem;
-	}
-	@keyframes band {
-		0%,
-		100% {
-			background-position: 0% 50%;
-		}
-		50% {
-			background-position: 100% 50%;
-		}
+		padding: 8rem 1.25rem 0.5rem;
 	}
 	.inner {
 		position: relative;
@@ -105,6 +92,7 @@ const { title, subtitle, crumbs = [], stats = [], yazi = false } = Astro.props;
 		line-height: 1.05;
 		font-weight: 700;
 		letter-spacing: -0.01em;
+		color: var(--accent);
 	}
 	.sub {
 		margin: 0;
@@ -146,20 +134,36 @@ const { title, subtitle, crumbs = [], stats = [], yazi = false } = Astro.props;
 		text-transform: uppercase;
 		color: var(--band-label-2);
 	}
+	/* Yazı sayfası: kapak fotoğrafı, altında ortalanmış başlık */
+	.yazi {
+		padding-top: 6.5rem;
+	}
+	.yazi .text {
+		text-align: center;
+	}
+	.yazi .crumbs {
+		justify-content: center;
+	}
+	.yazi .sub {
+		max-width: 40rem;
+		margin: 0 auto;
+		text-wrap: balance;
+	}
 	.yazi h1 {
 		max-width: 26ch;
+		margin-inline: auto;
 		font-size: clamp(2.5rem, 4.5vw, 3.25rem);
 		line-height: 1.12;
 	}
-	@media (max-width: 720px) {
+	@media (max-width: 767px) {
 		.hero {
-			padding-top: 8.5rem;
+			padding-top: 9.5rem;
 		}
 	}
 	@media (max-width: 720px) {
 		.inner {
 			flex-direction: column;
-			align-items: flex-start;
+			align-items: stretch;
 		}
 		.sag {
 			align-self: stretch;

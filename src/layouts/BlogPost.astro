@@ -1,12 +1,15 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import type { MarkdownHeading } from 'astro';
+import { Image, getImage } from 'astro:assets';
 import BaseHead from '../components/BaseHead.astro';
 import FormattedDate from '../components/FormattedDate.astro';
+import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import Kunye from '../components/Kunye.astro';
 import { kategoriAdi } from '../consts';
+import { kapakGorseli } from '../lib/kapak';
 import type { Karar } from '../lib/kararlar';
 
 type Props = Omit<CollectionEntry<'blog'>['data'], 'pubDate' | 'taslak' | 'anaBaslik' | 'altlik'> & {
@@ -19,7 +22,9 @@ type Props = Omit<CollectionEntry<'blog'>['data'], 'pubDate' | 'taslak' | 'anaBa
 	ust?: { href: string; ad: string }; // kategori yerine konum satırında görünecek üst sayfa
 };
 
-const { title, anaBaslik = title, altlik, maddeler = [], description, pubDate, updatedDate, kunye, kategori, basliklar = [], kararlar = [], ust } = Astro.props;
+const { title, anaBaslik = title, altlik, maddeler = [], description, pubDate, updatedDate, kunye, kategori, basliklar = [], kararlar = [], ust, kapak, kapakAlt, kapakKaynak } = Astro.props;
+const gorsel = kapakGorseli(kapak);
+const paylasim = gorsel && (await getImage({ src: gorsel, width: 1200, height: 630, fit: 'cover', format: 'jpeg' }));
 const incelenen = kararlar.filter((k) => k.incelenen);
 const atif = kararlar.filter((k) => !k.incelenen);
 const yanVar = basliklar.length > 1 || kararlar.length > 0;
@@ -37,22 +42,29 @@ const crumbs = ust
 		<BaseHead
 			title={title}
 			description={description}
+			gorsel={paylasim?.src}
 			makale={pubDate ? { yayin: pubDate, guncelleme: updatedDate, bolum: kategori ? kategoriAdi(kategori) : undefined } : undefined}
 		/>
 	</head>
 	<body>
 		<Header />
 		<Hero title={anaBaslik} subtitle={altlik} crumbs={crumbs} yazi={!!pubDate}>
-			{pubDate && (
-				<p class="date">
-					<FormattedDate date={pubDate} />
-					{updatedDate && <> · Güncellendi: <FormattedDate date={updatedDate} /></>}
-				</p>
+			{gorsel && (
+				<figure class="kapak" slot="kapak">
+					<Image src={gorsel} alt={kapakAlt ?? ''} widths={[640, 1000, 1400, 2000]} sizes="(max-width: 1344px) 100vw, 1304px" loading="eager" fetchpriority="high" />
+					{kapakKaynak && <figcaption>Fotoğraf: {kapakKaynak}</figcaption>}
+				</figure>
 			)}
 			{pubDate && (
-				<div class="okuma-araclari">
-					{yanVar && <button type="button" class="okuma-dugme" aria-pressed="false">Okuma modu</button>}
-					<button type="button" class="yazdir-dugme">Yazdır</button>
+				<div class="serit">
+					<p class="date">
+						<FormattedDate date={pubDate} />
+						{updatedDate && <> · Güncellendi: <FormattedDate date={updatedDate} /></>}
+					</p>
+					<div class="okuma-araclari">
+						{yanVar && <button type="button" class="okuma-dugme" aria-pressed="false">Okuma modu</button>}
+						<button type="button" class="yazdir-dugme">Yazdır</button>
+					</div>
 				</div>
 			)}
 			<p class="adres-baski">kararhukuk.org{Astro.url.pathname}</p>
@@ -168,11 +180,39 @@ const crumbs = ust
 				document.querySelector('.icindekiler details')?.removeAttribute('open');
 			}
 		</script>
+		<Footer />
 	</body>
 </html>
 <style>
+	.kapak {
+		max-width: calc(var(--wide) - 2.5rem);
+		margin: 0 auto 2.5rem;
+	}
+	.kapak :global(img) {
+		display: block;
+		width: 100%;
+		aspect-ratio: 2 / 1;
+		object-fit: cover;
+		border-radius: 0;
+	}
+	figcaption {
+		margin-top: 0.4rem;
+		font-size: 1rem;
+		color: var(--label-2);
+	}
+	.serit {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem 1rem;
+		max-width: 40rem;
+		margin: 1.75rem auto 0;
+		padding: 0.6rem 1rem;
+		background: var(--secili-zemin);
+	}
 	.date {
-		margin: 0.75rem 0 0;
+		margin: 0;
 		font-size: 1.05rem;
 		color: var(--band-label-2);
 	}
@@ -180,7 +220,6 @@ const crumbs = ust
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.5rem;
-		margin-top: 1rem;
 	}
 	.okuma-araclari button {
 		min-height: 44px;
@@ -211,7 +250,7 @@ const crumbs = ust
 	.yazi-duzeni {
 		max-width: var(--wide);
 		display: grid;
-		grid-template-columns: 15rem minmax(0, 40rem) 17rem; /* 40rem: satırda yaklaşık 70 karakter */
+		grid-template-columns: 16rem minmax(0, 40rem) 16rem; /* 40rem: satırda yaklaşık 70 karakter */
 		justify-content: space-between;
 		grid-template-areas: 'sol metin sag';
 		align-items: start;
@@ -271,7 +310,7 @@ const crumbs = ust
 		color: var(--label);
 	}
 	.icindekiler a[aria-current] {
-		border-left-color: var(--label);
+		border-left-color: var(--accent);
 		color: var(--label);
 		font-weight: 600;
 	}
