@@ -23,7 +23,7 @@ const { posts, baslik: Baslik = 'h2' } = Astro.props;
 	{posts.map((post) => (
 		<li>
 			<a class="yazi" href={`/blog/${post.id}/`}>
-				<Kapak yazi={post} sizes="(max-width: 700px) 100vw, 640px" />
+				<Kapak yazi={post} sizes="(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 350px" />
 				<Baslik class="baslik">{post.data.anaBaslik}</Baslik>
 				<p class="desc">{post.data.description}</p>
 				<p class="meta">
@@ -68,8 +68,8 @@ const { posts, baslik: Baslik = 'h2' } = Astro.props;
 	}
 	.grid {
 		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 3.5rem 2.5rem;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 2.5rem 2rem;
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -80,24 +80,30 @@ const { posts, baslik: Baslik = 'h2' } = Astro.props;
 		text-decoration: none;
 	}
 	.baslik {
-		margin: 1.1rem 0 0.4rem;
-		font-size: clamp(1.45rem, 2.2vw, 1.75rem);
+		margin: 0.8rem 0 0.3rem;
+		font-size: 1.25rem;
 		line-height: 1.2;
 		font-weight: 700;
 		text-wrap: balance;
 	}
 	.yazi:hover .baslik {
-		text-decoration: underline 2px var(--accent);
+		text-decoration: underline 2px var(--altin-cizgi);
 		text-underline-offset: 0.18em;
 	}
 	.desc {
-		margin: 0 0 0.6rem;
+		margin: 0 0 0.5rem;
+		font-size: 1rem;
 		line-height: 1.5;
 	}
 	.meta {
 		margin: 0;
-		font-size: 1rem;
+		font-size: 0.9rem;
 		color: var(--label-2);
+	}
+	@media (max-width: 1000px) {
+		.grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
 	}
 	@media (max-width: 700px) {
 		.grid {

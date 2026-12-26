@@ -17,7 +17,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.taslak)).sort(
 	<head>
 		<BaseHead title="Tüm Yazılar" description="Ceza hukuku ve ceza muhakemesi hukuku alanındaki bütün yazılar." />
 	</head>
-	<body>
+	<body class="liste-sayfasi">
 		<Header />
 		<Hero title="Tüm Yazılar" crumbs={[{ ad: 'Tüm Yazılar' }]} />
 		<main id="icerik" class="wide">

@@ -1,5 +1,5 @@
 ---
-// Yazının kapağı. Fotoğraf yoksa siyah zeminde, yazıda en çok anılan madde numarası görünür.
+// Yazının kapağı. Fotoğraf yoksa lacivert zeminde, yazıda en çok anılan madde numarası görünür.
 import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import { kapakGorseli } from '../lib/kapak';
@@ -43,8 +43,8 @@ const gorsel = kapakGorseli(yazi.data.kapak);
 		display: flex;
 		align-items: flex-end;
 		padding: 5cqw 6cqw;
-		border-left: 1.4cqw solid var(--yaka);
-		color: #fff;
+		border-left: 1.4cqw solid var(--altin);
+		color: var(--altin-yazi);
 		font-size: 13cqw;
 		font-weight: 700;
 		line-height: 1;

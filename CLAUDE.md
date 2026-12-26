@@ -10,7 +10,7 @@ Astro ile yapılmış statik blog. Yazılar `src/content/blog/` içinde Markdown
 - Önizleme: `npm run dev` → http://localhost:4321
 - Yayın: `main` dalına push edilince GitHub Actions siteyi GitHub Pages'e yükler.
 - Kapak fotoğrafı: `kapak: /kapak/dosya.jpg` (dosya `src/assets/kapak/` içinde, src/lib/kapak.ts), yanında `kapakAlt` ve `kapakKaynak`. Dosya yoksa site derlenmez. Kapak boşsa listede yazıda en çok anılan madde numarası görünür (src/components/Kapak.astro). Yalnız kullanıcının verdiği ya da lisansı uygun fotoğrafı ekle.
-- Palet "Cübbe kırmızısı": siyah üst menü ve alt bilgi, kırmızı yalnız vurgu.
+- Palet "Lacivert ve altın": beyaz zemin, lacivert üst menü, kapak ve alt bilgi; altın yalnız ince çizgilerde ve kapaktaki madde numarasında.
 - Arayüz metinleri Türkçe. Renkler `src/styles/global.css` içinde; yeni renk eklersen kontrastı 4.5:1 üstünde tut.
 - Avukatlık reklam yasağına (TBB Meslek Kuralları) aykırı ifade (övgü, iş çağrısı, başarı vaadi) yazma.
 - Her yazıya `kategori:` ver (src/consts.ts içindeki slug'lardan biri). Kategorisiz yazı sadece "Tüm yazılar"da görünür. Yeni kategori = consts.ts'ye bir satır; menü ve sayfa kendiliğinden oluşur.
