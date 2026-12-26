@@ -1,7 +1,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import adalet from '../data/sozluk/adalet-bakanligi.json';
-import aco from '../data/sozluk/acohukuk.json';
-import basalan from '../data/sozluk/basalanhukuk.json';
+import buro1 from '../data/sozluk/buro-1.json';
+import buro2 from '../data/sozluk/buro-2.json';
 
 export interface Madde {
 	terim: string;
@@ -31,7 +31,7 @@ export async function sozlukTerimleri() {
 	const bizim = new Set(kayitlar.map((k) => kucuk(basHarfleriBuyut(k.data.terim))));
 	const gorulen = new Set<string>();
 	const maddeler: Madde[] = [];
-	for (const { terim: t, anlam: a } of [...adalet, ...aco, ...basalan]) {
+	for (const { terim: t, anlam: a } of [...adalet, ...buro1, ...buro2]) {
 		const terim = basHarfleriBuyut(t);
 		const anlam = a.trim();
 		const anahtar = kucuk(terim) + '\u0000' + kucuk(anlam).replace(/\.$/, '').replace(/\s+/g, ' ');

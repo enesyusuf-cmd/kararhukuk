@@ -1,63 +1,21 @@
-# Astro Starter Kit: Blog
+# Karar Hukuk
 
-```sh
-npm create astro@latest -- --template blog
-```
+[kararhukuk.org](https://kararhukuk.org) sitesinin kaynak dosyaları: ceza hukuku yazıları, TCK ve CMK şerhi, istatistikler ve hukuk sözlüğü.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+| Klasör | İçerik |
+|---|---|
+| `src/content/blog/` | Yazılar |
+| `src/content/serh/` | TCK ve CMK şerhi |
+| `src/content/sozluk/` | Panelden eklenen sözlük terimleri |
+| `src/data/` | Madde metinleri ve hazır sözlük verisi |
+| `src/assets/kapak/` | Yazıların kapak fotoğrafları |
 
-Features:
+## Komutlar
 
-- ✅ Minimal styling (make it your own!)
-- ✅ 100/100 Lighthouse performance
-- ✅ SEO-friendly with canonical URLs and Open Graph data
-- ✅ Sitemap support
-- ✅ RSS Feed support
-- ✅ Markdown & MDX support
+| Komut | İşlev |
+|---|---|
+| `npm install` | Bağımlılıkları kurar |
+| `npm run dev` | Siteyi `localhost:4321` adresinde önizler |
+| `npm run build` | Siteyi `dist/` klasörüne derler |
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-├── public/
-├── src/
-│   ├── assets/
-│   ├── components/
-│   ├── content/
-│   ├── layouts/
-│   └── pages/
-├── astro.config.mjs
-├── README.md
-├── package.json
-└── tsconfig.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
-
-## Credit
-
-This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+`main` dalına gönderilen değişiklikler kendiliğinden yayınlanır.
