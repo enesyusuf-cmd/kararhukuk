@@ -1,6 +1,6 @@
 /* Lacivert ve altın: beyaz sayfa, lacivert üst menü, kapak ve alt bilgi. Altın yalnız ince çizgilerde ve
    kapaktaki madde numarasındadır; beyaz zeminde yazı rengi olarak kullanılmaz (2.8:1).
-   Bordo: büyük başlıklar, ana sayfadaki özetler, içindekiler ve incelenen kararlar; koyu görünümde yerini altın alır.
+   Bordo: büyük başlıklar, listelerdeki özetler, içindekiler ve incelenen kararlar; koyu görünümde yerini altın alır.
    Kontrastlar (açık / koyu): gövde 16.5 / 14.9, ikincil 6.7 / 8.0, vurgu 14.0 / 8.4, bordo 9.6 / 8.4, kapak numarası 6.6. */
 :root {
 	color-scheme: light;
