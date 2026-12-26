@@ -1,6 +1,7 @@
 /* Lacivert ve altın: beyaz sayfa, lacivert üst menü, kapak ve alt bilgi. Altın yalnız ince çizgilerde ve
    kapaktaki madde numarasındadır; beyaz zeminde yazı rengi olarak kullanılmaz (2.8:1).
-   Kontrastlar (açık / koyu): gövde 16.5 / 14.9, ikincil 6.7 / 8.0, vurgu 14.0 / 8.4, kapak numarası 6.6. */
+   Bordo: büyük başlıklar, içindekiler ve incelenen kararlar; koyu görünümde yerini altın alır.
+   Kontrastlar (açık / koyu): gövde 16.5 / 14.9, ikincil 6.7 / 8.0, vurgu 14.0 / 8.4, bordo 9.6 / 8.4, kapak numarası 6.6. */
 :root {
 	color-scheme: light;
 	--font-ui: 'EB Garamond Variable', Garamond, 'Times New Roman', serif;
@@ -12,7 +13,8 @@
 	--bg-2: #ffffff; /* kart */
 	--label: #1c1f27;
 	--label-2: #5c5c5c;
-	--accent: #272c38; /* başlıklar, bağlantılar ve seçili durumlar */
+	--accent: #272c38; /* bağlantılar ve seçili durumlar */
+	--baslik: #7e2525; /* büyük başlıklar, içindekiler, incelenen kararlar */
 	--secili-zemin: #e6e6e6;
 	--separator: #dadada;
 	--shadow: 0 12px 40px rgb(28 31 39 / 0.1);
@@ -44,6 +46,7 @@ html[data-tema='koyu'] {
 	--label: #e9eaee;
 	--label-2: #a9adb8;
 	--accent: #c4b084;
+	--baslik: #c4b084;
 	--secili-zemin: #2a2f3b;
 	--separator: #303644;
 	--shadow: 0 12px 40px rgb(0 0 0 / 0.45);
@@ -60,6 +63,7 @@ html[data-tema='koyu'] {
 		--label: #e9eaee;
 		--label-2: #a9adb8;
 		--accent: #c4b084;
+		--baslik: #c4b084;
 		--secili-zemin: #2a2f3b;
 		--separator: #303644;
 		--shadow: 0 12px 40px rgb(0 0 0 / 0.45);
@@ -294,6 +298,7 @@ img {
 		--label: #000;
 		--label-2: #333;
 		--accent: #000;
+		--baslik: #000;
 		--altin-cizgi: #000;
 		--separator: #bbb;
 		--band: #fff;

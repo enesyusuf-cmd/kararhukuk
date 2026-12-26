@@ -282,7 +282,7 @@ const crumbs = ust
 		font-weight: 400;
 		letter-spacing: 0.16em;
 		text-transform: uppercase;
-		color: var(--label-2);
+		color: var(--baslik);
 	}
 	summary {
 		list-style: none;
@@ -300,25 +300,25 @@ const crumbs = ust
 		display: block;
 		padding: 0.4rem 0 0.4rem 0.85rem;
 		border-left: 2px solid var(--separator);
-		color: var(--label-2);
+		color: var(--baslik);
 		text-decoration: none;
 	}
 	.icindekiler .d3 a {
 		padding-left: 1.6rem;
 	}
 	.icindekiler a:hover {
-		color: var(--label);
+		text-decoration: underline 1px;
+		text-underline-offset: 0.18em;
 	}
 	.icindekiler a[aria-current] {
 		border-left-color: var(--altin);
-		color: var(--label);
 		font-weight: 600;
 	}
 	.kararlar h3 {
 		margin: 1.75rem 0 0.5rem;
 		font-size: 1rem;
 		font-weight: 600;
-		color: var(--label-2);
+		color: var(--baslik);
 	}
 	.kararlar .sayi {
 		margin-left: 0.25rem;
@@ -336,7 +336,7 @@ const crumbs = ust
 	.kararlar a {
 		display: block;
 		padding: 0.6rem 0;
-		color: var(--label);
+		color: var(--baslik);
 		text-decoration: none;
 		font-variant-numeric: tabular-nums;
 	}
